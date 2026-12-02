@@ -123,7 +123,7 @@ button:active { transform: scale(0.98); }
   font-size: 0.72rem;
 }
 
-.subj-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.subj-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .subj-pill {
   border: 1px solid var(--line);
   background: var(--card);
@@ -136,6 +136,20 @@ button:active { transform: scale(0.98); }
 }
 .subj-pill.on-geo { background: var(--brand); color: #fff; border-color: var(--brand); }
 .subj-pill.on-his { background: var(--his); color: #fff; border-color: var(--his); }
+
+.book-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.book-pill {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.book-pill.on { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+.book-pill.todo { border-style: dashed; opacity: 0.65; cursor: default; }
 
 .hero {
   border-radius: 18px;

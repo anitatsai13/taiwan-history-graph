@@ -1,4 +1,4 @@
-const CACHE_NAME = "soc-shuati-9a-v1";
+const CACHE_NAME = "soc-shuati-v2";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -6,6 +6,8 @@ const PRECACHE = [
   "./app.js",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./data/b1_geo_manifest.js",
+  "./data/b1_his_manifest.js",
   "./data/geo_manifest.js",
   "./data/his_manifest.js"
 ];

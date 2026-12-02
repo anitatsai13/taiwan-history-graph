@@ -2,12 +2,22 @@
   "use strict";
 
   const SUBJECT_DEFS = [
-    { id: "geo", label: "🌍 國三上地理", badge: "地理", desc: "世界地理（上）：歐洲、俄羅斯、北美洲、中南美洲、大洋洲、兩極與全球氣候變遷。" },
-    { id: "his", label: "🏛️ 國三上歷史", badge: "歷史", desc: "世界史（上）：亞非古文明、希臘羅馬、普世宗教、文藝復興與宗改、大航海、科學啟蒙與工業革命。" }
+    { id: "geo", label: "🌍 地理", badge: "地理" },
+    { id: "his", label: "🏛️ 歷史", badge: "歷史" }
+  ];
+
+  const BOOK_DEFS = [
+    { id: "b1", label: "國一上（第 1 冊）", badge: "國一上", desc: { geo: "臺灣自然地理：位置地圖、地形、海域、氣候與水文。", his: "臺灣史（上）：史前文化、大航海時代與清帝國時期。" }, enabled: true },
+    { id: "b2", label: "國一下（第 2 冊）", badge: "國一下", desc: { geo: "臺灣人文地理：人口、多元文化、一二三級產業、聚落交通與區域差異。", his: "臺灣史（下）：日治時期統治經濟文化、戰後政治外交與經濟社會變遷。" }, enabled: false },
+    { id: "b3", label: "國二上（第 3 冊）", badge: "國二上", desc: { geo: "中國與東北亞：中國自然人文產業與日本、朝鮮半島。", his: "中國史（上）：商周至隋唐、宋元、明清帝國與晚清變革。" }, enabled: false },
+    { id: "b4", label: "國二下（第 4 冊）", badge: "國二下", desc: { geo: "亞洲與非洲：東南亞、南亞、西亞北非與漠南非洲。", his: "中國與東亞史（下）：中華民國早期、抗戰內戰、中共發展與當代東亞。" }, enabled: false },
+    { id: "b5", label: "國三上（第 5 冊）", badge: "國三上", desc: { geo: "世界地理（上）：歐洲、俄羅斯、北美洲、中南美洲、大洋洲、兩極與全球氣候變遷。", his: "世界史（上）：亞非古文明、希臘羅馬、普世宗教、文藝復興與宗改、大航海、科學啟蒙與工業革命。" }, enabled: true },
+    { id: "b6", label: "國三下（第 6 冊）", badge: "國三下", desc: { geo: "臺灣在地特色：臺灣地名文化與農業食品安全。", his: "現代世界史：美國獨立、法國大革命、一戰、戰間期與二戰、冷戰與多元世局。" }, enabled: false }
   ];
 
   const STORAGE_KEY = "soc_shuati_9a_v1";
   const ACTIVE_SUBJ_KEY = "soc_shuati_active_subj";
+  const ACTIVE_BOOK_KEY = "soc_shuati_active_book";
   const API_KEY_STORAGE = "shuati_gemini_api_key";
 
   const PERSONAS = {
@@ -27,9 +37,16 @@
 
   window.SOC_MANIFESTS = window.SOC_MANIFESTS || {};
   window.SOC_BANKS = window.SOC_BANKS || {};
+  if (window.SOC_MANIFESTS.geo && !window.SOC_MANIFESTS.b5_geo) window.SOC_MANIFESTS.b5_geo = window.SOC_MANIFESTS.geo;
+  if (window.SOC_MANIFESTS.his && !window.SOC_MANIFESTS.b5_his) window.SOC_MANIFESTS.b5_his = window.SOC_MANIFESTS.his;
+  window.SOC_BANKS.geo = window.SOC_BANKS.geo || {};
+  window.SOC_BANKS.his = window.SOC_BANKS.his || {};
+  window.SOC_BANKS.b5_geo = window.SOC_BANKS.geo;
+  window.SOC_BANKS.b5_his = window.SOC_BANKS.his;
 
   const Q_MAP = new Map();
   const loadingPromises = new Map();
+  const manifestPromises = new Map();
   const sessionAns = new Map();
   const chatHist = new Map();
 
@@ -41,6 +58,14 @@
     return "geo";
   })();
 
+  let activeBook = (() => {
+    try {
+      const b = localStorage.getItem(ACTIVE_BOOK_KEY);
+      if (BOOK_DEFS.some((x) => x.id === b && x.enabled)) return b;
+    } catch (_) {}
+    return "b5";
+  })();
+
   let state = loadState();
   let subView = "lobby"; // lobby | quiz | review
   let reviewMode = "wrong"; // wrong | bookmark | diag
@@ -48,29 +73,42 @@
   let queueTitle = "";
   let curIdx = 0;
 
-  let filterSources = new Set(getCategories(activeSubj).map((c) => c.id));
+  let filterSources = new Set(getCategories(activeBook, activeSubj).map((c) => c.id));
   let filterDiffs = new Set(["易", "中", "難"]);
   let filterLimit = 20;
   let filterUnseenFirst = true;
 
+  function keyOf(bookId = activeBook, subjId = activeSubj) {
+    return `${bookId}_${subjId}`;
+  }
   function getSubjDef(id = activeSubj) {
     return SUBJECT_DEFS.find((s) => s.id === id) || SUBJECT_DEFS[0];
   }
-  function getManifest(id = activeSubj) {
-    return window.SOC_MANIFESTS[id] || { chapters: [], categories: [], subtopicKB: {}, totalQuestions: 0 };
+  function getBookDef(id = activeBook) {
+    return BOOK_DEFS.find((b) => b.id === id) || BOOK_DEFS[4];
   }
-  function getChapters(id = activeSubj) {
-    return getManifest(id).chapters || [];
+  function getManifest(bookId = activeBook, subjId = activeSubj) {
+    const k = keyOf(bookId, subjId);
+    return window.SOC_MANIFESTS[k] || (bookId === "b5" ? window.SOC_MANIFESTS[subjId] : null) || { chapters: [], categories: [], subtopicKB: {}, totalQuestions: 0 };
   }
-  function getCategories(id = activeSubj) {
-    return getManifest(id).categories || [];
+  function getChapters(bookId = activeBook, subjId = activeSubj) {
+    return getManifest(bookId, subjId).chapters || [];
   }
-  function getBank(id = activeSubj) {
-    window.SOC_BANKS[id] = window.SOC_BANKS[id] || {};
-    return window.SOC_BANKS[id];
+  function getCategories(bookId = activeBook, subjId = activeSubj) {
+    return getManifest(bookId, subjId).categories || [];
   }
-  function getSubtopicKB(id, subCode) {
-    return getManifest(id).subtopicKB?.[subCode] || null;
+  function getBank(bookId = activeBook, subjId = activeSubj) {
+    const k = keyOf(bookId, subjId);
+    if (bookId === "b5") {
+      window.SOC_BANKS[subjId] = window.SOC_BANKS[subjId] || {};
+      window.SOC_BANKS[k] = window.SOC_BANKS[subjId];
+      return window.SOC_BANKS[subjId];
+    }
+    window.SOC_BANKS[k] = window.SOC_BANKS[k] || {};
+    return window.SOC_BANKS[k];
+  }
+  function getSubtopicKB(bookId, subjId, subCode) {
+    return getManifest(bookId, subjId).subtopicKB?.[subCode] || null;
   }
 
   function loadState() {
@@ -91,56 +129,101 @@
   }
 
   function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (_) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
   }
 
   function getApiKey() {
-    try {
-      return (localStorage.getItem(API_KEY_STORAGE) || "").trim();
-    } catch (_) {
-      return "";
-    }
+    try { return (localStorage.getItem(API_KEY_STORAGE) || "").trim(); } catch (_) { return ""; }
   }
 
-  function ensureChapterLoaded(subjId, chId) {
-    const bank = getBank(subjId);
-    if (bank[chId]) {
-      for (const q of bank[chId]) Q_MAP.set(q.id, q);
-      return Promise.resolve(bank[chId]);
+  function ensureManifestLoaded(bookId, subjId) {
+    const k = keyOf(bookId, subjId);
+    if (window.SOC_MANIFESTS[k] || (bookId === "b5" && window.SOC_MANIFESTS[subjId])) {
+      return Promise.resolve(getManifest(bookId, subjId));
     }
-    const key = `${subjId}:${chId}`;
-    if (loadingPromises.has(key)) return loadingPromises.get(key);
+    if (manifestPromises.has(k)) return manifestPromises.get(k);
     const p = new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = `./data/${subjId}_${chId}.js`;
+      s.src = bookId === "b5" ? `./data/${subjId}_manifest.js` : `./data/${k}_manifest.js`;
       s.onload = () => {
-        const arr = getBank(subjId)[chId] || [];
-        for (const q of arr) Q_MAP.set(q.id, q);
+        if (bookId === "b5" && window.SOC_MANIFESTS[subjId]) window.SOC_MANIFESTS[k] = window.SOC_MANIFESTS[subjId];
+        resolve(getManifest(bookId, subjId));
+      };
+      s.onerror = () => reject(new Error(`${k} 目錄載入失敗`));
+      document.head.appendChild(s);
+    });
+    manifestPromises.set(k, p);
+    return p;
+  }
+
+  function preloadEnabledManifests() {
+    const jobs = [];
+    for (const b of BOOK_DEFS) {
+      if (!b.enabled) continue;
+      for (const s of SUBJECT_DEFS) jobs.push(ensureManifestLoaded(b.id, s.id).catch(() => null));
+    }
+    Promise.all(jobs).then(() => {
+      const cats = getCategories(activeBook, activeSubj);
+      if (filterSources.size === 0 && cats.length) filterSources = new Set(cats.map((c) => c.id));
+      if (subView === "lobby") render();
+    });
+  }
+
+  function ensureChapterLoaded(bookId, subjId, chId) {
+    const bank = getBank(bookId, subjId);
+    if (bank[chId]) {
+      for (const q of bank[chId]) {
+        if (!q.bookId) q.bookId = bookId;
+        Q_MAP.set(q.id, q);
+      }
+      return Promise.resolve(bank[chId]);
+    }
+    const loadKey = `${bookId}:${subjId}:${chId}`;
+    if (loadingPromises.has(loadKey)) return loadingPromises.get(loadKey);
+    const p = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = bookId === "b5" ? `./data/${subjId}_${chId}.js` : `./data/${bookId}_${subjId}_${chId}.js`;
+      s.onload = () => {
+        const arr = getBank(bookId, subjId)[chId] || [];
+        for (const q of arr) {
+          if (!q.bookId) q.bookId = bookId;
+          Q_MAP.set(q.id, q);
+        }
         resolve(arr);
       };
       s.onerror = () => reject(new Error("題庫載入失敗"));
       document.head.appendChild(s);
     });
-    loadingPromises.set(key, p);
+    loadingPromises.set(loadKey, p);
     return p;
   }
 
-  function switchSubject(subjId) {
+  async function switchSubject(subjId) {
     if (subjId === activeSubj) return;
+    await ensureManifestLoaded(activeBook, subjId).catch(() => null);
     activeSubj = subjId;
     try { localStorage.setItem(ACTIVE_SUBJ_KEY, subjId); } catch (_) {}
-    filterSources = new Set(getCategories(subjId).map((c) => c.id));
+    filterSources = new Set(getCategories(activeBook, subjId).map((c) => c.id));
+    subView = "lobby";
+    render();
+  }
+
+  async function switchBook(bookId) {
+    const def = BOOK_DEFS.find((b) => b.id === bookId && b.enabled);
+    if (!def || bookId === activeBook) return;
+    await ensureManifestLoaded(bookId, activeSubj).catch(() => null);
+    activeBook = bookId;
+    try { localStorage.setItem(ACTIVE_BOOK_KEY, bookId); } catch (_) {}
+    filterSources = new Set(getCategories(bookId, activeSubj).map((c) => c.id));
     subView = "lobby";
     render();
   }
 
   function estimateMatchCount() {
-    const m = getManifest(activeSubj);
-    const cats = getCategories(activeSubj);
-    const chs = getChapters(activeSubj);
-    const bank = getBank(activeSubj);
+    const m = getManifest(activeBook, activeSubj);
+    const cats = getCategories(activeBook, activeSubj);
+    const chs = getChapters(activeBook, activeSubj);
+    const bank = getBank(activeBook, activeSubj);
     if (!filterSources.size || !filterDiffs.size) return 0;
     if (filterSources.size === cats.length && filterDiffs.size === 3) return m.totalQuestions || 0;
     let sum = 0;
@@ -192,14 +275,15 @@
     return out;
   }
 
-  async function startFilteredQuiz({ subjId = activeSubj, chIds, subCode = null, forceSource = null, titlePrefix }) {
+  async function startFilteredQuiz({ bookId = activeBook, subjId = activeSubj, chIds, subCode = null, forceSource = null, titlePrefix }) {
     const effSrc = forceSource ? new Set([forceSource]) : filterSources;
     if (!effSrc.size || !filterDiffs.size) {
       alert("請先勾選至少一種「題本來源」與「難易度」！");
       return;
     }
-    await Promise.all(chIds.map((id) => ensureChapterLoaded(subjId, id)));
-    const bank = getBank(subjId);
+    await ensureManifestLoaded(bookId, subjId);
+    await Promise.all(chIds.map((id) => ensureChapterLoaded(bookId, subjId, id)));
+    const bank = getBank(bookId, subjId);
     const pool = [];
     for (const cid of chIds) {
       for (const q of bank[cid] || []) {
@@ -230,6 +314,11 @@
     const subnav = document.createElement("div");
     subnav.className = "subnav";
     const wrongCnt = state.wrongIds.length;
+    const totalAllBooks = BOOK_DEFS.filter((b) => b.enabled).reduce((acc, b) => {
+      const g = getManifest(b.id, "geo").totalQuestions || 0;
+      const h = getManifest(b.id, "his").totalQuestions || 0;
+      return acc + g + h;
+    }, 0);
     subnav.innerHTML = `
       <div class="tabs">
         <button type="button" class="tab-btn ${subView === "lobby" ? "active" : ""}" data-view="lobby">🏠 題本大廳</button>
@@ -238,13 +327,13 @@
           📕 錯題本與診斷${wrongCnt ? `<span class="badge-cnt">${wrongCnt}</span>` : ""}
         </button>
       </div>
-      <span style="font-size:0.8rem;color:var(--muted)">第 5 冊：地理 1,420 題 ＋ 歷史 1,297 題</span>
+      <span style="font-size:0.8rem;color:var(--muted)">已匯入題庫總計：${totalAllBooks.toLocaleString()} 題</span>
     `;
     subnav.querySelectorAll("[data-view]").forEach((b) => {
       b.addEventListener("click", async () => {
         subView = b.dataset.view;
         if (subView === "quiz" && queue.length === 0) {
-          const firstCh = getChapters(activeSubj)[0];
+          const firstCh = getChapters(activeBook, activeSubj)[0];
           if (firstCh) {
             await startFilteredQuiz({ chIds: [firstCh.id], titlePrefix: `${firstCh.code}｜${firstCh.title}` });
             return;
@@ -264,7 +353,7 @@
     const subjBar = document.createElement("div");
     subjBar.className = "subj-bar";
     for (const s of SUBJECT_DEFS) {
-      const m = getManifest(s.id);
+      const m = getManifest(activeBook, s.id);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `subj-pill ${s.id === activeSubj ? `on-${s.id}` : ""}`;
@@ -274,12 +363,33 @@
     }
     root.appendChild(subjBar);
 
+    const bookBar = document.createElement("div");
+    bookBar.className = "book-bar";
+    for (const b of BOOK_DEFS) {
+      const m = getManifest(b.id, activeSubj);
+      const pill = document.createElement("button");
+      pill.type = "button";
+      if (b.enabled) {
+        const cntTxt = m.totalQuestions ? `・${m.totalQuestions.toLocaleString()} 題` : "";
+        pill.className = `book-pill ${b.id === activeBook ? "on" : ""}`;
+        pill.textContent = `${b.id === activeBook ? "📘 " : "📗 "}${b.label}${cntTxt} ✓`;
+        pill.addEventListener("click", () => switchBook(b.id));
+      } else {
+        pill.className = "book-pill todo";
+        pill.disabled = true;
+        pill.textContent = `${b.label}（待匯入）`;
+      }
+      bookBar.appendChild(pill);
+    }
+    root.appendChild(bookBar);
+
     const def = getSubjDef(activeSubj);
-    const manifest = getManifest(activeSubj);
+    const bDef = getBookDef(activeBook);
+    const manifest = getManifest(activeBook, activeSubj);
     const chapters = manifest.chapters || [];
     const categories = manifest.categories || [];
 
-    const recs = Object.values(state.records).filter((r) => r.sb === activeSubj);
+    const recs = Object.values(state.records).filter((r) => (r.bk || "b5") === activeBook && r.sb === activeSubj);
     const doneCnt = recs.length;
     const okCnt = recs.filter((r) => r.c === 1).length;
     const acc = doneCnt ? `${Math.round((okCnt / doneCnt) * 100)}%` : "—";
@@ -288,8 +398,8 @@
     hero.className = `hero ${activeSubj}`;
     hero.innerHTML = `
       <div>
-        <h2>${def.label}｜全題本 ${(manifest.totalQuestions || 0).toLocaleString()} 題 × AI 家教</h2>
-        <p>${def.desc}</p>
+        <h2>${def.label.split(" ")[0]} ${bDef.badge}${def.badge}｜全題本 ${(manifest.totalQuestions || 0).toLocaleString()} 題 × AI 家教</h2>
+        <p>${bDef.desc[activeSubj]}</p>
         <div class="hero-btns">
           <button type="button" class="btn-white" id="go-all-btn">⚡ 全冊隨機抽考</button>
           <button type="button" class="btn-glass" id="go-lit-btn">📖 素養題組特訓</button>
@@ -297,19 +407,18 @@
       </div>
       <div class="stats-box">
         <div><div class="stat-v">${doneCnt}/${manifest.totalQuestions || 0}</div><div class="stat-l">已刷題數</div></div>
-        <div><div class="stat-v">${acc}</div><div class="stat-l">本科正確率</div></div>
+        <div><div class="stat-v">${acc}</div><div class="stat-l">本冊正確率</div></div>
         <div><div class="stat-v">${state.streak} 🔥</div><div class="stat-l">連續答對</div></div>
       </div>
     `;
     hero.querySelector("#go-all-btn").addEventListener("click", () =>
-      startFilteredQuiz({ chIds: chapters.map((c) => c.id), titlePrefix: `${def.badge}全冊抽考` })
+      startFilteredQuiz({ chIds: chapters.map((c) => c.id), titlePrefix: `${bDef.badge}${def.badge}全冊抽考` })
     );
     hero.querySelector("#go-lit-btn").addEventListener("click", () =>
-      startFilteredQuiz({ chIds: chapters.map((c) => c.id), forceSource: "literacy", titlePrefix: `${def.badge}素養題組特訓` })
+      startFilteredQuiz({ chIds: chapters.map((c) => c.id), forceSource: "literacy", titlePrefix: `${bDef.badge}${def.badge}素養題組特訓` })
     );
     root.appendChild(hero);
 
-    // 篩選卡
     const fCard = document.createElement("section");
     fCard.className = "filter-card";
     const matchPill = document.createElement("span");
@@ -385,7 +494,6 @@
     fCard.appendChild(rowDiff);
     root.appendChild(fCard);
 
-    // 章節卡片
     const chDone = {}, chRight = {};
     for (const r of recs) {
       if (r.ch) {
@@ -407,7 +515,7 @@
       card.innerHTML = `
         <div class="ch-top">
           <span class="ch-code">${ch.code} · ${ch.total} 題</span>
-          <span style="font-size:0.78rem;color:var(--muted)">${def.badge}</span>
+          <span style="font-size:0.78rem;color:var(--muted)">${bDef.badge}・${def.badge}</span>
         </div>
         <div class="ch-title">${ch.icon} ${ch.title}</div>
         <div class="subsec-wrap"></div>
@@ -439,7 +547,8 @@
   function renderQuiz(root) {
     const q = queue[curIdx];
     if (!q) return;
-    const kb = getSubtopicKB(q.subjectId, q.subCode) || {
+    const qBook = q.bookId || activeBook;
+    const kb = getSubtopicKB(qBook, q.subjectId, q.subCode) || {
       name: q.subTopic || q.subCode,
       hint: "先抓出題幹中的時代背景、地理條件或關鍵人物，再逐一消去錯誤選項！",
       core: "掌握本節課本核心概念與因果關係。",
@@ -475,6 +584,7 @@
     meta.className = "qmeta";
     meta.innerHTML = `
       <div class="qtags">
+        <span class="qtag">${getBookDef(qBook).badge}</span>
         <span class="qtag">${kb.name}</span>
         <span class="qtag">${q.sourceBadge} #${q.qid}</span>
         <span class="qtag">難度：${q.diff}</span>
@@ -524,9 +634,7 @@
         else if (k === ans.selected && !ans.correct) b.classList.add("wrong");
       }
       b.innerHTML = `<span class="opt-key">${k}</span><span>${(q.optionsHtml[k] || "").replace(/\n/g, "<br>")}</span>`;
-      if (!ans) {
-        b.addEventListener("click", () => chooseOption(q, k));
-      }
+      if (!ans) b.addEventListener("click", () => chooseOption(q, k));
       opts.appendChild(b);
     }
     card.appendChild(opts);
@@ -641,7 +749,7 @@
     if (sessionAns.has(q.id)) return;
     const ok = key === q.answer;
     sessionAns.set(q.id, { selected: key, correct: ok });
-    state.records[q.id] = { s: key, c: ok ? 1 : 0, ch: q.chapterId, sb: q.subjectId };
+    state.records[q.id] = { s: key, c: ok ? 1 : 0, ch: q.chapterId, sb: q.subjectId, bk: q.bookId || activeBook };
     if (ok) {
       state.streak += 1;
       state.wrongIds = state.wrongIds.filter((id) => id !== q.id);
@@ -655,12 +763,13 @@
 
   async function renderReview(root) {
     const def = getSubjDef(activeSubj);
+    const bDef = getBookDef(activeBook);
     const tabs = document.createElement("div");
     tabs.className = "tabs";
     for (const [mk, ml] of [
       ["wrong", `📕 錯題本 (${state.wrongIds.length})`],
       ["bookmark", `⭐ 重點收藏 (${state.bookmarkIds.length})`],
-      ["diag", `📊 ${def.badge}章節診斷`]
+      ["diag", `📊 ${bDef.badge}${def.badge}章節診斷`]
     ]) {
       const b = document.createElement("button");
       b.type = "button";
@@ -672,10 +781,10 @@
     root.appendChild(tabs);
 
     if (reviewMode === "diag") {
-      const chs = getChapters(activeSubj);
+      const chs = getChapters(activeBook, activeSubj);
       const chDone = {}, chRight = {};
       for (const r of Object.values(state.records)) {
-        if (r.sb === activeSubj && r.ch) {
+        if ((r.bk || "b5") === activeBook && r.sb === activeSubj && r.ch) {
           chDone[r.ch] = (chDone[r.ch] || 0) + 1;
           if (r.c === 1) chRight[r.ch] = (chRight[r.ch] || 0) + 1;
         }
@@ -700,7 +809,7 @@
           </div>
         `;
         item.querySelector("button").addEventListener("click", () =>
-          startFilteredQuiz({ subjId: activeSubj, chIds: [ch.id], titlePrefix: `${ch.code}｜${ch.title}` })
+          startFilteredQuiz({ bookId: activeBook, subjId: activeSubj, chIds: [ch.id], titlePrefix: `${ch.code}｜${ch.title}` })
         );
         list.appendChild(item);
       }
@@ -713,11 +822,19 @@
       const pairs = new Map();
       for (const id of ids) {
         const rec = state.records[id];
-        const sb = rec?.sb || (id.startsWith("his-") ? "his" : "geo");
-        if (rec?.ch) pairs.set(`${sb}:${rec.ch}`, [sb, rec.ch]);
-        else getChapters(sb).forEach((c) => pairs.set(`${sb}:${c.id}`, [sb, c.id]));
+        let bk = rec?.bk || "b5";
+        let sb = rec?.sb || "geo";
+        const mPrefix = id.match(/^(b\d+)_(geo|his)-/);
+        if (mPrefix) { bk = mPrefix[1]; sb = mPrefix[2]; }
+        else if (id.startsWith("his-")) { bk = "b5"; sb = "his"; }
+        else if (id.startsWith("geo-")) { bk = "b5"; sb = "geo"; }
+        if (rec?.ch) pairs.set(`${bk}:${sb}:${rec.ch}`, [bk, sb, rec.ch]);
+        else {
+          await ensureManifestLoaded(bk, sb).catch(() => null);
+          getChapters(bk, sb).forEach((c) => pairs.set(`${bk}:${sb}:${c.id}`, [bk, sb, c.id]));
+        }
       }
-      await Promise.all([...pairs.values()].map(([sb, c]) => ensureChapterLoaded(sb, c).catch(() => null)));
+      await Promise.all([...pairs.values()].map(([bk, sb, c]) => ensureChapterLoaded(bk, sb, c).catch(() => null)));
     }
     const list = ids.map((id) => Q_MAP.get(id)).filter(Boolean);
     if (!list.length) {
@@ -750,8 +867,9 @@
     wrap.className = "review-list";
     for (const q of list.slice(0, 60)) {
       const rec = state.records[q.id];
-      const kb = getSubtopicKB(q.subjectId, q.subCode);
-      const badge = getSubjDef(q.subjectId).badge;
+      const qBk = q.bookId || rec?.bk || "b5";
+      const kb = getSubtopicKB(qBk, q.subjectId, q.subCode);
+      const badge = `${getBookDef(qBk).badge}・${getSubjDef(q.subjectId).badge}`;
       const box = document.createElement("article");
       box.className = "wrec";
       box.innerHTML = `
@@ -808,7 +926,6 @@
         if (personaSel) personaSel.value = state.persona;
         dlg.showModal();
       });
-      // Fallback for browsers without <dialog closedby="any">
       if (!("closedBy" in HTMLDialogElement.prototype)) {
         dlg.addEventListener("click", (event) => {
           if (event.target !== dlg) return;
@@ -841,7 +958,6 @@
       });
     }
 
-    // PWA 安裝（遵循 modern-web-guidance: install-web-app）
     const supportsWebInstall = typeof Navigator.prototype.install === "function";
     let deferredInstallPrompt;
     if (installBtn) {
@@ -880,6 +996,7 @@
     }
   }
 
+  preloadEnabledManifests();
   setupDialogAndPWA();
   render();
 })();

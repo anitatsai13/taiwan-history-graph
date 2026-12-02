@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d63b8">
+  <title>國三上 地理與歷史 刷題王 PWA</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">🧭</span>
+        <div>
+          <h1>國三上 地理 × 歷史 刷題王</h1>
+          <p>第 5 冊世界地理・世界史全題本｜離線 PWA ＋ AI 專屬家教</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="../index.html" class="btn-outline" style="text-decoration:none">← 回歷史複習首頁</a>
+        <button id="install-app" type="button" class="btn-outline" hidden>📲 安裝 APP</button>
+        <button id="open-settings" type="button" class="btn-primary">🤖 AI 家教設定</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app-root"></main>
+
+  <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-title">
+    <div class="dlg-head">
+      <h1 id="settings-title">🤖 AI 專屬家教設定與離線狀態</h1>
+      <form method="dialog">
+        <button type="submit" class="dlg-close" aria-label="關閉設定視窗">✕</button>
+      </form>
+    </div>
+    <div class="dlg-body">
+      <p class="dlg-desc">
+        本 APP 內建全部題庫與「思路導航・口訣」。若填入 Gemini API Key，答題後即可與 <b>AI 專屬家教</b>進行一對一深度追問對話（僅存於本機 <code>localStorage</code>）。
+      </p>
+      <label class="field-lbl" for="gemini-key-input">Gemini API Key（選填）</label>
+      <input id="gemini-key-input" type="password" autocomplete="off" placeholder="AIza...">
+
+      <label class="field-lbl" for="persona-select">家教說話風格</label>
+      <select id="persona-select">
+        <option value="humorous">😎 幽默熱血名師</option>
+        <option value="warm">🥰 溫柔暖心助教</option>
+        <option value="coach">🔥 會考速攻教練</option>
+      </select>
+
+      <p id="install-status" class="status-note" role="status"></p>
+
+      <div class="dlg-actions">
+        <button type="button" id="clear-progress-btn" class="btn-danger">清除本機刷題紀錄</button>
+        <div class="dlg-actions-right">
+          <form method="dialog">
+            <button type="submit" class="btn-outline">取消</button>
+          </form>
+          <button type="button" id="save-settings-btn" class="btn-primary">儲存設定</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./data/geo_manifest.js"></script>
+  <script src="./data/his_manifest.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

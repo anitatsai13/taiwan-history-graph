@@ -1,0 +1,885 @@
+(function () {
+  "use strict";
+
+  const SUBJECT_DEFS = [
+    { id: "geo", label: "🌍 國三上地理", badge: "地理", desc: "世界地理（上）：歐洲、俄羅斯、北美洲、中南美洲、大洋洲、兩極與全球氣候變遷。" },
+    { id: "his", label: "🏛️ 國三上歷史", badge: "歷史", desc: "世界史（上）：亞非古文明、希臘羅馬、普世宗教、文藝復興與宗改、大航海、科學啟蒙與工業革命。" }
+  ];
+
+  const STORAGE_KEY = "soc_shuati_9a_v1";
+  const ACTIVE_SUBJ_KEY = "soc_shuati_active_subj";
+  const API_KEY_STORAGE = "shuati_gemini_api_key";
+
+  const PERSONAS = {
+    humorous: {
+      label: "😎 幽默熱血名師",
+      promptStyle: "你是一位幽默、熱血、很懂台灣國中學生的社會科（地理歷史）王牌家教老師，說話生動親切、擅長用因果故事與口訣幫助記憶。"
+    },
+    warm: {
+      label: "🥰 溫柔暖心助教",
+      promptStyle: "你是一位溫柔、超有耐心的社會科暖心學姊助教，會一步一步帶著學生釐清地圖線索、時間軸與史料關鍵字。"
+    },
+    coach: {
+      label: "🔥 會考速攻教練",
+      promptStyle: "你是一位精準俐落的國中會考社會科速攻總教練，直指核心考點、題幹關鍵字與消去法破題。"
+    }
+  };
+
+  window.SOC_MANIFESTS = window.SOC_MANIFESTS || {};
+  window.SOC_BANKS = window.SOC_BANKS || {};
+
+  const Q_MAP = new Map();
+  const loadingPromises = new Map();
+  const sessionAns = new Map();
+  const chatHist = new Map();
+
+  let activeSubj = (() => {
+    try {
+      const s = localStorage.getItem(ACTIVE_SUBJ_KEY);
+      if (s === "geo" || s === "his") return s;
+    } catch (_) {}
+    return "geo";
+  })();
+
+  let state = loadState();
+  let subView = "lobby"; // lobby | quiz | review
+  let reviewMode = "wrong"; // wrong | bookmark | diag
+  let queue = [];
+  let queueTitle = "";
+  let curIdx = 0;
+
+  let filterSources = new Set(getCategories(activeSubj).map((c) => c.id));
+  let filterDiffs = new Set(["易", "中", "難"]);
+  let filterLimit = 20;
+  let filterUnseenFirst = true;
+
+  function getSubjDef(id = activeSubj) {
+    return SUBJECT_DEFS.find((s) => s.id === id) || SUBJECT_DEFS[0];
+  }
+  function getManifest(id = activeSubj) {
+    return window.SOC_MANIFESTS[id] || { chapters: [], categories: [], subtopicKB: {}, totalQuestions: 0 };
+  }
+  function getChapters(id = activeSubj) {
+    return getManifest(id).chapters || [];
+  }
+  function getCategories(id = activeSubj) {
+    return getManifest(id).categories || [];
+  }
+  function getBank(id = activeSubj) {
+    window.SOC_BANKS[id] = window.SOC_BANKS[id] || {};
+    return window.SOC_BANKS[id];
+  }
+  function getSubtopicKB(id, subCode) {
+    return getManifest(id).subtopicKB?.[subCode] || null;
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        return {
+          records: p.records || {},
+          wrongIds: Array.isArray(p.wrongIds) ? p.wrongIds : [],
+          bookmarkIds: Array.isArray(p.bookmarkIds) ? p.bookmarkIds : [],
+          streak: Number(p.streak) || 0,
+          persona: PERSONAS[p.persona] ? p.persona : "humorous"
+        };
+      }
+    } catch (_) {}
+    return { records: {}, wrongIds: [], bookmarkIds: [], streak: 0, persona: "humorous" };
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  function getApiKey() {
+    try {
+      return (localStorage.getItem(API_KEY_STORAGE) || "").trim();
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function ensureChapterLoaded(subjId, chId) {
+    const bank = getBank(subjId);
+    if (bank[chId]) {
+      for (const q of bank[chId]) Q_MAP.set(q.id, q);
+      return Promise.resolve(bank[chId]);
+    }
+    const key = `${subjId}:${chId}`;
+    if (loadingPromises.has(key)) return loadingPromises.get(key);
+    const p = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = `./data/${subjId}_${chId}.js`;
+      s.onload = () => {
+        const arr = getBank(subjId)[chId] || [];
+        for (const q of arr) Q_MAP.set(q.id, q);
+        resolve(arr);
+      };
+      s.onerror = () => reject(new Error("題庫載入失敗"));
+      document.head.appendChild(s);
+    });
+    loadingPromises.set(key, p);
+    return p;
+  }
+
+  function switchSubject(subjId) {
+    if (subjId === activeSubj) return;
+    activeSubj = subjId;
+    try { localStorage.setItem(ACTIVE_SUBJ_KEY, subjId); } catch (_) {}
+    filterSources = new Set(getCategories(subjId).map((c) => c.id));
+    subView = "lobby";
+    render();
+  }
+
+  function estimateMatchCount() {
+    const m = getManifest(activeSubj);
+    const cats = getCategories(activeSubj);
+    const chs = getChapters(activeSubj);
+    const bank = getBank(activeSubj);
+    if (!filterSources.size || !filterDiffs.size) return 0;
+    if (filterSources.size === cats.length && filterDiffs.size === 3) return m.totalQuestions || 0;
+    let sum = 0;
+    for (const ch of chs) {
+      if (bank[ch.id]) {
+        sum += bank[ch.id].filter((q) => filterSources.has(q.sourceType) && filterDiffs.has(q.diff)).length;
+      } else {
+        const sCnt = Object.entries(ch.sources || {}).filter(([k]) => filterSources.has(k)).reduce((a, [, v]) => a + v, 0);
+        const dRatio = Object.entries(ch.diffs || {}).filter(([k]) => filterDiffs.has(k)).reduce((a, [, v]) => a + v, 0) / Math.max(1, ch.total);
+        sum += Math.round(sCnt * dRatio);
+      }
+    }
+    return sum;
+  }
+
+  function packSessionQuestions(pool, limit, unseenFirst) {
+    const units = [];
+    const gMap = new Map();
+    for (const q of pool) {
+      if (q.isGroup && q.groupId) {
+        if (!gMap.has(q.groupId)) {
+          const u = { items: [], unseen: false };
+          gMap.set(q.groupId, u);
+          units.push(u);
+        }
+        const u = gMap.get(q.groupId);
+        u.items.push(q);
+        if (!state.records[q.id]) u.unseen = true;
+      } else {
+        units.push({ items: [q], unseen: !state.records[q.id] });
+      }
+    }
+    const shuf = (a) => {
+      const c = [...a];
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    };
+    const ord = unseenFirst
+      ? [...shuf(units.filter((u) => u.unseen)), ...shuf(units.filter((u) => !u.unseen))]
+      : shuf(units);
+    const out = [];
+    for (const u of ord) {
+      if (out.length >= limit) break;
+      for (const it of u.items) out.push(it);
+    }
+    return out;
+  }
+
+  async function startFilteredQuiz({ subjId = activeSubj, chIds, subCode = null, forceSource = null, titlePrefix }) {
+    const effSrc = forceSource ? new Set([forceSource]) : filterSources;
+    if (!effSrc.size || !filterDiffs.size) {
+      alert("請先勾選至少一種「題本來源」與「難易度」！");
+      return;
+    }
+    await Promise.all(chIds.map((id) => ensureChapterLoaded(subjId, id)));
+    const bank = getBank(subjId);
+    const pool = [];
+    for (const cid of chIds) {
+      for (const q of bank[cid] || []) {
+        if (subCode && q.subCode !== subCode) continue;
+        if (!effSrc.has(q.sourceType)) continue;
+        if (!filterDiffs.has(q.diff)) continue;
+        pool.push(q);
+      }
+    }
+    if (!pool.length) {
+      alert("此篩選範圍內沒有對應題目，請放寬題源或難度條件！");
+      return;
+    }
+    queue = packSessionQuestions(pool, filterLimit, filterUnseenFirst);
+    queueTitle = `${titlePrefix}（共 ${queue.length} 題）`;
+    curIdx = 0;
+    sessionAns.clear();
+    subView = "quiz";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function render() {
+    const root = document.getElementById("app-root");
+    if (!root) return;
+    root.replaceChildren();
+
+    const subnav = document.createElement("div");
+    subnav.className = "subnav";
+    const wrongCnt = state.wrongIds.length;
+    subnav.innerHTML = `
+      <div class="tabs">
+        <button type="button" class="tab-btn ${subView === "lobby" ? "active" : ""}" data-view="lobby">🏠 題本大廳</button>
+        <button type="button" class="tab-btn ${subView === "quiz" ? "active" : ""}" data-view="quiz">✍️ 作答練習</button>
+        <button type="button" class="tab-btn ${subView === "review" ? "active" : ""}" data-view="review">
+          📕 錯題本與診斷${wrongCnt ? `<span class="badge-cnt">${wrongCnt}</span>` : ""}
+        </button>
+      </div>
+      <span style="font-size:0.8rem;color:var(--muted)">第 5 冊：地理 1,420 題 ＋ 歷史 1,297 題</span>
+    `;
+    subnav.querySelectorAll("[data-view]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        subView = b.dataset.view;
+        if (subView === "quiz" && queue.length === 0) {
+          const firstCh = getChapters(activeSubj)[0];
+          if (firstCh) {
+            await startFilteredQuiz({ chIds: [firstCh.id], titlePrefix: `${firstCh.code}｜${firstCh.title}` });
+            return;
+          }
+        }
+        render();
+      });
+    });
+    root.appendChild(subnav);
+
+    if (subView === "lobby") renderLobby(root);
+    else if (subView === "quiz") renderQuiz(root);
+    else renderReview(root);
+  }
+
+  function renderLobby(root) {
+    const subjBar = document.createElement("div");
+    subjBar.className = "subj-bar";
+    for (const s of SUBJECT_DEFS) {
+      const m = getManifest(s.id);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `subj-pill ${s.id === activeSubj ? `on-${s.id}` : ""}`;
+      btn.textContent = `${s.label}（${(m.totalQuestions || 0).toLocaleString()} 題）`;
+      btn.addEventListener("click", () => switchSubject(s.id));
+      subjBar.appendChild(btn);
+    }
+    root.appendChild(subjBar);
+
+    const def = getSubjDef(activeSubj);
+    const manifest = getManifest(activeSubj);
+    const chapters = manifest.chapters || [];
+    const categories = manifest.categories || [];
+
+    const recs = Object.values(state.records).filter((r) => r.sb === activeSubj);
+    const doneCnt = recs.length;
+    const okCnt = recs.filter((r) => r.c === 1).length;
+    const acc = doneCnt ? `${Math.round((okCnt / doneCnt) * 100)}%` : "—";
+
+    const hero = document.createElement("section");
+    hero.className = `hero ${activeSubj}`;
+    hero.innerHTML = `
+      <div>
+        <h2>${def.label}｜全題本 ${(manifest.totalQuestions || 0).toLocaleString()} 題 × AI 家教</h2>
+        <p>${def.desc}</p>
+        <div class="hero-btns">
+          <button type="button" class="btn-white" id="go-all-btn">⚡ 全冊隨機抽考</button>
+          <button type="button" class="btn-glass" id="go-lit-btn">📖 素養題組特訓</button>
+        </div>
+      </div>
+      <div class="stats-box">
+        <div><div class="stat-v">${doneCnt}/${manifest.totalQuestions || 0}</div><div class="stat-l">已刷題數</div></div>
+        <div><div class="stat-v">${acc}</div><div class="stat-l">本科正確率</div></div>
+        <div><div class="stat-v">${state.streak} 🔥</div><div class="stat-l">連續答對</div></div>
+      </div>
+    `;
+    hero.querySelector("#go-all-btn").addEventListener("click", () =>
+      startFilteredQuiz({ chIds: chapters.map((c) => c.id), titlePrefix: `${def.badge}全冊抽考` })
+    );
+    hero.querySelector("#go-lit-btn").addEventListener("click", () =>
+      startFilteredQuiz({ chIds: chapters.map((c) => c.id), forceSource: "literacy", titlePrefix: `${def.badge}素養題組特訓` })
+    );
+    root.appendChild(hero);
+
+    // 篩選卡
+    const fCard = document.createElement("section");
+    fCard.className = "filter-card";
+    const matchPill = document.createElement("span");
+    matchPill.className = "match-pill";
+    const refreshMatch = () => {
+      const m = estimateMatchCount();
+      matchPill.textContent = m > 0 ? `符合題數：約 ${m.toLocaleString()} 題` : "請至少勾選 1 種題源與難度";
+    };
+    refreshMatch();
+
+    const fHead = document.createElement("div");
+    fHead.className = "filter-head";
+    fHead.innerHTML = `<strong>🎯 刷題篩選條件</strong>`;
+    fHead.appendChild(matchPill);
+    fCard.appendChild(fHead);
+
+    const rowSrc = document.createElement("div");
+    rowSrc.className = "filter-row";
+    rowSrc.innerHTML = `<span class="filter-lbl">📂 題本來源</span>`;
+    for (const cat of categories) {
+      const lbl = document.createElement("label");
+      lbl.className = "check-chip";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = filterSources.has(cat.id);
+      cb.addEventListener("change", () => {
+        if (cb.checked) filterSources.add(cat.id);
+        else filterSources.delete(cat.id);
+        refreshMatch();
+      });
+      lbl.append(cb, document.createTextNode(cat.name));
+      rowSrc.appendChild(lbl);
+    }
+    fCard.appendChild(rowSrc);
+
+    const rowDiff = document.createElement("div");
+    rowDiff.className = "filter-row";
+    rowDiff.innerHTML = `<span class="filter-lbl">📊 難易度與題數</span>`;
+    for (const d of ["易", "中", "難"]) {
+      const lbl = document.createElement("label");
+      lbl.className = "check-chip";
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = filterDiffs.has(d);
+      cb.addEventListener("change", () => {
+        if (cb.checked) filterDiffs.add(d);
+        else filterDiffs.delete(d);
+        refreshMatch();
+      });
+      lbl.append(cb, document.createTextNode(d));
+      rowDiff.appendChild(lbl);
+    }
+    const selLimit = document.createElement("select");
+    for (const n of [10, 20, 30, 50]) {
+      const opt = document.createElement("option");
+      opt.value = n;
+      opt.textContent = `每次 ${n} 題`;
+      if (filterLimit === n) opt.selected = true;
+      selLimit.appendChild(opt);
+    }
+    selLimit.addEventListener("change", () => { filterLimit = Number(selLimit.value); });
+    rowDiff.appendChild(selLimit);
+
+    const unseenLbl = document.createElement("label");
+    unseenLbl.className = "check-chip";
+    const unseenCb = document.createElement("input");
+    unseenCb.type = "checkbox";
+    unseenCb.checked = filterUnseenFirst;
+    unseenCb.addEventListener("change", () => { filterUnseenFirst = unseenCb.checked; });
+    unseenLbl.append(unseenCb, document.createTextNode("優先抽未寫過的題目"));
+    rowDiff.appendChild(unseenLbl);
+
+    fCard.appendChild(rowDiff);
+    root.appendChild(fCard);
+
+    // 章節卡片
+    const chDone = {}, chRight = {};
+    for (const r of recs) {
+      if (r.ch) {
+        chDone[r.ch] = (chDone[r.ch] || 0) + 1;
+        if (r.c === 1) chRight[r.ch] = (chRight[r.ch] || 0) + 1;
+      }
+    }
+
+    const grid = document.createElement("section");
+    grid.className = "ch-grid";
+    for (const ch of chapters) {
+      const d = chDone[ch.id] || 0;
+      const ok = chRight[ch.id] || 0;
+      const pct = ch.total ? Math.round((d / ch.total) * 100) : 0;
+      const accTxt = d ? `答對率 ${Math.round((ok / d) * 100)}%` : "尚未作答";
+
+      const card = document.createElement("article");
+      card.className = "ch-card";
+      card.innerHTML = `
+        <div class="ch-top">
+          <span class="ch-code">${ch.code} · ${ch.total} 題</span>
+          <span style="font-size:0.78rem;color:var(--muted)">${def.badge}</span>
+        </div>
+        <div class="ch-title">${ch.icon} ${ch.title}</div>
+        <div class="subsec-wrap"></div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="ch-foot">
+          <span>已刷 ${d}/${ch.total} · ${accTxt}</span>
+          <button type="button" class="btn-primary btn-sm">刷本章 →</button>
+        </div>
+      `;
+      const subWrap = card.querySelector(".subsec-wrap");
+      for (const s of ch.subSections || []) {
+        const sb = document.createElement("button");
+        sb.type = "button";
+        sb.className = "subsec-btn";
+        sb.textContent = `${s.name} (${s.count})`;
+        sb.addEventListener("click", () =>
+          startFilteredQuiz({ chIds: [ch.id], subCode: s.code, titlePrefix: s.name })
+        );
+        subWrap.appendChild(sb);
+      }
+      card.querySelector(".btn-primary").addEventListener("click", () =>
+        startFilteredQuiz({ chIds: [ch.id], titlePrefix: `${ch.code}｜${ch.title}` })
+      );
+      grid.appendChild(card);
+    }
+    root.appendChild(grid);
+  }
+
+  function renderQuiz(root) {
+    const q = queue[curIdx];
+    if (!q) return;
+    const kb = getSubtopicKB(q.subjectId, q.subCode) || {
+      name: q.subTopic || q.subCode,
+      hint: "先抓出題幹中的時代背景、地理條件或關鍵人物，再逐一消去錯誤選項！",
+      core: "掌握本節課本核心概念與因果關係。",
+      tip: "看清題幹問的是「正確」還是「錯誤／不包括」！"
+    };
+
+    const head = document.createElement("div");
+    head.className = "quiz-head";
+    head.innerHTML = `<strong>${queueTitle}</strong><span style="font-size:0.86rem;color:var(--muted)">第 ${curIdx + 1} / ${queue.length} 題</span>`;
+    root.appendChild(head);
+
+    const pills = document.createElement("div");
+    pills.className = "q-pills";
+    queue.forEach((it, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "qpill";
+      b.textContent = `Q${idx + 1}`;
+      const a = sessionAns.get(it.id);
+      if (idx === curIdx) b.classList.add("cur");
+      if (a) b.classList.add(a.correct ? "ok" : "ng");
+      b.addEventListener("click", () => { curIdx = idx; render(); });
+      pills.appendChild(b);
+    });
+    root.appendChild(pills);
+
+    const ans = sessionAns.get(q.id);
+    const saved = state.bookmarkIds.includes(q.id);
+    const card = document.createElement("article");
+    card.className = "qcard";
+
+    const meta = document.createElement("div");
+    meta.className = "qmeta";
+    meta.innerHTML = `
+      <div class="qtags">
+        <span class="qtag">${kb.name}</span>
+        <span class="qtag">${q.sourceBadge} #${q.qid}</span>
+        <span class="qtag">難度：${q.diff}</span>
+      </div>
+    `;
+    const metaBtns = document.createElement("div");
+    metaBtns.style.cssText = "display:flex;gap:6px";
+    const hintBtn = document.createElement("button");
+    hintBtn.type = "button";
+    hintBtn.className = "btn-outline btn-sm";
+    hintBtn.textContent = "💡 思路導航";
+    const bmBtn = document.createElement("button");
+    bmBtn.type = "button";
+    bmBtn.className = "btn-outline btn-sm";
+    bmBtn.textContent = saved ? "⭐ 已收藏" : "☆ 收藏";
+    bmBtn.addEventListener("click", () => {
+      if (state.bookmarkIds.includes(q.id)) state.bookmarkIds = state.bookmarkIds.filter((x) => x !== q.id);
+      else state.bookmarkIds.push(q.id);
+      saveState();
+      render();
+    });
+    metaBtns.append(hintBtn, bmBtn);
+    meta.appendChild(metaBtns);
+    card.appendChild(meta);
+
+    if (q.isGroup && q.groupHtml) {
+      const gb = document.createElement("div");
+      gb.className = "group-box";
+      gb.innerHTML = `<b>${q.groupTitle || "📖 題組閱讀"}</b><br>${q.groupHtml.replace(/\n/g, "<br>")}`;
+      card.appendChild(gb);
+    }
+
+    const stem = document.createElement("div");
+    stem.className = "qstem";
+    stem.innerHTML = `${curIdx + 1}. ${q.stemHtml.replace(/\n/g, "<br>")}`;
+    card.appendChild(stem);
+
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    for (const k of ["A", "B", "C", "D"]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt-btn";
+      if (ans) {
+        b.disabled = true;
+        if (k === q.answer) b.classList.add("correct");
+        else if (k === ans.selected && !ans.correct) b.classList.add("wrong");
+      }
+      b.innerHTML = `<span class="opt-key">${k}</span><span>${(q.optionsHtml[k] || "").replace(/\n/g, "<br>")}</span>`;
+      if (!ans) {
+        b.addEventListener("click", () => chooseOption(q, k));
+      }
+      opts.appendChild(b);
+    }
+    card.appendChild(opts);
+
+    const hintBox = document.createElement("div");
+    hintBox.className = "hint-box";
+    hintBox.hidden = true;
+    hintBox.innerHTML = `<b>💡 思路導航：</b>${kb.hint}`;
+    hintBtn.addEventListener("click", () => { hintBox.hidden = !hintBox.hidden; });
+    card.appendChild(hintBox);
+
+    if (ans) {
+      const banner = document.createElement("div");
+      banner.className = `res-banner ${ans.correct ? "correct" : "wrong"}`;
+      banner.innerHTML = `
+        <div>
+          <h4>${ans.correct ? "🎉 恭喜答對！" : `❌ 差一點點！你選 (${ans.selected}) ｜ 正確答案 (${q.answer})`}</h4>
+          <p>${ans.correct ? "觀念清楚，繼續保持連勝！" : "別灰心，把這題的關鍵線索記下來就賺到了！"}</p>
+        </div>
+      `;
+      card.appendChild(banner);
+
+      const tutor = document.createElement("div");
+      tutor.className = "tutor-card";
+      const wrongHook = !ans.correct && q.wrongHooks?.[ans.selected] ? `<div class="tutor-block"><b>⚠️ 選項 (${ans.selected}) 誘答盲點：</b>${q.wrongHooks[ans.selected]}</div>` : "";
+      const expBlock = q.expHtml ? `<div class="tutor-block"><b>📖 原題詳解：</b>${q.expHtml.replace(/\n/g, "<br>")}</div>` : "";
+      tutor.innerHTML = `
+        <h5>🤖 AI 專屬家教（${PERSONAS[state.persona].label}）</h5>
+        ${wrongHook}
+        ${expBlock}
+        <div class="tutor-block"><b>📌 本節核心重點：</b>${kb.core}</div>
+        <div class="tutor-block"><b>🧠 記憶口訣：</b>${kb.tip}</div>
+      `;
+
+      const chatBox = document.createElement("div");
+      chatBox.className = "chat-box";
+      const hist = chatHist.get(q.id) || [];
+      for (const msg of hist) {
+        const div = document.createElement("div");
+        div.className = `chat-msg ${msg.role}`;
+        div.textContent = msg.text;
+        chatBox.appendChild(div);
+      }
+
+      const form = document.createElement("form");
+      form.className = "chat-form";
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.placeholder = getApiKey() ? "針對這題問 AI 家教（例如：為什麼不選其他選項？）" : "可先於右上角填入 Gemini API Key 啟用一對一 AI 追問";
+      const sendBtn = document.createElement("button");
+      sendBtn.type = "submit";
+      sendBtn.className = "btn-primary btn-sm";
+      sendBtn.textContent = "發問";
+      form.append(inp, sendBtn);
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const txt = inp.value.trim();
+        if (!txt) return;
+        const key = getApiKey();
+        if (!key) {
+          document.getElementById("settings-dialog")?.showModal();
+          return;
+        }
+        inp.value = "";
+        hist.push({ role: "user", text: txt });
+        chatHist.set(q.id, hist);
+        render();
+        try {
+          const reply = await askGeminiTutor(key, q, ans, txt);
+          hist.push({ role: "ai", text: reply });
+        } catch (err) {
+          hist.push({ role: "ai", text: `⚠️ AI 連線失敗：${err.message}` });
+        }
+        chatHist.set(q.id, hist);
+        render();
+      });
+
+      tutor.append(chatBox, form);
+      card.appendChild(tutor);
+    }
+
+    const nav = document.createElement("div");
+    nav.className = "quiz-nav";
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "btn-outline";
+    prevBtn.textContent = "← 上一題";
+    prevBtn.disabled = curIdx === 0;
+    prevBtn.addEventListener("click", () => { if (curIdx > 0) { curIdx--; render(); } });
+
+    const backBtn = document.createElement("button");
+    backBtn.type = "button";
+    backBtn.className = "btn-outline";
+    backBtn.textContent = "回題本大廳";
+    backBtn.addEventListener("click", () => { subView = "lobby"; render(); });
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "btn-primary";
+    nextBtn.textContent = curIdx < queue.length - 1 ? "下一題 →" : "完成本回合 ✓";
+    nextBtn.addEventListener("click", () => {
+      if (curIdx < queue.length - 1) { curIdx++; render(); }
+      else { subView = "lobby"; render(); }
+    });
+    nav.append(prevBtn, backBtn, nextBtn);
+    card.appendChild(nav);
+
+    root.appendChild(card);
+  }
+
+  function chooseOption(q, key) {
+    if (sessionAns.has(q.id)) return;
+    const ok = key === q.answer;
+    sessionAns.set(q.id, { selected: key, correct: ok });
+    state.records[q.id] = { s: key, c: ok ? 1 : 0, ch: q.chapterId, sb: q.subjectId };
+    if (ok) {
+      state.streak += 1;
+      state.wrongIds = state.wrongIds.filter((id) => id !== q.id);
+    } else {
+      state.streak = 0;
+      if (!state.wrongIds.includes(q.id)) state.wrongIds.unshift(q.id);
+    }
+    saveState();
+    render();
+  }
+
+  async function renderReview(root) {
+    const def = getSubjDef(activeSubj);
+    const tabs = document.createElement("div");
+    tabs.className = "tabs";
+    for (const [mk, ml] of [
+      ["wrong", `📕 錯題本 (${state.wrongIds.length})`],
+      ["bookmark", `⭐ 重點收藏 (${state.bookmarkIds.length})`],
+      ["diag", `📊 ${def.badge}章節診斷`]
+    ]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `tab-btn ${reviewMode === mk ? "active" : ""}`;
+      b.textContent = ml;
+      b.addEventListener("click", () => { reviewMode = mk; render(); });
+      tabs.appendChild(b);
+    }
+    root.appendChild(tabs);
+
+    if (reviewMode === "diag") {
+      const chs = getChapters(activeSubj);
+      const chDone = {}, chRight = {};
+      for (const r of Object.values(state.records)) {
+        if (r.sb === activeSubj && r.ch) {
+          chDone[r.ch] = (chDone[r.ch] || 0) + 1;
+          if (r.c === 1) chRight[r.ch] = (chRight[r.ch] || 0) + 1;
+        }
+      }
+      const list = document.createElement("div");
+      list.className = "review-list";
+      for (const ch of chs) {
+        const d = chDone[ch.id] || 0;
+        const ok = chRight[ch.id] || 0;
+        const acc = d ? Math.round((ok / d) * 100) : null;
+        const item = document.createElement("div");
+        item.className = "wrec";
+        item.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong>${ch.icon} ${ch.code}｜${ch.title}</strong>
+            <span style="font-size:0.82rem">${acc === null ? "⚪ 尚未作答" : acc >= 80 ? `🟢 已掌握 (${acc}%)` : acc >= 60 ? `🟡 可再加強 (${acc}%)` : `🔴 建議複習 (${acc}%)`}</span>
+          </div>
+          <div class="bar"><i style="width:${acc ?? 0}%"></i></div>
+          <div class="wa">
+            <span>已刷 ${d} / ${ch.total} 題</span>
+            <button type="button" class="btn-primary btn-sm">加強練習 →</button>
+          </div>
+        `;
+        item.querySelector("button").addEventListener("click", () =>
+          startFilteredQuiz({ subjId: activeSubj, chIds: [ch.id], titlePrefix: `${ch.code}｜${ch.title}` })
+        );
+        list.appendChild(item);
+      }
+      root.appendChild(list);
+      return;
+    }
+
+    const ids = reviewMode === "wrong" ? state.wrongIds : state.bookmarkIds;
+    if (ids.length) {
+      const pairs = new Map();
+      for (const id of ids) {
+        const rec = state.records[id];
+        const sb = rec?.sb || (id.startsWith("his-") ? "his" : "geo");
+        if (rec?.ch) pairs.set(`${sb}:${rec.ch}`, [sb, rec.ch]);
+        else getChapters(sb).forEach((c) => pairs.set(`${sb}:${c.id}`, [sb, c.id]));
+      }
+      await Promise.all([...pairs.values()].map(([sb, c]) => ensureChapterLoaded(sb, c).catch(() => null)));
+    }
+    const list = ids.map((id) => Q_MAP.get(id)).filter(Boolean);
+    if (!list.length) {
+      const empty = document.createElement("p");
+      empty.style.cssText = "text-align:center;color:var(--muted);margin:32px 0";
+      empty.textContent = reviewMode === "wrong" ? "🎉 太棒了！目前沒有待訂正的錯題！" : "尚未收藏題目，作答時可點「☆ 收藏」！";
+      root.appendChild(empty);
+      return;
+    }
+
+    const top = document.createElement("div");
+    top.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin:12px 0";
+    top.innerHTML = `<span style="font-size:0.86rem;color:var(--muted)">共 ${list.length} 題（重測答對即移出錯題本）</span>`;
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "btn-primary btn-sm";
+    allBtn.textContent = `🔁 全部重測（${list.length} 題）`;
+    allBtn.addEventListener("click", () => {
+      queue = [...list];
+      queueTitle = reviewMode === "wrong" ? `錯題重測（${list.length} 題）` : `收藏特訓（${list.length} 題）`;
+      curIdx = 0;
+      sessionAns.clear();
+      subView = "quiz";
+      render();
+    });
+    top.appendChild(allBtn);
+    root.appendChild(top);
+
+    const wrap = document.createElement("div");
+    wrap.className = "review-list";
+    for (const q of list.slice(0, 60)) {
+      const rec = state.records[q.id];
+      const kb = getSubtopicKB(q.subjectId, q.subCode);
+      const badge = getSubjDef(q.subjectId).badge;
+      const box = document.createElement("article");
+      box.className = "wrec";
+      box.innerHTML = `
+        <div class="wtop">
+          <span>[${badge}] ${kb?.name || q.subTopic}</span>
+          <span>${q.sourceBadge} #${q.qid}・${q.diff}</span>
+        </div>
+        <div>${q.stemHtml.replace(/\n/g, "<br>")}</div>
+        <div class="wa">
+          <span>${rec ? `上次選 (${rec.s}) ｜ ` : ""}正解 (${q.answer})</span>
+          <button type="button" class="btn-outline btn-sm">單題重練 →</button>
+        </div>
+      `;
+      box.querySelector("button").addEventListener("click", () => {
+        queue = [q];
+        queueTitle = `${kb?.name || ""} 單題特訓`;
+        curIdx = 0;
+        sessionAns.clear();
+        subView = "quiz";
+        render();
+      });
+      wrap.appendChild(box);
+    }
+    root.appendChild(wrap);
+  }
+
+  async function askGeminiTutor(apiKey, q, ans, userPrompt) {
+    const sys = PERSONAS[state.persona].promptStyle;
+    const plain = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const prompt = `${sys}\n\n題目：${plain(q.stemHtml)}\n選項：\nA. ${plain(q.optionsHtml.A)}\nB. ${plain(q.optionsHtml.B)}\nC. ${plain(q.optionsHtml.C)}\nD. ${plain(q.optionsHtml.D)}\n正確答案：${q.answer}\n學生選擇：${ans.selected}\n解析：${plain(q.expHtml || "")}\n\n學生提問：${userPrompt}`;
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || "老師暫時沒有回應，請再試一次。";
+  }
+
+  function setupDialogAndPWA() {
+    const dlg = document.getElementById("settings-dialog");
+    const openBtn = document.getElementById("open-settings");
+    const keyInp = document.getElementById("gemini-key-input");
+    const personaSel = document.getElementById("persona-select");
+    const saveBtn = document.getElementById("save-settings-btn");
+    const clearBtn = document.getElementById("clear-progress-btn");
+    const installBtn = document.getElementById("install-app");
+    const installStatus = document.getElementById("install-status");
+
+    if (openBtn && dlg) {
+      openBtn.addEventListener("click", () => {
+        if (keyInp) keyInp.value = getApiKey();
+        if (personaSel) personaSel.value = state.persona;
+        dlg.showModal();
+      });
+      // Fallback for browsers without <dialog closedby="any">
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        dlg.addEventListener("click", (event) => {
+          if (event.target !== dlg) return;
+          const r = dlg.getBoundingClientRect();
+          const inside = r.top <= event.clientY && event.clientY <= r.top + r.height && r.left <= event.clientX && event.clientX <= r.left + r.width;
+          if (!inside) dlg.close();
+        });
+      }
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener("click", () => {
+        if (keyInp) {
+          try { localStorage.setItem(API_KEY_STORAGE, keyInp.value.trim()); } catch (_) {}
+        }
+        if (personaSel && PERSONAS[personaSel.value]) state.persona = personaSel.value;
+        saveState();
+        dlg?.close();
+        render();
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        if (!confirm("確定要清除本機所有地理與歷史刷題紀錄嗎？")) return;
+        state = { records: {}, wrongIds: [], bookmarkIds: [], streak: 0, persona: state.persona };
+        saveState();
+        dlg?.close();
+        render();
+      });
+    }
+
+    // PWA 安裝（遵循 modern-web-guidance: install-web-app）
+    const supportsWebInstall = typeof Navigator.prototype.install === "function";
+    let deferredInstallPrompt;
+    if (installBtn) {
+      if (supportsWebInstall) installBtn.hidden = false;
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        if (!supportsWebInstall) installBtn.hidden = false;
+      });
+      installBtn.addEventListener("click", async () => {
+        if (installBtn.getAttribute("aria-disabled") === "true") return;
+        installBtn.setAttribute("aria-disabled", "true");
+        try {
+          if (supportsWebInstall) {
+            await navigator.install();
+            if (installStatus) installStatus.textContent = "已安裝或開啟 APP。";
+            installBtn.hidden = true;
+          } else if (deferredInstallPrompt) {
+            const promptEvent = deferredInstallPrompt;
+            deferredInstallPrompt = undefined;
+            await promptEvent.prompt();
+            const { outcome } = await promptEvent.userChoice;
+            if (installStatus) installStatus.textContent = outcome === "accepted" ? "已安裝 APP。" : "已取消安裝。";
+            if (!deferredInstallPrompt) installBtn.hidden = true;
+          }
+        } catch (err) {
+          if (err.name !== "AbortError") console.error(err);
+        } finally {
+          installBtn.removeAttribute("aria-disabled");
+        }
+      });
+    }
+
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  }
+
+  setupDialogAndPWA();
+  render();
+})();

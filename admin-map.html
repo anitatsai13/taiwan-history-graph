@@ -86,11 +86,32 @@ th{background:var(--panel);font-weight:600;white-space:nowrap}
 tr.on td,tr.on th{background:color-mix(in srgb,var(--k) 12%,transparent)}
 .hl{color:var(--red);font-weight:700}
 .hb{color:var(--blue);font-weight:700}
+.adm-sbox{position:relative;display:inline-flex;align-items:center}
+#admSearch{
+  width:220px;font-size:13px;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--ink);outline:none;font-family:inherit
+}
+#admSearch:focus{border-color:var(--blue);width:260px}
+#admRes{
+  position:absolute;top:34px;right:0;width:320px;max-width:calc(100vw - 36px);max-height:52vh;
+  overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 10px 28px rgba(0,0,0,.22);padding:6px;display:none;z-index:40
+}
+#admRes.show{display:block}
+.adm-sr{padding:7px 10px;border-radius:8px;cursor:pointer;font-size:12.5px;line-height:1.45}
+.adm-sr:hover{background:var(--panel)}
+.adm-sr b{color:var(--blue)}
 </style>
 </head>
 <body>
 <header>
-  <h1>臺灣行政區劃演變<small>清帝國 → 日治 → 戰後　│　點時期按鈕看分區、背景與隸屬</small></h1>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+    <h1 style="margin:0">臺灣行政區劃演變<small>清帝國 → 日治 → 戰後　│　點時期按鈕看分區、背景與隸屬</small></h1>
+    <div class="adm-sbox">
+      <input id="admSearch" type="search" enterkeyhint="search" placeholder="🔍 搜尋時期、府縣、背景…" aria-label="搜尋行政區劃" autocomplete="off">
+      <div id="admRes"></div>
+    </div>
+  </div>
   <div class="tabs" id="tabs"></div>
 </header>
 
@@ -442,6 +463,41 @@ function show(i){
 }
 drawTable();
 show(0);
+
+/* ================= 搜尋 ================= */
+(function(){
+  const inp=document.getElementById("admSearch");
+  const res=document.getElementById("admRes");
+  if(!inp||!res)return;
+  function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
+  function strip(s){return String(s||"").replace(/<[^>]+>/g," ");}
+  function search(){
+    const q=inp.value.trim().toLowerCase();
+    if(!q){res.classList.remove("show");res.innerHTML="";return;}
+    const hits=[];
+    STAGES.forEach((s,i)=>{
+      const hay=[s.key,s.name,s.yr,s.div,s.trig,s.focus,strip(s.why),strip(s.key1),
+        s.tree.map(([f,k])=>f+" "+k.join(" ")).join(" ")].join(" ").toLowerCase();
+      if(hay.includes(q)) hits.push({s,i});
+    });
+    if(!hits.length){
+      res.innerHTML='<div class="adm-sr" style="color:var(--muted);cursor:default">找不到「'+esc(inp.value.trim())+'」</div>';
+    }else{
+      res.innerHTML=hits.map(({s,i})=>'<div class="adm-sr" data-i="'+i+'"><b>'+esc(s.key+' '+s.name)+'</b>（'+esc(s.yr)+'）<br><span style="color:var(--muted)">'+esc(s.div)+'</span></div>').join("");
+      res.querySelectorAll(".adm-sr[data-i]").forEach(el=>{
+        el.onclick=()=>{ stop(); show(+el.dataset.i); res.classList.remove("show"); };
+      });
+    }
+    res.classList.add("show");
+  }
+  inp.addEventListener("keydown",e=>{
+    if(e.key==="Enter"&&(e.isComposing||e.keyCode===229)){e.preventDefault();return;}
+    if(e.key==="Enter"){e.preventDefault();const first=res.querySelector(".adm-sr[data-i]");if(first)first.click();}
+  });
+  inp.addEventListener("input",search);
+  inp.addEventListener("focus",()=>{if(inp.value.trim())search();});
+  document.addEventListener("click",e=>{if(!e.target.closest(".adm-sbox"))res.classList.remove("show");});
+})();
 </script>
 </body>
 </html>

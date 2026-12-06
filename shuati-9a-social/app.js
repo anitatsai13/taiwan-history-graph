@@ -20,6 +20,162 @@
   const ACTIVE_BOOK_KEY = "soc_shuati_active_book";
   const API_KEY_STORAGE = "shuati_gemini_api_key";
 
+  /* ===== 會員帳號 + 雲端同步（與英文學習網同一組帳號） ===== */
+  const SUPABASE_URL = "https://cpjkraxbvdhnvjggophz.supabase.co";
+  const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNwamtyYXhidmRobnZqZ2dvcGh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIxMjkzMjcsImV4cCI6MjA5NzcwNTMyN30.M2NXDpSLT29uIChIDtAVbpL8o5oGJK3BpGgr9L8Vp1s";
+  const CLOUD = !!(SUPABASE_URL && SUPABASE_ANON && SUPABASE_URL.indexOf("http") === 0);
+  const APPID = "shuati_social";
+  const SKEY = "eg_session_v1";
+  let SESSION = loadSession();
+  let cloudSyncTimer = null;
+  let acctStatusMsg = "";
+  let acctStatusKind = "";
+  let syncingCloud = false;
+
+  function loadSession() {
+    try { return JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (_) { return null; }
+  }
+  function saveSession(s) {
+    SESSION = s;
+    try {
+      if (s) localStorage.setItem(SKEY, JSON.stringify(s));
+      else localStorage.removeItem(SKEY);
+    } catch (_) {}
+    updateTopAcctBtn();
+  }
+  function loggedIn() { return !!(SESSION && SESSION.user); }
+  function userEmail() { return loggedIn() ? SESSION.user.email : ""; }
+  function toEmail(a) { a = (a || "").trim(); return a.indexOf("@") >= 0 ? a : a + "@class.app"; }
+  function acctName() { return userEmail().replace("@class.app", ""); }
+  function escHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+  }
+
+  async function sb(path, opts) {
+    opts = opts || {};
+    const h = Object.assign({ apikey: SUPABASE_ANON, "Content-Type": "application/json" }, opts.headers || {});
+    if (SESSION && SESSION.access_token && !opts.noauth) h.Authorization = "Bearer " + SESSION.access_token;
+    const r = await fetch(SUPABASE_URL + path, Object.assign({}, opts, { headers: h }));
+    const t = await r.text();
+    let j = null;
+    try { j = t ? JSON.parse(t) : null; } catch (_) {}
+    if (!r.ok) throw new Error((j && (j.msg || j.error_description || j.error || j.message)) || ("HTTP " + r.status));
+    return j;
+  }
+  function setAuth(j) {
+    if (j && j.access_token) {
+      saveSession({
+        access_token: j.access_token,
+        refresh_token: j.refresh_token,
+        expires_at: Date.now() + ((j.expires_in || 3600) * 1000),
+        user: j.user
+      });
+    }
+  }
+  async function doSignUp(e, p) {
+    const j = await sb("/auth/v1/signup", { method: "POST", noauth: true, body: JSON.stringify({ email: toEmail(e), password: p }) });
+    setAuth(j);
+    return j;
+  }
+  async function doSignIn(e, p) {
+    const j = await sb("/auth/v1/token?grant_type=password", { method: "POST", noauth: true, body: JSON.stringify({ email: toEmail(e), password: p }) });
+    setAuth(j);
+    return j;
+  }
+  async function doRefresh() {
+    if (!SESSION || !SESSION.refresh_token) return false;
+    try {
+      const j = await sb("/auth/v1/token?grant_type=refresh_token", { method: "POST", noauth: true, body: JSON.stringify({ refresh_token: SESSION.refresh_token }) });
+      setAuth(j);
+      return true;
+    } catch (_) {
+      saveSession(null);
+      return false;
+    }
+  }
+  async function authOK() {
+    if (!SESSION) return false;
+    if (SESSION.expires_at - Date.now() < 60000) {
+      if (!(await doRefresh())) return false;
+    }
+    return loggedIn();
+  }
+  async function cloudLoad() {
+    if (!(await authOK())) return null;
+    const j = await sb("/rest/v1/mistakes?select=data&user_id=eq." + SESSION.user.id + "&app=eq." + APPID);
+    return (j && j[0] && j[0].data) || null;
+  }
+  async function cloudSave(data) {
+    if (!(await authOK())) return;
+    await sb("/rest/v1/mistakes?on_conflict=user_id,app", {
+      method: "POST",
+      headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify({ user_id: SESSION.user.id, app: APPID, data, updated_at: new Date().toISOString() })
+    });
+  }
+
+  function mergeCloudState(local, remote) {
+    if (!remote || typeof remote !== "object" || Array.isArray(remote)) return local;
+    const mergedRecords = Object.assign({}, remote.records || {});
+    for (const [id, rec] of Object.entries(local.records || {})) {
+      const rRec = mergedRecords[id];
+      if (!rRec || (rec.ts || 0) >= (rRec.ts || 0)) mergedRecords[id] = rec;
+    }
+    const wSet = new Set([...(local.wrongIds || []), ...(remote.wrongIds || [])]);
+    const wrongIds = [...wSet].filter((id) => mergedRecords[id]?.c !== 1);
+    const bookmarkIds = [...new Set([...(local.bookmarkIds || []), ...(remote.bookmarkIds || [])])];
+    return {
+      records: mergedRecords,
+      wrongIds,
+      bookmarkIds,
+      streak: Math.max(Number(local.streak) || 0, Number(remote.streak) || 0),
+      persona: PERSONAS[local.persona] ? local.persona : (PERSONAS[remote.persona] ? remote.persona : "humorous")
+    };
+  }
+
+  function scheduleCloudSync() {
+    if (!CLOUD || !loggedIn()) return;
+    clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(() => {
+      cloudSave(state).catch(() => {});
+    }, 1200);
+  }
+
+  async function syncDown(showFeedback = false) {
+    if (!CLOUD || !loggedIn()) return;
+    syncingCloud = true;
+    if (showFeedback) { acctStatusMsg = "雲端同步中…"; acctStatusKind = ""; render(); }
+    try {
+      const remote = await cloudLoad();
+      if (remote) {
+        state = mergeCloudState(state, remote);
+        saveStateLocal();
+      }
+      await cloudSave(state);
+      if (showFeedback) {
+        acctStatusMsg = "已與雲端同步完成！";
+        acctStatusKind = "ok";
+      }
+    } catch (e) {
+      if (showFeedback) {
+        acctStatusMsg = "同步失敗：" + e.message;
+        acctStatusKind = "bad";
+      }
+    } finally {
+      syncingCloud = false;
+      updateTopAcctBtn();
+      render();
+    }
+  }
+
+  function updateTopAcctBtn() {
+    const btn = document.getElementById("acct-top-btn");
+    if (!btn) return;
+    if (!CLOUD) { btn.hidden = true; return; }
+    btn.hidden = false;
+    btn.textContent = loggedIn() ? `👤 ${acctName()} ✓` : "👤 登入雲端";
+  }
+
   const PERSONAS = {
     humorous: {
       label: "😎 幽默熱血名師",
@@ -78,6 +234,12 @@
   let filterLimit = 20;
   let filterUnseenFirst = true;
 
+  let searchQuery = "";
+  let searchScope = "book"; // book | all
+  let searchResults = [];
+  let searchLoading = false;
+  let searchDone = false;
+
   function keyOf(bookId = activeBook, subjId = activeSubj) {
     return `${bookId}_${subjId}`;
   }
@@ -128,8 +290,13 @@
     return { records: {}, wrongIds: [], bookmarkIds: [], streak: 0, persona: "humorous" };
   }
 
-  function saveState() {
+  function saveStateLocal() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function saveState() {
+    saveStateLocal();
+    scheduleCloudSync();
   }
 
   function getApiKey() {
@@ -349,7 +516,265 @@
     else renderReview(root);
   }
 
+  function renderAcctCard() {
+    if (!CLOUD) return null;
+    const card = document.createElement("section");
+    card.className = "acct-card";
+    card.id = "acct-card";
+    if (loggedIn()) {
+      card.innerHTML = `
+        <div class="acct-bar">
+          <span>👤 已登入：<b>${escHtml(acctName())}</b>　<span style="color:var(--green);font-weight:700">${syncingCloud ? "☁️ 同步中…" : "☁️ 雲端同步中（與英文學習網同一組帳號）"}</span></span>
+          <div class="acct-btns">
+            <button type="button" class="btn-outline btn-sm" id="acct-sync-btn">↻ 從雲端同步</button>
+            <button type="button" class="btn-outline btn-sm" id="acct-logout-btn">登出</button>
+          </div>
+        </div>
+        ${acctStatusMsg ? `<div class="acct-msg ${acctStatusKind}">${escHtml(acctStatusMsg)}</div>` : ""}
+      `;
+      card.querySelector("#acct-sync-btn").addEventListener("click", () => syncDown(true));
+      card.querySelector("#acct-logout-btn").addEventListener("click", () => {
+        saveSession(null);
+        acctStatusMsg = "";
+        acctStatusKind = "";
+        render();
+      });
+      return card;
+    }
+
+    card.innerHTML = `
+      <div class="acct-title">👤 會員登入：登入後，錯題與紀錄會存到雲端，換裝置也看得到（與英文學習網同一組帳號）</div>
+      <form class="acct-form" id="acct-login-form">
+        <label class="visually-hidden" for="aem">姓名／座號 或 Email</label>
+        <input id="aem" name="username" type="text" placeholder="姓名／座號 或 Email" autocomplete="username" spellcheck="false" autocapitalize="off" autocorrect="off" required>
+        <label class="visually-hidden" for="apw">密碼（至少 6 碼）</label>
+        <input id="apw" name="password" type="password" placeholder="密碼（至少 6 碼）" autocomplete="current-password" required>
+        <div class="acct-btns">
+          <button type="submit" class="btn-primary btn-sm">登入</button>
+          <button type="button" class="btn-outline btn-sm" id="acct-reg-btn">註冊新帳號</button>
+        </div>
+      </form>
+      <div id="amsg" class="acct-msg ${acctStatusKind}">${escHtml(acctStatusMsg)}</div>
+    `;
+    const form = card.querySelector("#acct-login-form");
+    const emInp = card.querySelector("#aem");
+    const pwInp = card.querySelector("#apw");
+    const regBtn = card.querySelector("#acct-reg-btn");
+    const setMsg = (t, k = "") => {
+      acctStatusMsg = t;
+      acctStatusKind = k;
+      const m = card.querySelector("#amsg");
+      if (m) { m.textContent = t; m.className = "acct-msg" + (k ? " " + k : ""); }
+    };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const em = emInp.value.trim(), pw = pwInp.value;
+      if (!em || !pw) return setMsg("請輸入帳號與密碼", "bad");
+      setMsg("登入中…");
+      try {
+        await doSignIn(em, pw);
+        acctStatusMsg = "已登入並同步雲端紀錄！";
+        acctStatusKind = "ok";
+        await syncDown(false);
+      } catch (err) {
+        setMsg("登入失敗：" + err.message, "bad");
+      }
+    });
+    regBtn.addEventListener("click", async () => {
+      const em = emInp.value.trim(), pw = pwInp.value;
+      if (!em || pw.length < 6) return setMsg("請輸入帳號，密碼至少 6 碼", "bad");
+      setMsg("註冊中…");
+      try {
+        await doSignUp(em, pw);
+        if (loggedIn()) {
+          acctStatusMsg = "註冊成功並已登入！";
+          acctStatusKind = "ok";
+          await syncDown(false);
+        } else {
+          setMsg("已送出註冊，請完成驗證後登入", "ok");
+        }
+      } catch (err) {
+        setMsg("註冊失敗：" + err.message, "bad");
+      }
+    });
+    return card;
+  }
+
+  function stripHtmlText(h) {
+    return String(h || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function highlightText(txt, kw) {
+    const safe = escHtml(txt);
+    if (!kw) return safe;
+    const escRe = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return safe.replace(new RegExp(escRe, "gi"), (m) => `<span class="search-hl">${m}</span>`);
+  }
+
+  async function runSearch(queryText) {
+    const qStr = (queryText || "").trim();
+    searchQuery = qStr;
+    if (!qStr) {
+      searchResults = [];
+      searchDone = false;
+      render();
+      return;
+    }
+    searchLoading = true;
+    searchDone = false;
+    render();
+    try {
+      const booksToSearch = searchScope === "all"
+        ? BOOK_DEFS.filter((b) => b.enabled).map((b) => b.id)
+        : [activeBook];
+      const jobs = [];
+      for (const bk of booksToSearch) {
+        await ensureManifestLoaded(bk, activeSubj).catch(() => null);
+        for (const ch of getChapters(bk, activeSubj)) {
+          jobs.push(ensureChapterLoaded(bk, activeSubj, ch.id).catch(() => []));
+        }
+      }
+      await Promise.all(jobs);
+      const kw = qStr.toLowerCase();
+      const hits = [];
+      for (const bk of booksToSearch) {
+        const bank = getBank(bk, activeSubj);
+        for (const ch of getChapters(bk, activeSubj)) {
+          for (const item of bank[ch.id] || []) {
+            const hay = [
+              item.qid,
+              item.subTopic,
+              stripHtmlText(item.stemHtml),
+              stripHtmlText(item.groupHtml),
+              stripHtmlText(item.optionsHtml?.A),
+              stripHtmlText(item.optionsHtml?.B),
+              stripHtmlText(item.optionsHtml?.C),
+              stripHtmlText(item.optionsHtml?.D),
+              stripHtmlText(item.expHtml)
+            ].join(" ").toLowerCase();
+            if (hay.includes(kw)) hits.push(item);
+          }
+        }
+      }
+      searchResults = hits;
+      searchDone = true;
+    } finally {
+      searchLoading = false;
+      render();
+    }
+  }
+
+  function renderSearchCard() {
+    const card = document.createElement("section");
+    card.className = "search-card";
+    const subjLabel = getSubjDef(activeSubj).badge;
+    const bookLabel = getBookDef(activeBook).badge;
+    card.innerHTML = `
+      <form class="search-form" id="soc-search-form">
+        <label class="visually-hidden" for="soc-search-input">搜尋題目關鍵字</label>
+        <input id="soc-search-input" type="search" enterkeyhint="search" placeholder="🔍 搜尋${escHtml(subjLabel)}題庫關鍵字（如：地形、季風、鄭成功、工業革命、題號…）" value="${escHtml(searchQuery)}" autocomplete="off">
+        <select id="soc-search-scope" aria-label="搜尋範圍">
+          <option value="book"${searchScope === "book" ? " selected" : ""}>僅搜 ${escHtml(bookLabel)}</option>
+          <option value="all"${searchScope === "all" ? " selected" : ""}>搜 ${escHtml(subjLabel)}全 6 冊</option>
+        </select>
+        <button type="submit" class="btn-primary btn-sm">${searchLoading ? "搜尋中…" : "搜尋"}</button>
+        ${searchQuery ? `<button type="button" class="btn-outline btn-sm" id="soc-search-clear">✕ 清除</button>` : ""}
+      </form>
+    `;
+    const form = card.querySelector("#soc-search-form");
+    const inp = card.querySelector("#soc-search-input");
+    const scopeSel = card.querySelector("#soc-search-scope");
+    scopeSel.addEventListener("change", () => {
+      searchScope = scopeSel.value;
+      if (searchQuery.trim()) runSearch(searchQuery);
+    });
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.isComposing || e.keyCode === 229)) e.preventDefault();
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runSearch(inp.value);
+    });
+    const clr = card.querySelector("#soc-search-clear");
+    if (clr) {
+      clr.addEventListener("click", () => {
+        searchQuery = "";
+        searchResults = [];
+        searchDone = false;
+        render();
+      });
+    }
+
+    if (searchLoading) {
+      const msg = document.createElement("div");
+      msg.className = "search-results";
+      msg.textContent = "正在載入題庫並搜尋中…";
+      card.appendChild(msg);
+    } else if (searchDone) {
+      const box = document.createElement("div");
+      box.className = "search-results";
+      const head = document.createElement("div");
+      head.className = "search-res-head";
+      head.innerHTML = `<span>找到 <b>${searchResults.length}</b> 題符合「${escHtml(searchQuery)}」${searchResults.length > 50 ? "（顯示前 50 題）" : ""}</span>`;
+      if (searchResults.length) {
+        const goBtn = document.createElement("button");
+        goBtn.type = "button";
+        goBtn.className = "btn-primary btn-sm";
+        goBtn.textContent = `📝 練習搜尋結果（${Math.min(searchResults.length, 50)} 題）`;
+        goBtn.addEventListener("click", () => {
+          queue = searchResults.slice(0, 50);
+          queueTitle = `搜尋「${searchQuery}」（${queue.length} 題）`;
+          curIdx = 0;
+          sessionAns.clear();
+          subView = "quiz";
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        head.appendChild(goBtn);
+      }
+      box.appendChild(head);
+
+      const list = document.createElement("div");
+      list.className = "review-list";
+      for (const q of searchResults.slice(0, 50)) {
+        const qBk = q.bookId || activeBook;
+        const kb = getSubtopicKB(qBk, q.subjectId, q.subCode);
+        const badge = `${getBookDef(qBk).badge}・${getSubjDef(q.subjectId).badge}`;
+        const item = document.createElement("article");
+        item.className = "wrec";
+        const stemPlain = stripHtmlText(q.stemHtml);
+        item.innerHTML = `
+          <div class="wtop">
+            <span>[${escHtml(badge)}] ${escHtml(kb?.name || q.subTopic || "")}</span>
+            <span>${escHtml(q.sourceBadge || "")} #${escHtml(q.qid || "")}・${escHtml(q.diff || "")}</span>
+          </div>
+          <div>${highlightText(stemPlain.slice(0, 180) + (stemPlain.length > 180 ? "…" : ""), searchQuery)}</div>
+          <div class="wa">
+            <span>正解 (${escHtml(q.answer)})</span>
+            <button type="button" class="btn-outline btn-sm">單題練習 →</button>
+          </div>
+        `;
+        item.querySelector("button").addEventListener("click", () => {
+          queue = [q];
+          queueTitle = `搜尋單題：${kb?.name || ""}`;
+          curIdx = 0;
+          sessionAns.clear();
+          subView = "quiz";
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        list.appendChild(item);
+      }
+      box.appendChild(list);
+      card.appendChild(box);
+    }
+    return card;
+  }
+
   function renderLobby(root) {
+    const acctCard = renderAcctCard();
+    if (acctCard) root.appendChild(acctCard);
+    root.appendChild(renderSearchCard());
     const subjBar = document.createElement("div");
     subjBar.className = "subj-bar";
     for (const s of SUBJECT_DEFS) {
@@ -749,7 +1174,7 @@
     if (sessionAns.has(q.id)) return;
     const ok = key === q.answer;
     sessionAns.set(q.id, { selected: key, correct: ok });
-    state.records[q.id] = { s: key, c: ok ? 1 : 0, ch: q.chapterId, sb: q.subjectId, bk: q.bookId || activeBook };
+    state.records[q.id] = { s: key, c: ok ? 1 : 0, ch: q.chapterId, sb: q.subjectId, bk: q.bookId || activeBook, ts: Date.now() };
     if (ok) {
       state.streak += 1;
       state.wrongIds = state.wrongIds.filter((id) => id !== q.id);
@@ -762,6 +1187,8 @@
   }
 
   async function renderReview(root) {
+    const acctCard = renderAcctCard();
+    if (acctCard) root.appendChild(acctCard);
     const def = getSubjDef(activeSubj);
     const bDef = getBookDef(activeBook);
     const tabs = document.createElement("div");
@@ -994,9 +1421,29 @@
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
+
+    const acctTopBtn = document.getElementById("acct-top-btn");
+    if (acctTopBtn) {
+      updateTopAcctBtn();
+      acctTopBtn.addEventListener("click", () => {
+        if (subView === "quiz") subView = "lobby";
+        render();
+        setTimeout(() => {
+          const el = document.getElementById("acct-card");
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            const em = el.querySelector("#aem");
+            if (em) em.focus();
+          }
+        }, 40);
+      });
+    }
   }
 
   preloadEnabledManifests();
   setupDialogAndPWA();
   render();
+  if (CLOUD && loggedIn()) {
+    syncDown(false);
+  }
 })();

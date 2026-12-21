@@ -225,6 +225,62 @@
   let state = loadState();
   let subView = "lobby"; // lobby | quiz | review
   let reviewMode = "wrong"; // wrong | bookmark | diag
+
+  /* 章節診斷：方塊卡片＋可選冊別（2026-12-21） */
+  let diagBook = null, diagSubj = null;
+  function diagRender(host, o) {
+    if (!document.getElementById("diag-css")) {
+      const st = document.createElement("style"); st.id = "diag-css";
+      st.textContent = `.dgrow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;align-items:center}
+.dglab{font-size:.84rem;font-weight:800;color:var(--muted,#64748b);margin-right:2px}
+.dgchip{font:inherit;font-size:.86rem;font-weight:800;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line,#cbd5e1);background:var(--card,#fff);color:var(--ink,#0f172a);cursor:pointer}
+.dgchip small{font-weight:700;color:var(--muted,#64748b);margin-left:3px}
+.dgchip.on{background:var(--brand,#2563eb);border-color:var(--brand,#2563eb);color:#fff}.dgchip.on small{color:rgba(255,255,255,.85)}
+.dgsum{font-size:.85rem;color:var(--muted,#64748b);margin:6px 0 8px}
+.dgcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin:6px 0 10px}
+.dgcard{text-align:left;font:inherit;color:var(--ink,#0f172a);background:var(--card,#fff);border:2px solid var(--line,#cbd5e1);border-radius:16px;padding:12px 13px;cursor:pointer;display:flex;flex-direction:column;gap:7px;transition:transform .15s,border-color .15s}
+.dgcard:hover{transform:translateY(-1px);border-color:var(--brand,#2563eb)}
+.dgcard .dgt{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.8rem;font-weight:800;color:var(--muted,#64748b)}
+.dgcard .dgti{font-size:1rem;font-weight:900;line-height:1.35}
+.dgs{padding:2px 8px;border-radius:99px;white-space:nowrap;background:var(--surface-muted,rgba(148,163,184,.18))}
+.dgcard.lv3{border-color:color-mix(in srgb,#16a34a 55%,var(--line,#cbd5e1))}.dgcard.lv3 .dgs{background:rgba(22,163,74,.16);color:#16a34a}
+.dgcard.lv2{border-color:color-mix(in srgb,#d97706 55%,var(--line,#cbd5e1))}.dgcard.lv2 .dgs{background:rgba(217,119,6,.16);color:#d97706}
+.dgcard.lv1{border-color:color-mix(in srgb,#dc2626 55%,var(--line,#cbd5e1))}.dgcard.lv1 .dgs{background:rgba(220,38,38,.14);color:#dc2626}
+.dgbar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:var(--line,#e2e8f0)}
+.dgbar i{display:block;height:100%;background:#94a3b8}.lv3 .dgbar i{background:#22c55e}.lv2 .dgbar i{background:#f59e0b}.lv1 .dgbar i{background:#ef4444}
+.dgn{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--muted,#64748b)}
+@media (prefers-color-scheme:dark){.dgcard.lv3 .dgs{color:#4ade80}.dgcard.lv2 .dgs{color:#fbbf24}.dgcard.lv1 .dgs{color:#f87171}}
+:root[data-theme=dark] .dgcard.lv3 .dgs,html.dark .dgcard.lv3 .dgs{color:#4ade80}`;
+      document.head.appendChild(st);
+    }
+    const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const row = (lab, items, fn) => {
+      const r = document.createElement("div"); r.className = "dgrow";
+      r.innerHTML = `<span class="dglab">${lab}</span>` + items.map((b) => `<button type="button" class="dgchip${b.on ? " on" : ""}" data-id="${b.id}">${esc(b.label)}${b.n ? `<small>${b.n}</small>` : ""}</button>`).join("");
+      r.querySelectorAll(".dgchip").forEach((c) => c.addEventListener("click", () => fn(c.dataset.id)));
+      host.appendChild(r);
+    };
+    if (o.subjs) row("科目", o.subjs, o.onSubj);
+    row("冊別", o.books, o.onBook);
+    let td = 0, tr = 0;
+    o.chapters.forEach((ch) => { td += o.done[ch.id] || 0; tr += o.right[ch.id] || 0; });
+    const sum = document.createElement("p"); sum.className = "dgsum";
+    sum.textContent = td ? `這一冊已刷 ${td} 題，答對率 ${Math.round((tr / td) * 100)}%｜🟢 80% 以上已掌握　🟡 60～79% 可再加強　🔴 未滿 60% 優先複習｜點卡片直接加強練習那一章` : "這一冊還沒刷過題目｜點卡片就能開始練那一章";
+    host.appendChild(sum);
+    if (!o.chapters.length) { const p = document.createElement("p"); p.className = "dgsum"; p.textContent = "這一冊沒有章節資料。"; host.appendChild(p); return; }
+    const grid = document.createElement("div"); grid.className = "dgcards";
+    for (const ch of o.chapters) {
+      const d = o.done[ch.id] || 0, ok = o.right[ch.id] || 0, acc = d ? Math.round((ok / d) * 100) : null;
+      const lv = acc === null ? 0 : acc >= 80 ? 3 : acc >= 60 ? 2 : 1;
+      const stt = ["⚪ 尚未作答", "🔴 優先複習", "🟡 可再加強", "🟢 已掌握"][lv];
+      const prog = ch.total ? Math.min(100, (d / ch.total) * 100) : 0;
+      const c = document.createElement("button"); c.type = "button"; c.className = "dgcard lv" + lv; c.title = "點一下加強練習這一章";
+      c.innerHTML = `<div class="dgt"><span>${esc(ch.icon || "")} ${esc(ch.code || "")}</span><span class="dgs">${stt}</span></div><div class="dgti">${esc(ch.title || "")}</div><span class="dgbar"><i style="width:${prog.toFixed(1)}%"></i></span><div class="dgn"><span>已刷 ${d} / ${ch.total ?? "?"}</span><span>${acc === null ? "" : "答對率 " + acc + "%"}</span></div>`;
+      c.addEventListener("click", () => o.onStart(ch));
+      grid.appendChild(c);
+    }
+    host.appendChild(grid);
+  }
   let queue = [];
   let queueTitle = "";
   let curIdx = 0;
@@ -1196,7 +1252,7 @@
     for (const [mk, ml] of [
       ["wrong", `📕 錯題本 (${state.wrongIds.length})`],
       ["bookmark", `⭐ 重點收藏 (${state.bookmarkIds.length})`],
-      ["diag", `📊 ${bDef.badge}${def.badge}章節診斷`]
+      ["diag", "📊 章節診斷"]
     ]) {
       const b = document.createElement("button");
       b.type = "button";
@@ -1208,39 +1264,33 @@
     root.appendChild(tabs);
 
     if (reviewMode === "diag") {
-      const chs = getChapters(activeBook, activeSubj);
-      const chDone = {}, chRight = {};
+      const bk = BOOK_DEFS.some((b) => b.id === diagBook) ? diagBook : activeBook;
+      const sb = SUBJECT_DEFS.some((x) => x.id === diagSubj) ? diagSubj : activeSubj;
+      await ensureManifestLoaded(bk, sb).catch(() => null);
+      const cnt = {}, chDone = {}, chRight = {};
       for (const r of Object.values(state.records)) {
-        if ((r.bk || "b5") === activeBook && r.sb === activeSubj && r.ch) {
+        const b = r.bk || "b5";
+        if (r.sb === sb) cnt[b] = (cnt[b] || 0) + 1;
+        if (b === bk && r.sb === sb && r.ch) {
           chDone[r.ch] = (chDone[r.ch] || 0) + 1;
           if (r.c === 1) chRight[r.ch] = (chRight[r.ch] || 0) + 1;
         }
       }
-      const list = document.createElement("div");
-      list.className = "review-list";
-      for (const ch of chs) {
-        const d = chDone[ch.id] || 0;
-        const ok = chRight[ch.id] || 0;
-        const acc = d ? Math.round((ok / d) * 100) : null;
-        const item = document.createElement("div");
-        item.className = "wrec";
-        item.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-            <strong>${ch.icon} ${ch.code}｜${ch.title}</strong>
-            <span style="font-size:0.82rem">${acc === null ? "⚪ 尚未作答" : acc >= 80 ? `🟢 已掌握 (${acc}%)` : acc >= 60 ? `🟡 可再加強 (${acc}%)` : `🔴 建議複習 (${acc}%)`}</span>
-          </div>
-          <div class="bar"><i style="width:${acc ?? 0}%"></i></div>
-          <div class="wa">
-            <span>已刷 ${d} / ${ch.total} 題</span>
-            <button type="button" class="btn-primary btn-sm">加強練習 →</button>
-          </div>
-        `;
-        item.querySelector("button").addEventListener("click", () =>
-          startFilteredQuiz({ bookId: activeBook, subjId: activeSubj, chIds: [ch.id], titlePrefix: `${ch.code}｜${ch.title}` })
-        );
-        list.appendChild(item);
-      }
-      root.appendChild(list);
+      diagRender(root, {
+        subjs: SUBJECT_DEFS.map((x) => ({ id: x.id, label: x.label, on: x.id === sb })),
+        onSubj: (id) => { diagSubj = id; render(); },
+        books: BOOK_DEFS.map((b) => ({ id: b.id, label: b.badge, n: cnt[b.id] || 0, on: b.id === bk })),
+        onBook: (id) => { diagBook = id; render(); },
+        chapters: getChapters(bk, sb), done: chDone, right: chRight,
+        onStart: (ch) => {
+          if (bk !== activeBook || sb !== activeSubj) { // 題源篩選跟著冊別／科目走
+            activeBook = bk; activeSubj = sb;
+            try { localStorage.setItem(ACTIVE_BOOK_KEY, bk); localStorage.setItem(ACTIVE_SUBJ_KEY, sb); } catch (_) {}
+            filterSources = new Set(getCategories(bk, sb).map((c) => c.id));
+          }
+          startFilteredQuiz({ bookId: bk, subjId: sb, chIds: [ch.id], titlePrefix: `${getBookDef(bk).badge}${getSubjDef(sb).badge} ${ch.code}｜${ch.title}` });
+        }
+      });
       return;
     }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = "soc-shuati-v7";
+const CACHE_NAME = "soc-shuati-v8";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -17,7 +17,8 @@ const PRECACHE = [
   "./data/b6_geo_manifest.js",
   "./data/b6_his_manifest.js",
   "./data/geo_manifest.js",
-  "./data/his_manifest.js"
+  "./data/his_manifest.js",
+  "../site-ai.js"
 ];
 
 self.addEventListener("install", (event) => {

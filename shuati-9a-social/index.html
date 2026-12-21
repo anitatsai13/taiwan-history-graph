@@ -4,11 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#1d63b8">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var _v=localStorage.getItem("nat_color_scheme");document.querySelector('meta[name="color-scheme"]').content=(_v==="light"||_v==="dark")?_v:"light dark";}catch(_e){}</script>
+  <script src="../site-ai.js"></script>
   <title>國三上 地理與歷史 刷題王 PWA</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./style.css">
+<style id="site-theme">
+:root{--Tb162032:#162032;--Tb1e293b:#1e293b;--Tf4ade80:#4ade80;--Tf94a3b8:#94a3b8;--Tff1f5f9:#f1f5f9;--Tff3db70:#f3db70;--Tff87171:#f87171;--Tl334155:#334155;--Tsrgba_0_0_0_0p25_:rgba(0,0,0,0.25);--Tsrgba_10_18_34_0p32_:rgba(10,18,34,0.32);}
+:root:has(meta[name="color-scheme"][content="light"]){color-scheme:light;--Tb162032:#f8fafc;--Tb1e293b:#ffffff;--Tf4ade80:#15803d;--Tf94a3b8:#64748b;--Tff1f5f9:#1e293b;--Tff3db70:#a16207;--Tff87171:#dc2626;--Tl334155:#e2e8f0;--Tsrgba_0_0_0_0p25_:rgba(15,23,42,0.075);--Tsrgba_10_18_34_0p32_:rgba(15,23,42,0.096);}
+@media (prefers-color-scheme: light){:root:has(meta[name="color-scheme"][content="light dark"]){color-scheme:light;--Tb162032:#f8fafc;--Tb1e293b:#ffffff;--Tf4ade80:#15803d;--Tf94a3b8:#64748b;--Tff1f5f9:#1e293b;--Tff3db70:#a16207;--Tff87171:#dc2626;--Tl334155:#e2e8f0;--Tsrgba_0_0_0_0p25_:rgba(15,23,42,0.075);--Tsrgba_10_18_34_0p32_:rgba(15,23,42,0.096);}}
+
+:root:has(meta[name="color-scheme"][content="light"]) body{--canvas:#f4f7fb;--his:#dc2626;--his-soft:rgba(220,38,38,.1);--green-soft:rgba(21,128,61,.1);--red-soft:rgba(220,38,38,.1);--gold-soft:rgba(161,98,7,.1)}
+
+@media (prefers-color-scheme: light){
+:root:has(meta[name="color-scheme"][content="light dark"]) body{--canvas:#f4f7fb;--his:#dc2626;--his-soft:rgba(220,38,38,.1);--green-soft:rgba(21,128,61,.1);--red-soft:rgba(220,38,38,.1);--gold-soft:rgba(161,98,7,.1)}
+}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -42,6 +56,12 @@
       <p class="dlg-desc">
         本 APP 內建全部題庫與「思路導航・口訣」。若填入 Gemini API Key，答題後即可與 <b>AI 專屬家教</b>進行一對一深度追問對話（僅存於本機 <code>localStorage</code>）。
       </p>
+      <fieldset class="theme-set">
+        <legend class="field-lbl">顯示外觀</legend>
+        <label><input type="radio" name="soc-theme" value="light dark"> 🖥️ 跟隨系統</label>
+        <label><input type="radio" name="soc-theme" value="light"> ☀️ 淺色模式</label>
+        <label><input type="radio" name="soc-theme" value="dark"> 🌙 深色護眼</label>
+      </fieldset>
       <label class="field-lbl" for="gemini-key-input">Gemini API Key（選填）</label>
       <input id="gemini-key-input" type="password" autocomplete="off" placeholder="AIza...">
 
@@ -69,5 +89,19 @@
   <script src="./data/geo_manifest.js"></script>
   <script src="./data/his_manifest.js"></script>
   <script src="./app.js"></script>
+<script>
+  /* 顯示外觀：和自然科等學習網共用設定（同網域，改一站各站都套用）；選了立刻生效 */
+  (function () {
+    var K = "nat_color_scheme", radios = document.querySelectorAll('input[name="soc-theme"]');
+    function cur() { var v = null; try { v = localStorage.getItem(K); } catch (e) {} return v === "light" || v === "dark" ? v : "light dark"; }
+    function sync() { var v = cur(); radios.forEach(function (r) { r.checked = r.value === v; }); }
+    radios.forEach(function (r) { r.addEventListener("change", function () {
+      try { r.value === "light dark" ? localStorage.removeItem(K) : localStorage.setItem(K, r.value); } catch (e) {}
+      if (window.SiteAI) SiteAI.applyTheme(r.value); else document.querySelector('meta[name="color-scheme"]').content = r.value;
+    }); });
+    var ob = document.getElementById("open-settings"); if (ob) ob.addEventListener("click", sync);
+    sync();
+  })();
+  </script>
 </body>
 </html>

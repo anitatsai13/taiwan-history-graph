@@ -5,7 +5,7 @@ window.SOC_MANIFESTS["b1_his"] = {
   "subjectId": "his",
   "subjectTitle": "國一上歷史（第 1 冊・臺灣史前～清領）",
   "shortTitle": "國一上歷史",
-  "totalQuestions": 1319,
+  "totalQuestions": 1383,
   "categories": [
     {
       "id": "bank",
@@ -26,6 +26,11 @@ window.SOC_MANIFESTS["b1_his"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -35,7 +40,7 @@ window.SOC_MANIFESTS["b1_his"] = {
       "title": "史前文化與原住民族",
       "category": "歷史",
       "icon": "🐚",
-      "total": 186,
+      "total": 196,
       "subSections": [
         {
           "code": "02-01",
@@ -45,24 +50,25 @@ window.SOC_MANIFESTS["b1_his"] = {
         {
           "code": "02-01-01",
           "name": "1-1 從考古認識史前文化",
-          "count": 115
+          "count": 123
         },
         {
           "code": "02-01-02",
           "name": "1-2 臺灣原住民族的傳說與遷徙",
-          "count": 45
+          "count": 47
         }
       ],
       "diffs": {
-        "易": 99,
-        "中": 73,
-        "難": 14
+        "易": 106,
+        "難": 14,
+        "中": 76
       },
       "sources": {
         "literacy": 15,
         "practice": 7,
         "workbook": 4,
-        "bank": 160
+        "bank": 160,
+        "cap": 10
       }
     },
     {
@@ -71,7 +77,7 @@ window.SOC_MANIFESTS["b1_his"] = {
       "title": "大航海時代各方勢力在臺灣",
       "category": "歷史",
       "icon": "⛵",
-      "total": 272,
+      "total": 290,
       "subSections": [
         {
           "code": "02-02",
@@ -81,24 +87,25 @@ window.SOC_MANIFESTS["b1_his"] = {
         {
           "code": "02-02-01",
           "name": "2-1 東亞海上貿易的發展",
-          "count": 68
+          "count": 74
         },
         {
           "code": "02-02-02",
           "name": "2-2 各方勢力在臺的競爭",
-          "count": 178
+          "count": 190
         }
       ],
       "diffs": {
-        "易": 142,
-        "中": 114,
-        "難": 16
+        "易": 143,
+        "中": 128,
+        "難": 19
       },
       "sources": {
         "literacy": 16,
         "practice": 7,
         "workbook": 3,
-        "bank": 246
+        "bank": 246,
+        "cap": 18
       }
     },
     {
@@ -107,7 +114,7 @@ window.SOC_MANIFESTS["b1_his"] = {
       "title": "大航海時代原住民與外來者",
       "category": "歷史",
       "icon": "🤝",
-      "total": 196,
+      "total": 200,
       "subSections": [
         {
           "code": "02-03",
@@ -117,7 +124,7 @@ window.SOC_MANIFESTS["b1_his"] = {
         {
           "code": "02-03-01",
           "name": "3-1 原住民與歐洲人的互動",
-          "count": 87
+          "count": 91
         },
         {
           "code": "02-03-02",
@@ -127,14 +134,15 @@ window.SOC_MANIFESTS["b1_his"] = {
       ],
       "diffs": {
         "易": 55,
-        "中": 108,
-        "難": 33
+        "難": 34,
+        "中": 111
       },
       "sources": {
         "workbook": 6,
         "literacy": 17,
         "practice": 7,
-        "bank": 166
+        "bank": 166,
+        "cap": 4
       }
     },
     {
@@ -143,7 +151,7 @@ window.SOC_MANIFESTS["b1_his"] = {
       "title": "清帝國時期的行政治理",
       "category": "歷史",
       "icon": "🏯",
-      "total": 225,
+      "total": 238,
       "subSections": [
         {
           "code": "02-04",
@@ -158,24 +166,25 @@ window.SOC_MANIFESTS["b1_his"] = {
         {
           "code": "02-04-02",
           "name": "4-2 行政區劃演變",
-          "count": 57
+          "count": 59
         },
         {
           "code": "02-04-03",
           "name": "4-3 對外事件與施政改革",
-          "count": 74
+          "count": 85
         }
       ],
       "diffs": {
-        "易": 81,
-        "中": 126,
+        "中": 138,
+        "易": 82,
         "難": 18
       },
       "sources": {
         "literacy": 23,
         "practice": 7,
         "workbook": 4,
-        "bank": 191
+        "bank": 191,
+        "cap": 13
       }
     },
     {
@@ -184,7 +193,7 @@ window.SOC_MANIFESTS["b1_his"] = {
       "title": "清帝國時期的農商發展",
       "category": "歷史",
       "icon": "🌾",
-      "total": 203,
+      "total": 211,
       "subSections": [
         {
           "code": "02-05",
@@ -199,24 +208,25 @@ window.SOC_MANIFESTS["b1_his"] = {
         {
           "code": "02-05-02",
           "name": "5-2 臺灣與中國的貿易活動",
-          "count": 60
+          "count": 61
         },
         {
           "code": "02-05-03",
           "name": "5-3 開港後的變遷",
-          "count": 66
+          "count": 73
         }
       ],
       "diffs": {
-        "易": 74,
-        "中": 108,
+        "中": 115,
+        "易": 75,
         "難": 21
       },
       "sources": {
         "literacy": 16,
         "practice": 8,
         "workbook": 7,
-        "bank": 172
+        "bank": 172,
+        "cap": 8
       }
     },
     {
@@ -225,7 +235,7 @@ window.SOC_MANIFESTS["b1_his"] = {
       "title": "清帝國時期的社會與文化",
       "category": "歷史",
       "icon": "🏮",
-      "total": 237,
+      "total": 248,
       "subSections": [
         {
           "code": "02-06",
@@ -235,12 +245,12 @@ window.SOC_MANIFESTS["b1_his"] = {
         {
           "code": "02-06-01",
           "name": "6-1 變動的移民社會",
-          "count": 127
+          "count": 133
         },
         {
           "code": "02-06-02",
           "name": "6-2 西方文化的再傳入",
-          "count": 38
+          "count": 43
         },
         {
           "code": "02-06-03",
@@ -249,15 +259,16 @@ window.SOC_MANIFESTS["b1_his"] = {
         }
       ],
       "diffs": {
+        "中": 128,
         "易": 103,
-        "中": 117,
         "難": 17
       },
       "sources": {
         "literacy": 20,
         "practice": 8,
         "workbook": 5,
-        "bank": 204
+        "bank": 204,
+        "cap": 11
       }
     }
   ],

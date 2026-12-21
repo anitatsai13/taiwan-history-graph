@@ -5,7 +5,7 @@ window.SOC_MANIFESTS["b3_geo"] = {
   "subjectId": "geo",
   "subjectTitle": "國二上地理（第 3 冊・中國與東北亞）",
   "shortTitle": "國二上地理",
-  "totalQuestions": 1456,
+  "totalQuestions": 1508,
   "categories": [
     {
       "id": "bank",
@@ -26,6 +26,11 @@ window.SOC_MANIFESTS["b3_geo"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -35,7 +40,7 @@ window.SOC_MANIFESTS["b3_geo"] = {
       "title": "中國的自然環境",
       "category": "地理",
       "icon": "🏔️",
-      "total": 305,
+      "total": 328,
       "subSections": [
         {
           "code": "01-01",
@@ -45,24 +50,25 @@ window.SOC_MANIFESTS["b3_geo"] = {
         {
           "code": "01-01-01",
           "name": "1-1 中國的地形有何特徵？",
-          "count": 117
+          "count": 128
         },
         {
           "code": "01-01-02",
           "name": "1-2 中國的氣候有何特徵？",
-          "count": 160
+          "count": 172
         }
       ],
       "diffs": {
-        "易": 55,
-        "中": 235,
-        "難": 15
+        "易": 59,
+        "中": 252,
+        "難": 17
       },
       "sources": {
         "practice": 6,
         "literacy": 14,
         "workbook": 8,
-        "bank": 277
+        "bank": 277,
+        "cap": 23
       }
     },
     {
@@ -71,7 +77,7 @@ window.SOC_MANIFESTS["b3_geo"] = {
       "title": "中國的人口成長與文化遷移",
       "category": "地理",
       "icon": "🏮",
-      "total": 164,
+      "total": 170,
       "subSections": [
         {
           "code": "01-02",
@@ -81,12 +87,12 @@ window.SOC_MANIFESTS["b3_geo"] = {
         {
           "code": "01-02-01",
           "name": "2-1 中國的人口有哪些特徵？",
-          "count": 84
+          "count": 86
         },
         {
           "code": "01-02-02",
           "name": "2-2 中國如何解決人口問題？",
-          "count": 46
+          "count": 50
         },
         {
           "code": "01-02-03",
@@ -95,15 +101,16 @@ window.SOC_MANIFESTS["b3_geo"] = {
         }
       ],
       "diffs": {
-        "易": 49,
-        "中": 110,
+        "易": 51,
+        "中": 114,
         "難": 5
       },
       "sources": {
         "practice": 6,
         "literacy": 9,
         "workbook": 9,
-        "bank": 140
+        "bank": 140,
+        "cap": 6
       }
     },
     {
@@ -112,7 +119,7 @@ window.SOC_MANIFESTS["b3_geo"] = {
       "title": "中國的產業發展與地區差異",
       "category": "地理",
       "icon": "🚄",
-      "total": 307,
+      "total": 316,
       "subSections": [
         {
           "code": "01-03",
@@ -132,19 +139,20 @@ window.SOC_MANIFESTS["b3_geo"] = {
         {
           "code": "01-03-03",
           "name": "3-3 中國的經濟核心在哪裡？",
-          "count": 105
+          "count": 114
         }
       ],
       "diffs": {
-        "易": 70,
-        "中": 222,
+        "中": 230,
+        "易": 71,
         "難": 15
       },
       "sources": {
         "workbook": 5,
         "practice": 3,
         "literacy": 16,
-        "bank": 283
+        "bank": 283,
+        "cap": 9
       }
     },
     {
@@ -153,7 +161,7 @@ window.SOC_MANIFESTS["b3_geo"] = {
       "title": "中國的經濟發展與全球關連",
       "category": "地理",
       "icon": "🌐",
-      "total": 158,
+      "total": 168,
       "subSections": [
         {
           "code": "01-04",
@@ -163,24 +171,25 @@ window.SOC_MANIFESTS["b3_geo"] = {
         {
           "code": "01-04-01",
           "name": "4-1 中國在世界工業發展的角色如何轉變？",
-          "count": 57
+          "count": 58
         },
         {
           "code": "01-04-02",
           "name": "4-2 中國與全球有什麼關連？",
-          "count": 71
+          "count": 80
         }
       ],
       "diffs": {
-        "易": 29,
-        "中": 119,
-        "難": 10
+        "易": 31,
+        "中": 126,
+        "難": 11
       },
       "sources": {
         "practice": 8,
         "literacy": 19,
         "workbook": 3,
-        "bank": 128
+        "bank": 128,
+        "cap": 10
       }
     },
     {
@@ -189,7 +198,7 @@ window.SOC_MANIFESTS["b3_geo"] = {
       "title": "東北亞的自然環境",
       "category": "地理",
       "icon": "🗻",
-      "total": 289,
+      "total": 292,
       "subSections": [
         {
           "code": "01-05",
@@ -199,7 +208,7 @@ window.SOC_MANIFESTS["b3_geo"] = {
         {
           "code": "01-05-01",
           "name": "5-1 東北亞的自然環境有何特色？",
-          "count": 210
+          "count": 213
         },
         {
           "code": "01-05-02",
@@ -208,15 +217,16 @@ window.SOC_MANIFESTS["b3_geo"] = {
         }
       ],
       "diffs": {
-        "易": 71,
-        "中": 209,
+        "中": 211,
+        "易": 72,
         "難": 9
       },
       "sources": {
         "workbook": 8,
         "practice": 8,
         "literacy": 14,
-        "bank": 259
+        "bank": 259,
+        "cap": 3
       }
     },
     {
@@ -225,7 +235,7 @@ window.SOC_MANIFESTS["b3_geo"] = {
       "title": "東北亞的經濟發展",
       "category": "地理",
       "icon": "🤖",
-      "total": 233,
+      "total": 234,
       "subSections": [
         {
           "code": "01-06",
@@ -240,19 +250,20 @@ window.SOC_MANIFESTS["b3_geo"] = {
         {
           "code": "01-06-02",
           "name": "6-2 朝鮮半島的產業發展有何特色？",
-          "count": 102
+          "count": 103
         }
       ],
       "diffs": {
         "易": 56,
-        "中": 170,
+        "中": 171,
         "難": 7
       },
       "sources": {
         "practice": 8,
         "literacy": 16,
         "workbook": 7,
-        "bank": 202
+        "bank": 202,
+        "cap": 1
       }
     }
   ],

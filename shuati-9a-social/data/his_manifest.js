@@ -3,7 +3,7 @@ window.SOC_MANIFESTS["his"] = {
   "subjectId": "his",
   "subjectTitle": "國三上歷史（第 5 冊・世界史）",
   "shortTitle": "國三上歷史",
-  "totalQuestions": 1297,
+  "totalQuestions": 1362,
   "categories": [
     {
       "id": "bank",
@@ -24,6 +24,11 @@ window.SOC_MANIFESTS["his"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -33,7 +38,7 @@ window.SOC_MANIFESTS["his"] = {
       "title": "亞洲與非洲的古代文明",
       "category": "歷史",
       "icon": "🏺",
-      "total": 251,
+      "total": 259,
       "subSections": [
         {
           "code": "02-01",
@@ -43,29 +48,30 @@ window.SOC_MANIFESTS["his"] = {
         {
           "code": "02-01-01",
           "name": "1-1 西亞古文明",
-          "count": 82
+          "count": 83
         },
         {
           "code": "02-01-02",
           "name": "1-2 埃及古文明",
-          "count": 81
+          "count": 84
         },
         {
           "code": "02-01-03",
           "name": "1-3 印度古文明",
-          "count": 51
+          "count": 55
         }
       ],
       "diffs": {
-        "易": 81,
-        "中": 131,
+        "易": 83,
+        "中": 137,
         "難": 39
       },
       "sources": {
         "practice": 8,
         "literacy": 17,
         "workbook": 12,
-        "bank": 214
+        "bank": 214,
+        "cap": 8
       }
     },
     {
@@ -74,7 +80,7 @@ window.SOC_MANIFESTS["his"] = {
       "title": "古希臘與古羅馬的政治及文化",
       "category": "歷史",
       "icon": "🏛️",
-      "total": 191,
+      "total": 198,
       "subSections": [
         {
           "code": "02-02",
@@ -84,24 +90,25 @@ window.SOC_MANIFESTS["his"] = {
         {
           "code": "02-02-01",
           "name": "2-1 希臘的政治與文化",
-          "count": 84
+          "count": 90
         },
         {
           "code": "02-02-02",
           "name": "2-2 羅馬的政治與文化",
-          "count": 67
+          "count": 68
         }
       ],
       "diffs": {
-        "易": 81,
-        "中": 89,
-        "難": 21
+        "難": 22,
+        "易": 82,
+        "中": 94
       },
       "sources": {
         "workbook": 9,
         "practice": 9,
         "literacy": 22,
-        "bank": 151
+        "bank": 151,
+        "cap": 7
       }
     },
     {
@@ -110,7 +117,7 @@ window.SOC_MANIFESTS["his"] = {
       "title": "普世宗教的起源與發展",
       "category": "歷史",
       "icon": "🕊️",
-      "total": 197,
+      "total": 214,
       "subSections": [
         {
           "code": "02-03",
@@ -120,24 +127,25 @@ window.SOC_MANIFESTS["his"] = {
         {
           "code": "02-03-01",
           "name": "3-1 基督教的起源與發展",
-          "count": 82
+          "count": 87
         },
         {
           "code": "02-03-02",
           "name": "3-2 伊斯蘭教的起源與發展",
-          "count": 78
+          "count": 90
         }
       ],
       "diffs": {
         "易": 62,
-        "中": 108,
-        "難": 27
+        "中": 121,
+        "難": 31
       },
       "sources": {
         "practice": 12,
         "literacy": 12,
         "workbook": 13,
-        "bank": 160
+        "bank": 160,
+        "cap": 17
       }
     },
     {
@@ -146,7 +154,7 @@ window.SOC_MANIFESTS["his"] = {
       "title": "近代歐洲的興起",
       "category": "歷史",
       "icon": "🎨",
-      "total": 201,
+      "total": 205,
       "subSections": [
         {
           "code": "02-04",
@@ -156,24 +164,25 @@ window.SOC_MANIFESTS["his"] = {
         {
           "code": "02-04-01",
           "name": "4-1 文藝復興",
-          "count": 102
+          "count": 104
         },
         {
           "code": "02-04-02",
           "name": "4-2 宗教改革",
-          "count": 66
+          "count": 68
         }
       ],
       "diffs": {
+        "中": 137,
         "易": 52,
-        "中": 134,
-        "難": 15
+        "難": 16
       },
       "sources": {
         "workbook": 10,
         "practice": 9,
         "literacy": 14,
-        "bank": 168
+        "bank": 168,
+        "cap": 4
       }
     },
     {
@@ -182,7 +191,7 @@ window.SOC_MANIFESTS["his"] = {
       "title": "多元世界的互動",
       "category": "歷史",
       "icon": "⛵",
-      "total": 197,
+      "total": 218,
       "subSections": [
         {
           "code": "02-05",
@@ -192,29 +201,30 @@ window.SOC_MANIFESTS["his"] = {
         {
           "code": "02-05-01",
           "name": "5-1 近代歐洲的海外擴張",
-          "count": 57
+          "count": 62
         },
         {
           "code": "02-05-02",
           "name": "5-2 美洲、澳洲原住民與殖民者的互動",
-          "count": 69
+          "count": 83
         },
         {
           "code": "02-05-03",
           "name": "5-3 近代東南亞與南亞",
-          "count": 47
+          "count": 49
         }
       ],
       "diffs": {
         "易": 49,
-        "中": 126,
-        "難": 22
+        "中": 138,
+        "難": 31
       },
       "sources": {
         "workbook": 8,
         "practice": 12,
         "literacy": 4,
-        "bank": 173
+        "bank": 173,
+        "cap": 21
       }
     },
     {
@@ -223,7 +233,7 @@ window.SOC_MANIFESTS["his"] = {
       "title": "近代歐洲的變革",
       "category": "歷史",
       "icon": "⚙️",
-      "total": 260,
+      "total": 268,
       "subSections": [
         {
           "code": "02-06",
@@ -233,29 +243,30 @@ window.SOC_MANIFESTS["his"] = {
         {
           "code": "02-06-01",
           "name": "6-1 科學革命",
-          "count": 69
+          "count": 71
         },
         {
           "code": "02-06-02",
           "name": "6-2 啟蒙運動",
-          "count": 83
+          "count": 86
         },
         {
           "code": "02-06-03",
           "name": "6-3 工業革命",
-          "count": 60
+          "count": 63
         }
       ],
       "diffs": {
+        "中": 152,
         "易": 103,
-        "中": 144,
         "難": 13
       },
       "sources": {
         "workbook": 12,
         "practice": 14,
         "literacy": 22,
-        "bank": 212
+        "bank": 212,
+        "cap": 8
       }
     }
   ],

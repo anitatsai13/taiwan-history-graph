@@ -5,7 +5,7 @@ window.SOC_MANIFESTS["b6_geo"] = {
   "subjectId": "geo",
   "subjectTitle": "國三下地理（第 6 冊・臺灣地名與食安）",
   "shortTitle": "國三下地理",
-  "totalQuestions": 603,
+  "totalQuestions": 609,
   "categories": [
     {
       "id": "bank",
@@ -26,6 +26,11 @@ window.SOC_MANIFESTS["b6_geo"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -35,7 +40,7 @@ window.SOC_MANIFESTS["b6_geo"] = {
       "title": "臺灣的地名文化",
       "category": "地理",
       "icon": "🏷️",
-      "total": 291,
+      "total": 296,
       "subSections": [
         {
           "code": "01-01",
@@ -55,7 +60,7 @@ window.SOC_MANIFESTS["b6_geo"] = {
         {
           "code": "01-01-03",
           "name": "1-3 聚落地名的命名與環境族群關連",
-          "count": 134
+          "count": 139
         },
         {
           "code": "01-01-04",
@@ -64,15 +69,16 @@ window.SOC_MANIFESTS["b6_geo"] = {
         }
       ],
       "diffs": {
-        "易": 124,
-        "中": 158,
+        "中": 162,
+        "易": 125,
         "難": 9
       },
       "sources": {
         "workbook": 11,
         "practice": 8,
         "literacy": 27,
-        "bank": 245
+        "bank": 245,
+        "cap": 5
       }
     },
     {
@@ -81,7 +87,7 @@ window.SOC_MANIFESTS["b6_geo"] = {
       "title": "臺灣的農業與食品安全",
       "category": "地理",
       "icon": "🌾",
-      "total": 312,
+      "total": 313,
       "subSections": [
         {
           "code": "01-02",
@@ -106,19 +112,20 @@ window.SOC_MANIFESTS["b6_geo"] = {
         {
           "code": "01-02-04",
           "name": "2-4 如何吃得更安全？",
-          "count": 87
+          "count": 88
         }
       ],
       "diffs": {
+        "中": 169,
         "易": 96,
-        "中": 168,
         "難": 48
       },
       "sources": {
         "practice": 8,
         "literacy": 25,
         "workbook": 10,
-        "bank": 269
+        "bank": 269,
+        "cap": 1
       }
     }
   ],

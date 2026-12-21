@@ -5,7 +5,7 @@ window.SOC_MANIFESTS["b2_geo"] = {
   "subjectId": "geo",
   "subjectTitle": "國一下地理（第 2 冊・臺灣人文地理）",
   "shortTitle": "國一下地理",
-  "totalQuestions": 1568,
+  "totalQuestions": 1623,
   "categories": [
     {
       "id": "bank",
@@ -26,6 +26,11 @@ window.SOC_MANIFESTS["b2_geo"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -35,7 +40,7 @@ window.SOC_MANIFESTS["b2_geo"] = {
       "title": "臺灣的人口成長與分布",
       "category": "地理",
       "icon": "👥",
-      "total": 238,
+      "total": 244,
       "subSections": [
         {
           "code": "01-01",
@@ -45,7 +50,7 @@ window.SOC_MANIFESTS["b2_geo"] = {
         {
           "code": "01-01-01",
           "name": "1-1 臺灣的人口如何變動？",
-          "count": 111
+          "count": 115
         },
         {
           "code": "01-01-02",
@@ -55,19 +60,20 @@ window.SOC_MANIFESTS["b2_geo"] = {
         {
           "code": "01-01-03",
           "name": "1-3 臺灣的人口分布有何特徵？",
-          "count": 53
+          "count": 55
         }
       ],
       "diffs": {
-        "易": 98,
-        "中": 122,
-        "難": 18
+        "中": 124,
+        "難": 22,
+        "易": 98
       },
       "sources": {
         "workbook": 4,
         "literacy": 10,
         "practice": 8,
-        "bank": 216
+        "bank": 216,
+        "cap": 6
       }
     },
     {
@@ -76,7 +82,7 @@ window.SOC_MANIFESTS["b2_geo"] = {
       "title": "臺灣的人口組成與多元文化",
       "category": "地理",
       "icon": "🌏",
-      "total": 240,
+      "total": 252,
       "subSections": [
         {
           "code": "01-02",
@@ -86,29 +92,30 @@ window.SOC_MANIFESTS["b2_geo"] = {
         {
           "code": "01-02-01",
           "name": "2-1 什麼是人口組成？",
-          "count": 83
+          "count": 88
         },
         {
           "code": "01-02-02",
           "name": "2-2 臺灣近年有哪些重要的人口議題？",
-          "count": 66
+          "count": 70
         },
         {
           "code": "01-02-03",
           "name": "2-3 臺灣多元族群的文化特色是什麼？",
-          "count": 59
+          "count": 62
         }
       ],
       "diffs": {
-        "易": 70,
-        "中": 156,
-        "難": 14
+        "難": 15,
+        "中": 165,
+        "易": 72
       },
       "sources": {
         "literacy": 19,
         "practice": 8,
         "workbook": 5,
-        "bank": 208
+        "bank": 208,
+        "cap": 12
       }
     },
     {
@@ -117,7 +124,7 @@ window.SOC_MANIFESTS["b2_geo"] = {
       "title": "臺灣的第一級產業",
       "category": "地理",
       "icon": "🚜",
-      "total": 267,
+      "total": 277,
       "subSections": [
         {
           "code": "01-03",
@@ -127,29 +134,30 @@ window.SOC_MANIFESTS["b2_geo"] = {
         {
           "code": "01-03-01",
           "name": "3-1 臺灣的產業結構是怎麼轉變的？",
-          "count": 55
+          "count": 56
         },
         {
           "code": "01-03-02",
           "name": "3-2 臺灣的農業發展有哪些特色？",
-          "count": 105
+          "count": 113
         },
         {
           "code": "01-03-03",
           "name": "3-3 臺灣的漁業和畜牧業發展有什麼特色？",
-          "count": 80
+          "count": 81
         }
       ],
       "diffs": {
-        "易": 87,
-        "中": 157,
-        "難": 23
+        "中": 165,
+        "難": 23,
+        "易": 89
       },
       "sources": {
         "literacy": 12,
         "practice": 8,
         "workbook": 7,
-        "bank": 240
+        "bank": 240,
+        "cap": 10
       }
     },
     {
@@ -158,7 +166,7 @@ window.SOC_MANIFESTS["b2_geo"] = {
       "title": "臺灣的第二、三級產業",
       "category": "地理",
       "icon": "🏭",
-      "total": 292,
+      "total": 305,
       "subSections": [
         {
           "code": "01-04",
@@ -168,29 +176,30 @@ window.SOC_MANIFESTS["b2_geo"] = {
         {
           "code": "01-04-01",
           "name": "4-1 工廠要蓋在哪裡比較好？",
-          "count": 82
+          "count": 84
         },
         {
           "code": "01-04-02",
           "name": "4-2 臺灣的工業發展有哪些特色？",
-          "count": 96
+          "count": 102
         },
         {
           "code": "01-04-03",
           "name": "4-3 臺灣的國際貿易有什麼特色？",
-          "count": 86
+          "count": 91
         }
       ],
       "diffs": {
-        "易": 113,
-        "中": 165,
-        "難": 14
+        "易": 116,
+        "難": 16,
+        "中": 173
       },
       "sources": {
         "workbook": 8,
         "literacy": 12,
         "practice": 8,
-        "bank": 264
+        "bank": 264,
+        "cap": 13
       }
     },
     {
@@ -199,7 +208,7 @@ window.SOC_MANIFESTS["b2_geo"] = {
       "title": "臺灣的聚落類型與交通網絡",
       "category": "地理",
       "icon": "🚄",
-      "total": 245,
+      "total": 249,
       "subSections": [
         {
           "code": "01-05",
@@ -214,24 +223,25 @@ window.SOC_MANIFESTS["b2_geo"] = {
         {
           "code": "01-05-02",
           "name": "5-2 來去都市？怎麼去？",
-          "count": 107
+          "count": 110
         },
         {
           "code": "01-05-03",
           "name": "5-3 來到都市會看到什麼現象？",
-          "count": 66
+          "count": 67
         }
       ],
       "diffs": {
-        "易": 86,
-        "中": 144,
-        "難": 15
+        "難": 16,
+        "中": 146,
+        "易": 87
       },
       "sources": {
         "literacy": 11,
         "practice": 8,
         "workbook": 8,
-        "bank": 218
+        "bank": 218,
+        "cap": 4
       }
     },
     {
@@ -240,7 +250,7 @@ window.SOC_MANIFESTS["b2_geo"] = {
       "title": "臺灣的區域發展與差異",
       "category": "地理",
       "icon": "🏙️",
-      "total": 286,
+      "total": 296,
       "subSections": [
         {
           "code": "01-06",
@@ -250,29 +260,30 @@ window.SOC_MANIFESTS["b2_geo"] = {
         {
           "code": "01-06-01",
           "name": "6-1 六都具有哪些特色？",
-          "count": 40
+          "count": 44
         },
         {
           "code": "01-06-02",
           "name": "6-2 北、中、南、東各區域有什麼特色？",
-          "count": 131
+          "count": 134
         },
         {
           "code": "01-06-03",
           "name": "6-3 臺灣區域間有哪些差異？",
-          "count": 89
+          "count": 92
         }
       ],
       "diffs": {
-        "易": 102,
-        "中": 177,
-        "難": 7
+        "難": 11,
+        "中": 181,
+        "易": 104
       },
       "sources": {
         "literacy": 14,
         "practice": 7,
         "workbook": 5,
-        "bank": 260
+        "bank": 260,
+        "cap": 10
       }
     }
   ],

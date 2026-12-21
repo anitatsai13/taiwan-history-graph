@@ -5,7 +5,7 @@ window.SOC_MANIFESTS["b1_geo"] = {
   "subjectId": "geo",
   "subjectTitle": "國一上地理（第 1 冊・臺灣自然地理）",
   "shortTitle": "國一上地理",
-  "totalQuestions": 1455,
+  "totalQuestions": 1535,
   "categories": [
     {
       "id": "bank",
@@ -26,6 +26,11 @@ window.SOC_MANIFESTS["b1_geo"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -35,7 +40,7 @@ window.SOC_MANIFESTS["b1_geo"] = {
       "title": "位置、地圖與座標系統",
       "category": "地理",
       "icon": "🧭",
-      "total": 253,
+      "total": 262,
       "subSections": [
         {
           "code": "01-01",
@@ -45,23 +50,24 @@ window.SOC_MANIFESTS["b1_geo"] = {
         {
           "code": "01-01-01",
           "name": "1-1 我的位置在哪裡？",
-          "count": 118
+          "count": 124
         },
         {
           "code": "01-01-02",
           "name": "1-2 絕對位置對日常生活的影響",
-          "count": 122
+          "count": 125
         }
       ],
       "diffs": {
-        "易": 99,
-        "中": 128,
-        "難": 26
+        "中": 134,
+        "難": 29,
+        "易": 99
       },
       "sources": {
         "practice": 7,
         "workbook": 6,
-        "bank": 240
+        "bank": 240,
+        "cap": 9
       }
     },
     {
@@ -70,7 +76,7 @@ window.SOC_MANIFESTS["b1_geo"] = {
       "title": "位置對臺灣的影響",
       "category": "地理",
       "icon": "🗺️",
-      "total": 158,
+      "total": 163,
       "subSections": [
         {
           "code": "01-02",
@@ -80,7 +86,7 @@ window.SOC_MANIFESTS["b1_geo"] = {
         {
           "code": "01-02-01",
           "name": "2-1 臺灣的位置如何表示？",
-          "count": 91
+          "count": 96
         },
         {
           "code": "01-02-02",
@@ -89,14 +95,15 @@ window.SOC_MANIFESTS["b1_geo"] = {
         }
       ],
       "diffs": {
-        "易": 68,
-        "中": 81,
-        "難": 9
+        "易": 70,
+        "中": 83,
+        "難": 10
       },
       "sources": {
         "practice": 6,
         "workbook": 5,
-        "bank": 147
+        "bank": 147,
+        "cap": 5
       }
     },
     {
@@ -105,7 +112,7 @@ window.SOC_MANIFESTS["b1_geo"] = {
       "title": "臺灣的地形",
       "category": "地理",
       "icon": "⛰️",
-      "total": 254,
+      "total": 279,
       "subSections": [
         {
           "code": "01-03",
@@ -115,29 +122,30 @@ window.SOC_MANIFESTS["b1_geo"] = {
         {
           "code": "01-03-01",
           "name": "3-1 臺灣地形的樣貌為何？",
-          "count": 105
+          "count": 116
         },
         {
           "code": "01-03-02",
           "name": "3-2 如何表現一地的地形？",
-          "count": 89
+          "count": 101
         },
         {
           "code": "01-03-03",
           "name": "3-3 如何適度利用土地資源？",
-          "count": 26
+          "count": 28
         }
       ],
       "diffs": {
-        "易": 83,
-        "中": 151,
-        "難": 20
+        "中": 168,
+        "易": 88,
+        "難": 23
       },
       "sources": {
         "literacy": 18,
         "practice": 8,
         "workbook": 8,
-        "bank": 220
+        "bank": 220,
+        "cap": 25
       }
     },
     {
@@ -146,7 +154,7 @@ window.SOC_MANIFESTS["b1_geo"] = {
       "title": "臺灣的海域",
       "category": "地理",
       "icon": "🌊",
-      "total": 284,
+      "total": 300,
       "subSections": [
         {
           "code": "01-04",
@@ -156,24 +164,25 @@ window.SOC_MANIFESTS["b1_geo"] = {
         {
           "code": "01-04-01",
           "name": "4-1 臺灣的海岸如何利用？",
-          "count": 158
+          "count": 167
         },
         {
           "code": "01-04-02",
           "name": "4-2 臺灣的海域利用現況如何？",
-          "count": 96
+          "count": 103
         }
       ],
       "diffs": {
-        "易": 75,
-        "中": 171,
+        "易": 80,
+        "中": 182,
         "難": 38
       },
       "sources": {
         "literacy": 13,
         "practice": 8,
         "workbook": 9,
-        "bank": 254
+        "bank": 254,
+        "cap": 16
       }
     },
     {
@@ -182,7 +191,7 @@ window.SOC_MANIFESTS["b1_geo"] = {
       "title": "臺灣的氣候",
       "category": "地理",
       "icon": "🌦️",
-      "total": 266,
+      "total": 279,
       "subSections": [
         {
           "code": "01-05",
@@ -192,24 +201,25 @@ window.SOC_MANIFESTS["b1_geo"] = {
         {
           "code": "01-05-01",
           "name": "5-1 今天的天氣如何？",
-          "count": 87
+          "count": 88
         },
         {
           "code": "01-05-02",
           "name": "5-2 臺灣的氣候有什麼特色？",
-          "count": 148
+          "count": 160
         }
       ],
       "diffs": {
-        "易": 65,
-        "中": 165,
-        "難": 36
+        "中": 172,
+        "易": 69,
+        "難": 38
       },
       "sources": {
         "literacy": 15,
         "practice": 8,
         "workbook": 8,
-        "bank": 235
+        "bank": 235,
+        "cap": 13
       }
     },
     {
@@ -218,7 +228,7 @@ window.SOC_MANIFESTS["b1_geo"] = {
       "title": "臺灣的水文",
       "category": "地理",
       "icon": "💧",
-      "total": 240,
+      "total": 252,
       "subSections": [
         {
           "code": "01-06",
@@ -228,24 +238,25 @@ window.SOC_MANIFESTS["b1_geo"] = {
         {
           "code": "01-06-01",
           "name": "6-1 臺灣的水資源夠用嗎？",
-          "count": 125
+          "count": 128
         },
         {
           "code": "01-06-02",
           "name": "6-2 如何充分利用水資源？",
-          "count": 83
+          "count": 92
         }
       ],
       "diffs": {
-        "易": 64,
-        "中": 139,
+        "中": 149,
+        "易": 66,
         "難": 37
       },
       "sources": {
         "workbook": 8,
         "literacy": 17,
         "practice": 7,
-        "bank": 208
+        "bank": 208,
+        "cap": 12
       }
     }
   ],

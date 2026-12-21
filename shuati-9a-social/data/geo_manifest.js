@@ -3,7 +3,7 @@ window.SOC_MANIFESTS["geo"] = {
   "subjectId": "geo",
   "subjectTitle": "國三上地理（第 5 冊・世界地理上）",
   "shortTitle": "國三上地理",
-  "totalQuestions": 1420,
+  "totalQuestions": 1491,
   "categories": [
     {
       "id": "bank",
@@ -24,6 +24,11 @@ window.SOC_MANIFESTS["geo"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -33,7 +38,7 @@ window.SOC_MANIFESTS["geo"] = {
       "title": "歐洲 (一)",
       "category": "地理",
       "icon": "🏰",
-      "total": 322,
+      "total": 342,
       "subSections": [
         {
           "code": "01-01",
@@ -43,29 +48,30 @@ window.SOC_MANIFESTS["geo"] = {
         {
           "code": "01-01-01",
           "name": "1-1 歐洲的自然環境有何特色？",
-          "count": 137
+          "count": 154
         },
         {
           "code": "01-01-02",
           "name": "1-2 歐洲的人口與產業有何特徵？",
-          "count": 44
+          "count": 46
         },
         {
           "code": "01-01-03",
           "name": "1-3 歐洲各區有何區域特色？",
-          "count": 108
+          "count": 109
         }
       ],
       "diffs": {
-        "易": 102,
-        "中": 188,
-        "難": 32
+        "易": 104,
+        "中": 203,
+        "難": 35
       },
       "sources": {
         "practice": 6,
         "literacy": 18,
         "workbook": 9,
-        "bank": 289
+        "bank": 289,
+        "cap": 20
       }
     },
     {
@@ -74,7 +80,7 @@ window.SOC_MANIFESTS["geo"] = {
       "title": "歐洲 (二) 與俄羅斯",
       "category": "地理",
       "icon": "❄️",
-      "total": 221,
+      "total": 226,
       "subSections": [
         {
           "code": "01-02",
@@ -84,12 +90,12 @@ window.SOC_MANIFESTS["geo"] = {
         {
           "code": "01-02-01",
           "name": "2-1 歐洲國家為什麼要組成歐盟？",
-          "count": 63
+          "count": 65
         },
         {
           "code": "01-02-02",
           "name": "2-2 面積廣大的俄羅斯全境都適合居住嗎？",
-          "count": 106
+          "count": 109
         },
         {
           "code": "01-02-03",
@@ -98,15 +104,16 @@ window.SOC_MANIFESTS["geo"] = {
         }
       ],
       "diffs": {
+        "中": 124,
         "易": 71,
-        "中": 120,
-        "難": 30
+        "難": 31
       },
       "sources": {
         "practice": 6,
         "literacy": 9,
         "workbook": 5,
-        "bank": 201
+        "bank": 201,
+        "cap": 5
       }
     },
     {
@@ -115,7 +122,7 @@ window.SOC_MANIFESTS["geo"] = {
       "title": "北美洲",
       "category": "地理",
       "icon": "🗽",
-      "total": 226,
+      "total": 232,
       "subSections": [
         {
           "code": "01-03",
@@ -125,7 +132,7 @@ window.SOC_MANIFESTS["geo"] = {
         {
           "code": "01-03-01",
           "name": "3-1 北美洲的自然環境有什麼優勢？",
-          "count": 99
+          "count": 101
         },
         {
           "code": "01-03-02",
@@ -135,19 +142,20 @@ window.SOC_MANIFESTS["geo"] = {
         {
           "code": "01-03-03",
           "name": "3-3 北美洲如何成為世界經濟最發達的地區？",
-          "count": 76
+          "count": 80
         }
       ],
       "diffs": {
         "易": 79,
-        "中": 125,
+        "中": 131,
         "難": 22
       },
       "sources": {
         "practice": 6,
         "literacy": 16,
         "workbook": 4,
-        "bank": 200
+        "bank": 200,
+        "cap": 6
       }
     },
     {
@@ -156,7 +164,7 @@ window.SOC_MANIFESTS["geo"] = {
       "title": "中南美洲",
       "category": "地理",
       "icon": "🌴",
-      "total": 280,
+      "total": 299,
       "subSections": [
         {
           "code": "01-04",
@@ -166,29 +174,30 @@ window.SOC_MANIFESTS["geo"] = {
         {
           "code": "01-04-01",
           "name": "4-1 中南美洲的自然環境有何特徵？",
-          "count": 101
+          "count": 111
         },
         {
           "code": "01-04-02",
           "name": "4-2 由多種民族混居的社會是如何形成的？",
-          "count": 47
+          "count": 48
         },
         {
           "code": "01-04-03",
           "name": "4-3 南美洲國家為何要開發熱帶雨林？",
-          "count": 107
+          "count": 115
         }
       ],
       "diffs": {
-        "易": 89,
-        "中": 159,
-        "難": 32
+        "易": 91,
+        "中": 174,
+        "難": 34
       },
       "sources": {
         "practice": 6,
         "literacy": 14,
         "workbook": 5,
-        "bank": 255
+        "bank": 255,
+        "cap": 19
       }
     },
     {
@@ -197,7 +206,7 @@ window.SOC_MANIFESTS["geo"] = {
       "title": "大洋洲",
       "category": "地理",
       "icon": "🦘",
-      "total": 195,
+      "total": 201,
       "subSections": [
         {
           "code": "01-05",
@@ -207,7 +216,7 @@ window.SOC_MANIFESTS["geo"] = {
         {
           "code": "01-05-01",
           "name": "5-1 三大島群的居民以何種產業維生？",
-          "count": 37
+          "count": 42
         },
         {
           "code": "01-05-02",
@@ -217,7 +226,7 @@ window.SOC_MANIFESTS["geo"] = {
         {
           "code": "01-05-03",
           "name": "5-3 澳洲的地理位置如何影響其發展？",
-          "count": 62
+          "count": 63
         },
         {
           "code": "01-05-04",
@@ -226,15 +235,16 @@ window.SOC_MANIFESTS["geo"] = {
         }
       ],
       "diffs": {
-        "易": 71,
-        "中": 106,
-        "難": 18
+        "中": 110,
+        "難": 18,
+        "易": 73
       },
       "sources": {
         "practice": 8,
         "literacy": 16,
         "workbook": 7,
-        "bank": 164
+        "bank": 164,
+        "cap": 6
       }
     },
     {
@@ -243,7 +253,7 @@ window.SOC_MANIFESTS["geo"] = {
       "title": "兩極地區與全球氣候變遷",
       "category": "地理",
       "icon": "🐧",
-      "total": 176,
+      "total": 191,
       "subSections": [
         {
           "code": "01-06",
@@ -253,29 +263,30 @@ window.SOC_MANIFESTS["geo"] = {
         {
           "code": "01-06-01",
           "name": "6-1 南北極的自然環境有何特色？",
-          "count": 57
+          "count": 61
         },
         {
           "code": "01-06-02",
           "name": "6-2 世界各國在南北極如何競爭？",
-          "count": 37
+          "count": 40
         },
         {
           "code": "01-06-03",
           "name": "6-3 如何面對全球氣候變遷？",
-          "count": 60
+          "count": 68
         }
       ],
       "diffs": {
-        "易": 75,
-        "中": 91,
-        "難": 10
+        "易": 78,
+        "中": 99,
+        "難": 14
       },
       "sources": {
         "practice": 6,
         "literacy": 11,
         "workbook": 5,
-        "bank": 154
+        "bank": 154,
+        "cap": 15
       }
     }
   ],

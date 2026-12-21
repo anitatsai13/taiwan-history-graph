@@ -5,7 +5,7 @@ window.SOC_MANIFESTS["b3_his"] = {
   "subjectId": "his",
   "subjectTitle": "國二上歷史（第 3 冊・商周～晚清）",
   "shortTitle": "國二上歷史",
-  "totalQuestions": 1154,
+  "totalQuestions": 1226,
   "categories": [
     {
       "id": "bank",
@@ -26,6 +26,11 @@ window.SOC_MANIFESTS["b3_his"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -35,7 +40,7 @@ window.SOC_MANIFESTS["b3_his"] = {
       "title": "商周至隋唐的國家與社會",
       "category": "歷史",
       "icon": "🏺",
-      "total": 195,
+      "total": 211,
       "subSections": [
         {
           "code": "02-01",
@@ -45,24 +50,25 @@ window.SOC_MANIFESTS["b3_his"] = {
         {
           "code": "02-01-01",
           "name": "1-1 從封建到帝國",
-          "count": 87
+          "count": 100
         },
         {
           "code": "02-01-02",
           "name": "1-2 選才制度的演變",
-          "count": 74
+          "count": 77
         }
       ],
       "diffs": {
-        "易": 40,
-        "中": 136,
-        "難": 19
+        "中": 145,
+        "易": 46,
+        "難": 20
       },
       "sources": {
         "practice": 7,
         "literacy": 19,
         "workbook": 8,
-        "bank": 161
+        "bank": 161,
+        "cap": 16
       }
     },
     {
@@ -71,7 +77,7 @@ window.SOC_MANIFESTS["b3_his"] = {
       "title": "商周至隋唐的民族與文化",
       "category": "歷史",
       "icon": "📜",
-      "total": 174,
+      "total": 183,
       "subSections": [
         {
           "code": "02-02",
@@ -81,24 +87,25 @@ window.SOC_MANIFESTS["b3_his"] = {
         {
           "code": "02-02-01",
           "name": "2-1 商周至隋唐的民族互動",
-          "count": 74
+          "count": 77
         },
         {
           "code": "02-02-02",
           "name": "2-2 民族互動下的文化交流",
-          "count": 72
+          "count": 78
         }
       ],
       "diffs": {
-        "易": 61,
-        "中": 92,
-        "難": 21
+        "易": 63,
+        "中": 98,
+        "難": 22
       },
       "sources": {
         "practice": 8,
         "literacy": 12,
         "workbook": 8,
-        "bank": 146
+        "bank": 146,
+        "cap": 9
       }
     },
     {
@@ -107,7 +114,7 @@ window.SOC_MANIFESTS["b3_his"] = {
       "title": "宋元時期的民族互動",
       "category": "歷史",
       "icon": "🐎",
-      "total": 217,
+      "total": 229,
       "subSections": [
         {
           "code": "02-03",
@@ -117,29 +124,30 @@ window.SOC_MANIFESTS["b3_his"] = {
         {
           "code": "02-03-01",
           "name": "3-1 遼宋金的國際互動",
-          "count": 63
+          "count": 67
         },
         {
           "code": "02-03-02",
           "name": "3-2 蒙古帝國的崛起與擴張",
-          "count": 48
+          "count": 52
         },
         {
           "code": "02-03-03",
           "name": "3-3 商貿與文化交流",
-          "count": 63
+          "count": 67
         }
       ],
       "diffs": {
-        "易": 59,
-        "中": 122,
+        "易": 63,
+        "中": 130,
         "難": 36
       },
       "sources": {
         "practice": 7,
         "literacy": 25,
         "workbook": 11,
-        "bank": 174
+        "bank": 174,
+        "cap": 12
       }
     },
     {
@@ -148,7 +156,7 @@ window.SOC_MANIFESTS["b3_his"] = {
       "title": "明清帝國與天朝體制",
       "category": "歷史",
       "icon": "🐉",
-      "total": 181,
+      "total": 189,
       "subSections": [
         {
           "code": "02-04",
@@ -158,29 +166,30 @@ window.SOC_MANIFESTS["b3_his"] = {
         {
           "code": "02-04-01",
           "name": "4-1 明清帝國的建立與擴張",
-          "count": 41
+          "count": 43
         },
         {
           "code": "02-04-02",
           "name": "4-2 商貿活動的發展",
-          "count": 69
+          "count": 73
         },
         {
           "code": "02-04-03",
           "name": "4-3 東西文化的交流與影響",
-          "count": 45
+          "count": 47
         }
       ],
       "diffs": {
         "易": 46,
-        "中": 110,
-        "難": 25
+        "中": 116,
+        "難": 27
       },
       "sources": {
         "practice": 7,
         "literacy": 16,
         "workbook": 3,
-        "bank": 155
+        "bank": 155,
+        "cap": 8
       }
     },
     {
@@ -189,7 +198,7 @@ window.SOC_MANIFESTS["b3_his"] = {
       "title": "西力衝擊下的晚清變革",
       "category": "歷史",
       "icon": "🚢",
-      "total": 215,
+      "total": 236,
       "subSections": [
         {
           "code": "02-05",
@@ -199,24 +208,25 @@ window.SOC_MANIFESTS["b3_his"] = {
         {
           "code": "02-05-01",
           "name": "5-1 晚清以來的東西方接觸",
-          "count": 86
+          "count": 96
         },
         {
           "code": "02-05-02",
           "name": "5-2 甲午戰爭後的政治改革",
-          "count": 98
+          "count": 109
         }
       ],
       "diffs": {
-        "易": 50,
-        "中": 139,
-        "難": 26
+        "中": 157,
+        "難": 26,
+        "易": 53
       },
       "sources": {
         "practice": 8,
         "literacy": 22,
         "workbook": 1,
-        "bank": 184
+        "bank": 184,
+        "cap": 21
       }
     },
     {
@@ -225,7 +235,7 @@ window.SOC_MANIFESTS["b3_his"] = {
       "title": "晚清的社會文化變遷",
       "category": "歷史",
       "icon": "📰",
-      "total": 172,
+      "total": 178,
       "subSections": [
         {
           "code": "02-06",
@@ -235,24 +245,25 @@ window.SOC_MANIFESTS["b3_his"] = {
         {
           "code": "02-06-01",
           "name": "6-1 城市新風貌",
-          "count": 71
+          "count": 74
         },
         {
           "code": "02-06-02",
           "name": "6-2 家族與婦女角色的變化",
-          "count": 67
+          "count": 70
         }
       ],
       "diffs": {
         "易": 57,
-        "中": 101,
-        "難": 14
+        "中": 105,
+        "難": 16
       },
       "sources": {
         "practice": 7,
         "literacy": 19,
         "workbook": 8,
-        "bank": 138
+        "bank": 138,
+        "cap": 6
       }
     }
   ],

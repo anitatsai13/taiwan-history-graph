@@ -5,7 +5,7 @@ window.SOC_MANIFESTS["b2_his"] = {
   "subjectId": "his",
   "subjectTitle": "國一下歷史（第 2 冊・日治～戰後臺灣）",
   "shortTitle": "國一下歷史",
-  "totalQuestions": 1313,
+  "totalQuestions": 1358,
   "categories": [
     {
       "id": "bank",
@@ -26,6 +26,11 @@ window.SOC_MANIFESTS["b2_his"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -35,7 +40,7 @@ window.SOC_MANIFESTS["b2_his"] = {
       "title": "日治時期的統治",
       "category": "歷史",
       "icon": "🏛️",
-      "total": 234,
+      "total": 243,
       "subSections": [
         {
           "code": "02-01",
@@ -45,24 +50,25 @@ window.SOC_MANIFESTS["b2_his"] = {
         {
           "code": "02-01-01",
           "name": "1-1 殖民統治體制的建立",
-          "count": 138
+          "count": 145
         },
         {
           "code": "02-01-02",
           "name": "1-2 「理蕃」政策與霧社事件",
-          "count": 56
+          "count": 58
         }
       ],
       "diffs": {
-        "易": 78,
-        "中": 132,
-        "難": 24
+        "中": 139,
+        "易": 79,
+        "難": 25
       },
       "sources": {
         "workbook": 9,
         "literacy": 24,
         "practice": 7,
-        "bank": 194
+        "bank": 194,
+        "cap": 9
       }
     },
     {
@@ -71,7 +77,7 @@ window.SOC_MANIFESTS["b2_his"] = {
       "title": "日治時期的經濟發展",
       "category": "歷史",
       "icon": "🚆",
-      "total": 231,
+      "total": 238,
       "subSections": [
         {
           "code": "02-02",
@@ -81,12 +87,12 @@ window.SOC_MANIFESTS["b2_his"] = {
         {
           "code": "02-02-01",
           "name": "2-1 基礎建設",
-          "count": 90
+          "count": 95
         },
         {
           "code": "02-02-02",
           "name": "2-2 工業日本，農業臺灣",
-          "count": 65
+          "count": 67
         },
         {
           "code": "02-02-03",
@@ -95,15 +101,16 @@ window.SOC_MANIFESTS["b2_his"] = {
         }
       ],
       "diffs": {
-        "易": 106,
-        "中": 111,
-        "難": 14
+        "易": 107,
+        "中": 116,
+        "難": 15
       },
       "sources": {
         "literacy": 11,
         "practice": 7,
         "workbook": 5,
-        "bank": 208
+        "bank": 208,
+        "cap": 7
       }
     },
     {
@@ -112,7 +119,7 @@ window.SOC_MANIFESTS["b2_his"] = {
       "title": "日治時期的社會與文化",
       "category": "歷史",
       "icon": "📜",
-      "total": 238,
+      "total": 249,
       "subSections": [
         {
           "code": "02-03",
@@ -122,29 +129,30 @@ window.SOC_MANIFESTS["b2_his"] = {
         {
           "code": "02-03-01",
           "name": "3-1 差別待遇的殖民教育",
-          "count": 66
+          "count": 68
         },
         {
           "code": "02-03-02",
           "name": "3-2 文化啟蒙與政治社會運動",
-          "count": 61
+          "count": 64
         },
         {
           "code": "02-03-03",
           "name": "3-3 社會文化的變革與調適",
-          "count": 76
+          "count": 82
         }
       ],
       "diffs": {
-        "易": 103,
-        "中": 113,
-        "難": 22
+        "難": 22,
+        "易": 105,
+        "中": 122
       },
       "sources": {
         "literacy": 19,
         "practice": 8,
         "workbook": 8,
-        "bank": 203
+        "bank": 203,
+        "cap": 11
       }
     },
     {
@@ -153,7 +161,7 @@ window.SOC_MANIFESTS["b2_his"] = {
       "title": "戰後臺灣的政治變遷",
       "category": "歷史",
       "icon": "🗳️",
-      "total": 222,
+      "total": 235,
       "subSections": [
         {
           "code": "02-04",
@@ -163,7 +171,7 @@ window.SOC_MANIFESTS["b2_his"] = {
         {
           "code": "02-04-01",
           "name": "4-1 二二八事件",
-          "count": 64
+          "count": 72
         },
         {
           "code": "02-04-02",
@@ -173,19 +181,20 @@ window.SOC_MANIFESTS["b2_his"] = {
         {
           "code": "02-04-03",
           "name": "4-3 民主化的歷程",
-          "count": 77
+          "count": 82
         }
       ],
       "diffs": {
-        "易": 83,
-        "中": 128,
-        "難": 11
+        "中": 139,
+        "易": 84,
+        "難": 12
       },
       "sources": {
         "literacy": 15,
         "practice": 8,
         "workbook": 9,
-        "bank": 190
+        "bank": 190,
+        "cap": 13
       }
     },
     {
@@ -194,7 +203,7 @@ window.SOC_MANIFESTS["b2_his"] = {
       "title": "戰後臺灣的兩岸關係與外交",
       "category": "歷史",
       "icon": "🌐",
-      "total": 181,
+      "total": 183,
       "subSections": [
         {
           "code": "02-05",
@@ -204,24 +213,25 @@ window.SOC_MANIFESTS["b2_his"] = {
         {
           "code": "02-05-01",
           "name": "5-1 兩岸關係的演變",
-          "count": 80
+          "count": 81
         },
         {
           "code": "02-05-02",
           "name": "5-2 政府遷臺後的對外關係",
-          "count": 73
+          "count": 74
         }
       ],
       "diffs": {
         "易": 82,
-        "中": 86,
-        "難": 13
+        "難": 14,
+        "中": 87
       },
       "sources": {
         "literacy": 16,
         "practice": 8,
         "workbook": 4,
-        "bank": 153
+        "bank": 153,
+        "cap": 2
       }
     },
     {
@@ -230,7 +240,7 @@ window.SOC_MANIFESTS["b2_his"] = {
       "title": "戰後臺灣的經濟與社會發展",
       "category": "歷史",
       "icon": "💻",
-      "total": 207,
+      "total": 210,
       "subSections": [
         {
           "code": "02-06",
@@ -250,19 +260,20 @@ window.SOC_MANIFESTS["b2_his"] = {
         {
           "code": "02-06-03",
           "name": "6-3 文化的演變",
-          "count": 34
+          "count": 37
         }
       ],
       "diffs": {
-        "易": 109,
-        "中": 88,
-        "難": 10
+        "難": 10,
+        "中": 91,
+        "易": 109
       },
       "sources": {
         "literacy": 19,
         "practice": 8,
         "workbook": 10,
-        "bank": 170
+        "bank": 170,
+        "cap": 3
       }
     }
   ],

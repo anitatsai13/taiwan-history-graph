@@ -5,7 +5,7 @@ window.SOC_MANIFESTS["b6_his"] = {
   "subjectId": "his",
   "subjectTitle": "國三下歷史（第 6 冊・現代世界史）",
   "shortTitle": "國三下歷史",
-  "totalQuestions": 899,
+  "totalQuestions": 939,
   "categories": [
     {
       "id": "bank",
@@ -26,6 +26,11 @@ window.SOC_MANIFESTS["b6_his"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -35,7 +40,7 @@ window.SOC_MANIFESTS["b6_his"] = {
       "title": "現代國家的建立",
       "category": "歷史",
       "icon": "🗽",
-      "total": 270,
+      "total": 274,
       "subSections": [
         {
           "code": "02-01",
@@ -45,29 +50,30 @@ window.SOC_MANIFESTS["b6_his"] = {
         {
           "code": "02-01-01",
           "name": "1-1 美國獨立",
-          "count": 47
+          "count": 48
         },
         {
           "code": "02-01-02",
           "name": "1-2 法國大革命與維也納會議",
-          "count": 95
+          "count": 96
         },
         {
           "code": "02-01-03",
           "name": "1-3 十九世紀的新興國家",
-          "count": 100
+          "count": 102
         }
       ],
       "diffs": {
-        "易": 91,
-        "中": 144,
-        "難": 35
+        "中": 147,
+        "難": 35,
+        "易": 92
       },
       "sources": {
         "literacy": 14,
         "practice": 4,
         "workbook": 10,
-        "bank": 242
+        "bank": 242,
+        "cap": 4
       }
     },
     {
@@ -76,7 +82,7 @@ window.SOC_MANIFESTS["b6_his"] = {
       "title": "帝國主義與第一次世界大戰",
       "category": "歷史",
       "icon": "💣",
-      "total": 230,
+      "total": 242,
       "subSections": [
         {
           "code": "02-02",
@@ -86,24 +92,25 @@ window.SOC_MANIFESTS["b6_his"] = {
         {
           "code": "02-02-01",
           "name": "2-1 帝國主義的再擴張",
-          "count": 67
+          "count": 72
         },
         {
           "code": "02-02-02",
           "name": "2-2 第一次世界大戰",
-          "count": 116
+          "count": 123
         }
       ],
       "diffs": {
-        "易": 88,
-        "中": 117,
-        "難": 25
+        "中": 126,
+        "難": 28,
+        "易": 88
       },
       "sources": {
         "literacy": 26,
         "practice": 10,
         "workbook": 11,
-        "bank": 183
+        "bank": 183,
+        "cap": 12
       }
     },
     {
@@ -112,7 +119,7 @@ window.SOC_MANIFESTS["b6_his"] = {
       "title": "戰間期與第二次世界大戰",
       "category": "歷史",
       "icon": "✈️",
-      "total": 229,
+      "total": 245,
       "subSections": [
         {
           "code": "02-03",
@@ -122,24 +129,25 @@ window.SOC_MANIFESTS["b6_his"] = {
         {
           "code": "02-03-01",
           "name": "3-1 戰間期的政經局勢發展",
-          "count": 107
+          "count": 114
         },
         {
           "code": "02-03-02",
           "name": "3-2 第二次世界大戰",
-          "count": 79
+          "count": 88
         }
       ],
       "diffs": {
-        "易": 93,
-        "中": 119,
-        "難": 17
+        "易": 95,
+        "中": 132,
+        "難": 18
       },
       "sources": {
         "practice": 8,
         "literacy": 22,
         "workbook": 13,
-        "bank": 186
+        "bank": 186,
+        "cap": 16
       }
     },
     {
@@ -148,7 +156,7 @@ window.SOC_MANIFESTS["b6_his"] = {
       "title": "戰後世界的局勢",
       "category": "歷史",
       "icon": "🕊️",
-      "total": 170,
+      "total": 178,
       "subSections": [
         {
           "code": "02-04",
@@ -158,24 +166,25 @@ window.SOC_MANIFESTS["b6_his"] = {
         {
           "code": "02-04-01",
           "name": "4-1 非戰非和的冷戰時期",
-          "count": 77
+          "count": 82
         },
         {
           "code": "02-04-02",
           "name": "4-2 多元世局的形成",
-          "count": 66
+          "count": 69
         }
       ],
       "diffs": {
         "易": 66,
-        "中": 94,
-        "難": 10
+        "中": 99,
+        "難": 13
       },
       "sources": {
         "practice": 4,
         "literacy": 17,
         "workbook": 6,
-        "bank": 143
+        "bank": 143,
+        "cap": 8
       }
     }
   ],

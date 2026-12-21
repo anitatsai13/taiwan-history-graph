@@ -5,7 +5,7 @@ window.SOC_MANIFESTS["b4_his"] = {
   "subjectId": "his",
   "subjectTitle": "國二下歷史（第 4 冊・民國～當代東亞）",
   "shortTitle": "國二下歷史",
-  "totalQuestions": 969,
+  "totalQuestions": 1001,
   "categories": [
     {
       "id": "bank",
@@ -26,6 +26,11 @@ window.SOC_MANIFESTS["b4_his"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -35,7 +40,7 @@ window.SOC_MANIFESTS["b4_his"] = {
       "title": "中華民國的早期發展",
       "category": "歷史",
       "icon": "🏛️",
-      "total": 124,
+      "total": 127,
       "subSections": [
         {
           "code": "02-01",
@@ -45,24 +50,25 @@ window.SOC_MANIFESTS["b4_his"] = {
         {
           "code": "02-01-01",
           "name": "1-1 中華民國的建立",
-          "count": 37
+          "count": 38
         },
         {
           "code": "02-01-02",
           "name": "1-2 北京政府的政局發展",
-          "count": 60
+          "count": 62
         }
       ],
       "diffs": {
-        "易": 46,
-        "中": 69,
-        "難": 9
+        "易": 47,
+        "中": 70,
+        "難": 10
       },
       "sources": {
         "practice": 7,
         "literacy": 11,
         "workbook": 9,
-        "bank": 97
+        "bank": 97,
+        "cap": 3
       }
     },
     {
@@ -71,7 +77,7 @@ window.SOC_MANIFESTS["b4_his"] = {
       "title": "舊傳統與新思潮",
       "category": "歷史",
       "icon": "✒️",
-      "total": 168,
+      "total": 173,
       "subSections": [
         {
           "code": "02-02",
@@ -81,12 +87,12 @@ window.SOC_MANIFESTS["b4_his"] = {
         {
           "code": "02-02-01",
           "name": "2-1 新文化運動",
-          "count": 66
+          "count": 67
         },
         {
           "code": "02-02-02",
           "name": "2-2 五四運動",
-          "count": 46
+          "count": 50
         },
         {
           "code": "02-02-03",
@@ -95,15 +101,16 @@ window.SOC_MANIFESTS["b4_his"] = {
         }
       ],
       "diffs": {
-        "易": 62,
-        "中": 93,
-        "難": 13
+        "易": 64,
+        "中": 95,
+        "難": 14
       },
       "sources": {
         "practice": 7,
         "literacy": 13,
         "workbook": 8,
-        "bank": 140
+        "bank": 140,
+        "cap": 5
       }
     },
     {
@@ -112,7 +119,7 @@ window.SOC_MANIFESTS["b4_his"] = {
       "title": "現代國家的挑戰",
       "category": "歷史",
       "icon": "⚔️",
-      "total": 181,
+      "total": 188,
       "subSections": [
         {
           "code": "02-03",
@@ -122,24 +129,25 @@ window.SOC_MANIFESTS["b4_his"] = {
         {
           "code": "02-03-01",
           "name": "3-1 國家的統一與建設",
-          "count": 79
+          "count": 82
         },
         {
           "code": "02-03-02",
           "name": "3-2 十年建設期間的內憂外患",
-          "count": 73
+          "count": 77
         }
       ],
       "diffs": {
         "易": 73,
-        "中": 84,
-        "難": 24
+        "中": 90,
+        "難": 25
       },
       "sources": {
         "practice": 8,
         "literacy": 10,
         "workbook": 11,
-        "bank": 152
+        "bank": 152,
+        "cap": 7
       }
     },
     {
@@ -148,7 +156,7 @@ window.SOC_MANIFESTS["b4_his"] = {
       "title": "中日戰爭與國共內戰",
       "category": "歷史",
       "icon": "🎖️",
-      "total": 132,
+      "total": 135,
       "subSections": [
         {
           "code": "02-04",
@@ -158,24 +166,25 @@ window.SOC_MANIFESTS["b4_his"] = {
         {
           "code": "02-04-01",
           "name": "4-1 中日戰爭",
-          "count": 44
+          "count": 46
         },
         {
           "code": "02-04-02",
           "name": "4-2 國共內戰",
-          "count": 57
+          "count": 58
         }
       ],
       "diffs": {
-        "易": 35,
-        "中": 81,
+        "中": 83,
+        "易": 36,
         "難": 16
       },
       "sources": {
         "workbook": 10,
         "practice": 8,
         "literacy": 13,
-        "bank": 101
+        "bank": 101,
+        "cap": 3
       }
     },
     {
@@ -184,7 +193,7 @@ window.SOC_MANIFESTS["b4_his"] = {
       "title": "中華人民共和國的建立與發展",
       "category": "歷史",
       "icon": "🚩",
-      "total": 205,
+      "total": 218,
       "subSections": [
         {
           "code": "02-05",
@@ -194,29 +203,30 @@ window.SOC_MANIFESTS["b4_his"] = {
         {
           "code": "02-05-01",
           "name": "5-1 建國初期的發展",
-          "count": 45
+          "count": 47
         },
         {
           "code": "02-05-02",
           "name": "5-2 文化大革命",
-          "count": 52
+          "count": 56
         },
         {
           "code": "02-05-03",
           "name": "5-3 改革開放",
-          "count": 82
+          "count": 89
         }
       ],
       "diffs": {
+        "中": 111,
         "易": 87,
-        "中": 102,
-        "難": 16
+        "難": 20
       },
       "sources": {
         "practice": 8,
         "literacy": 11,
         "workbook": 7,
-        "bank": 179
+        "bank": 179,
+        "cap": 13
       }
     },
     {
@@ -225,7 +235,7 @@ window.SOC_MANIFESTS["b4_his"] = {
       "title": "當代東亞與東南亞的發展",
       "category": "歷史",
       "icon": "🌏",
-      "total": 159,
+      "total": 160,
       "subSections": [
         {
           "code": "02-06",
@@ -235,7 +245,7 @@ window.SOC_MANIFESTS["b4_his"] = {
         {
           "code": "02-06-01",
           "name": "6-1 冷戰時期的東亞局勢",
-          "count": 76
+          "count": 77
         },
         {
           "code": "02-06-02",
@@ -244,15 +254,16 @@ window.SOC_MANIFESTS["b4_his"] = {
         }
       ],
       "diffs": {
+        "中": 115,
         "易": 18,
-        "中": 114,
         "難": 27
       },
       "sources": {
         "practice": 8,
         "literacy": 8,
         "workbook": 5,
-        "bank": 138
+        "bank": 138,
+        "cap": 1
       }
     }
   ],

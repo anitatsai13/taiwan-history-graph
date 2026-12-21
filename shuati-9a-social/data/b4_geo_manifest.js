@@ -5,7 +5,7 @@ window.SOC_MANIFESTS["b4_geo"] = {
   "subjectId": "geo",
   "subjectTitle": "國二下地理（第 4 冊・東南亞、南亞、西亞北非、漠南非洲）",
   "shortTitle": "國二下地理",
-  "totalQuestions": 1345,
+  "totalQuestions": 1418,
   "categories": [
     {
       "id": "bank",
@@ -26,6 +26,11 @@ window.SOC_MANIFESTS["b4_geo"] = {
       "id": "literacy",
       "name": "素養題組",
       "badge": "素養題"
+    },
+    {
+      "id": "cap",
+      "name": "歷屆會考",
+      "badge": "會考"
     }
   ],
   "chapters": [
@@ -35,7 +40,7 @@ window.SOC_MANIFESTS["b4_geo"] = {
       "title": "東南亞",
       "category": "地理",
       "icon": "🏝️",
-      "total": 230,
+      "total": 243,
       "subSections": [
         {
           "code": "01-01",
@@ -45,24 +50,25 @@ window.SOC_MANIFESTS["b4_geo"] = {
         {
           "code": "01-01-01",
           "name": "1-1 東南亞的景觀為何如此多元？",
-          "count": 109
+          "count": 117
         },
         {
           "code": "01-01-02",
           "name": "1-2 東南亞的經濟如何崛起？",
-          "count": 89
+          "count": 94
         }
       ],
       "diffs": {
-        "易": 92,
-        "中": 127,
+        "易": 94,
+        "中": 138,
         "難": 11
       },
       "sources": {
         "practice": 8,
         "literacy": 13,
         "workbook": 11,
-        "bank": 198
+        "bank": 198,
+        "cap": 13
       }
     },
     {
@@ -71,7 +77,7 @@ window.SOC_MANIFESTS["b4_geo"] = {
       "title": "南亞",
       "category": "地理",
       "icon": "🕌",
-      "total": 196,
+      "total": 203,
       "subSections": [
         {
           "code": "01-02",
@@ -81,24 +87,25 @@ window.SOC_MANIFESTS["b4_geo"] = {
         {
           "code": "01-02-01",
           "name": "2-1 南亞的環境為何特殊？",
-          "count": 108
+          "count": 113
         },
         {
           "code": "01-02-02",
           "name": "2-2 南亞如何提升經濟競爭力？",
-          "count": 58
+          "count": 60
         }
       ],
       "diffs": {
         "易": 63,
-        "中": 123,
+        "中": 130,
         "難": 10
       },
       "sources": {
         "practice": 8,
         "literacy": 15,
         "workbook": 7,
-        "bank": 166
+        "bank": 166,
+        "cap": 7
       }
     },
     {
@@ -107,7 +114,7 @@ window.SOC_MANIFESTS["b4_geo"] = {
       "title": "西亞與北非的自然環境與文化",
       "category": "地理",
       "icon": "🐪",
-      "total": 289,
+      "total": 309,
       "subSections": [
         {
           "code": "01-03",
@@ -117,24 +124,25 @@ window.SOC_MANIFESTS["b4_geo"] = {
         {
           "code": "01-03-01",
           "name": "3-1 西亞與北非的自然環境與維生方式有何特徵？",
-          "count": 190
+          "count": 203
         },
         {
           "code": "01-03-02",
           "name": "3-2 伊斯蘭文化如何形成與發展？",
-          "count": 64
+          "count": 71
         }
       ],
       "diffs": {
-        "易": 122,
-        "中": 149,
-        "難": 18
+        "易": 124,
+        "中": 162,
+        "難": 23
       },
       "sources": {
         "practice": 8,
         "literacy": 16,
         "workbook": 11,
-        "bank": 254
+        "bank": 254,
+        "cap": 20
       }
     },
     {
@@ -143,7 +151,7 @@ window.SOC_MANIFESTS["b4_geo"] = {
       "title": "西亞與北非的動盪與展望",
       "category": "地理",
       "icon": "🛢️",
-      "total": 184,
+      "total": 185,
       "subSections": [
         {
           "code": "01-04",
@@ -153,7 +161,7 @@ window.SOC_MANIFESTS["b4_geo"] = {
         {
           "code": "01-04-01",
           "name": "4-1 西亞與北非為何紛爭不斷？",
-          "count": 117
+          "count": 118
         },
         {
           "code": "01-04-02",
@@ -162,15 +170,16 @@ window.SOC_MANIFESTS["b4_geo"] = {
         }
       ],
       "diffs": {
-        "易": 87,
         "中": 82,
+        "易": 88,
         "難": 15
       },
       "sources": {
         "literacy": 18,
         "workbook": 7,
         "practice": 8,
-        "bank": 151
+        "bank": 151,
+        "cap": 1
       }
     },
     {
@@ -179,7 +188,7 @@ window.SOC_MANIFESTS["b4_geo"] = {
       "title": "漠南非洲的自然環境與傳統文化",
       "category": "地理",
       "icon": "🦁",
-      "total": 222,
+      "total": 245,
       "subSections": [
         {
           "code": "01-05",
@@ -189,24 +198,25 @@ window.SOC_MANIFESTS["b4_geo"] = {
         {
           "code": "01-05-01",
           "name": "5-1 漠南非洲的自然環境有何特色？",
-          "count": 128
+          "count": 149
         },
         {
           "code": "01-05-02",
           "name": "5-2 漠南非洲傳統的維生活動與文化特色為何？",
-          "count": 68
+          "count": 70
         }
       ],
       "diffs": {
-        "易": 116,
-        "中": 89,
-        "難": 17
+        "易": 120,
+        "中": 107,
+        "難": 18
       },
       "sources": {
         "practice": 8,
         "literacy": 14,
         "workbook": 4,
-        "bank": 196
+        "bank": 196,
+        "cap": 23
       }
     },
     {
@@ -215,7 +225,7 @@ window.SOC_MANIFESTS["b4_geo"] = {
       "title": "漠南非洲的發展與挑戰",
       "category": "地理",
       "icon": "🌍",
-      "total": 224,
+      "total": 233,
       "subSections": [
         {
           "code": "01-06",
@@ -225,24 +235,25 @@ window.SOC_MANIFESTS["b4_geo"] = {
         {
           "code": "01-06-01",
           "name": "6-1 漠南非洲的經濟發展面臨哪些問題？",
-          "count": 127
+          "count": 134
         },
         {
           "code": "01-06-02",
           "name": "6-2 如何改善漠南非洲居民的生活？",
-          "count": 66
+          "count": 68
         }
       ],
       "diffs": {
-        "易": 112,
-        "中": 100,
-        "難": 12
+        "中": 106,
+        "難": 15,
+        "易": 112
       },
       "sources": {
         "workbook": 8,
         "literacy": 16,
         "practice": 7,
-        "bank": 193
+        "bank": 193,
+        "cap": 9
       }
     }
   ],

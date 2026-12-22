@@ -292,6 +292,16 @@ button:active { transform: scale(0.98); }
 }
 .tutor-card h5 { margin: 0 0 8px; font-size: 0.95rem; }
 .tutor-block { margin: 6px 0; font-size: 0.88rem; line-height: 1.6; }
+.tt-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 580px) { .tt-grid { grid-template-columns: 92px 1fr; gap: 18px; } }
+.tt-av { display: flex; align-items: center; gap: 8px; }
+@media (min-width: 580px) { .tt-av { flex-direction: column; gap: 6px; } }
+.tt-face { width: 66px; height: 66px; border-radius: 15px; display: grid; place-items: center; font-size: 2.4rem; background: var(--gold-soft); border: 1.5px solid var(--line); flex: none; }
+.tt-role { font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.tt-name { font-size: 0.72rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.tt-speech p { margin: 0 0 10px; line-height: 1.78; font-size: 0.92rem; }
+.tt-tip { margin-top: 4px; padding: 9px 13px; border-radius: 10px; background: var(--gold-soft); border-left: 4px solid var(--gold); font-weight: 800; font-size: 0.88rem; line-height: 1.6; }
+.tutor-card .chat-box:not(:empty) { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
 .chat-box { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
 .chat-msg { padding: 8px 12px; border-radius: 10px; font-size: 0.86rem; }
 .chat-msg.user { background: var(--brand-soft); align-self: flex-end; max-width: 85%; }

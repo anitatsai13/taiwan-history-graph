@@ -1140,14 +1140,26 @@
 
       const tutor = document.createElement("div");
       tutor.className = "tutor-card";
-      const wrongHook = !ans.correct && q.wrongHooks?.[ans.selected] ? `<div class="tutor-block"><b>⚠️ 選項 (${ans.selected}) 誘答盲點：</b>${q.wrongHooks[ans.selected]}</div>` : "";
-      const expBlock = q.expHtml ? `<div class="tutor-block"><b>📖 原題詳解：</b>${q.expHtml.replace(/\n/g, "<br>")}</div>` : "";
+      // 版面比照國文語文天地：左邊老師頭像，右邊講解，口訣做成重點框
+      const wrongHook = !ans.correct && q.wrongHooks?.[ans.selected] ? `<p><b>選項 (${ans.selected}) 誘答盲點：</b>${q.wrongHooks[ans.selected]}</p>` : "";
+      const expBlock = q.expHtml ? `<p><b>原題詳解：</b>${q.expHtml.replace(/\n/g, "<br>")}</p>` : "";
+      const pLabel = PERSONAS[state.persona].label;
+      const pEmo = (pLabel.match(/^\S+/) || ["🤖"])[0];
+      const pName = pLabel.replace(/^\S+\s*/, "");
+      const intro = ans.correct
+        ? `答對了！你選 (${ans.selected})，觀念很清楚，老師幫你把重點再收一次：`
+        : `差一點點！你選了 (${ans.selected})，正確答案是 (${q.answer})，老師帶你把關鍵線索順一遍：`;
       tutor.innerHTML = `
-        <h5>🤖 AI 專屬家教（${PERSONAS[state.persona].label}）</h5>
-        ${wrongHook}
-        ${expBlock}
-        <div class="tutor-block"><b>📌 本節核心重點：</b>${kb.core}</div>
-        <div class="tutor-block"><b>🧠 記憶口訣：</b>${kb.tip}</div>
+        <div class="tt-grid">
+          <div class="tt-av"><div class="tt-face" aria-hidden="true">${pEmo}</div><span class="tt-role">AI 專屬家教</span><span class="tt-name">${pName}</span></div>
+          <div class="tt-speech">
+            <p>${intro}</p>
+            ${wrongHook}
+            ${expBlock}
+            <p><b>本節核心重點：</b>${kb.core}</p>
+            <div class="tt-tip">🧠 記憶口訣：${kb.tip}</div>
+          </div>
+        </div>
       `;
 
       const chatBox = document.createElement("div");

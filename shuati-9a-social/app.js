@@ -1156,7 +1156,8 @@
       for (const msg of hist) {
         const div = document.createElement("div");
         div.className = `chat-msg ${msg.role}`;
-        div.textContent = msg.text;
+        if (msg.role === "ai") div.innerHTML = tutorMd(msg.text);
+        else div.textContent = msg.text;
         chatBox.appendChild(div);
       }
 
@@ -1373,10 +1374,29 @@
     root.appendChild(wrap);
   }
 
+  // AI 回覆的簡易排版：分段、粗體、條列，去掉 #、---、> 等符號
+  function tutorMd(t) {
+    const e = String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const lines = e.split(/\n/).map((l) => l.trim())
+      .filter((l) => !/^(-{3,}|\*{3,}|_{3,})$/.test(l))
+      .map((l) => l.replace(/^#{1,6}\s*/, "").replace(/^&gt;\s?/, "").replace(/^[*\-]\s+/, "・"))
+      .map((l) => l.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*\*/g, ""));
+    const paras = [];
+    let cur = [];
+    for (const l of lines) {
+      if (!l) { if (cur.length) paras.push(cur.join("<br>")); cur = []; }
+      else cur.push(l);
+    }
+    if (cur.length) paras.push(cur.join("<br>"));
+    return paras.map((p) => `<p>${p}</p>`).join("");
+  }
+
   async function askGeminiTutor(apiKey, q, ans, userPrompt) {
     const sys = PERSONAS[state.persona].promptStyle;
     const plain = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-    const prompt = `${sys}\n\n題目：${plain(q.stemHtml)}\n選項：\nA. ${plain(q.optionsHtml.A)}\nB. ${plain(q.optionsHtml.B)}\nC. ${plain(q.optionsHtml.C)}\nD. ${plain(q.optionsHtml.D)}\n正確答案：${q.answer}\n學生選擇：${ans.selected}\n解析：${plain(q.expHtml || "")}\n\n學生提問：${userPrompt}`;
+    const prompt = `${sys}\n\n題目：${plain(q.stemHtml)}\n選項：\nA. ${plain(q.optionsHtml.A)}\nB. ${plain(q.optionsHtml.B)}\nC. ${plain(q.optionsHtml.C)}\nD. ${plain(q.optionsHtml.D)}\n正確答案：${q.answer}\n學生選擇：${ans.selected}\n解析：${plain(q.expHtml || "")}\n\n學生提問：${userPrompt}
+
+回答規則：用繁體中文（台灣國中用語），約 120～220 字，分 2～4 小段、每段一兩句，段落之間空一行；重點可用 **粗體**，列舉用「・」開頭；不要用 #、---、> 這類標題或分隔符號，不要長篇大論。`;
     // 模型停用時會回 404，依序改試下一個
     const models = ["gemini-2.5-flash", "gemini-flash-latest"];
     let res = null;

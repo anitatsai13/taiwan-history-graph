@@ -1146,9 +1146,16 @@
       const pLabel = PERSONAS[state.persona].label;
       const pEmo = (pLabel.match(/^\S+/) || ["🤖"])[0];
       const pName = pLabel.replace(/^\S+\s*/, "");
+      // 核心重點與口訣：有金鑰就請 AI 針對這題現寫（存起來，同一題不重問），沒金鑰或失敗用本節內建的
+      const aiT = aiTipGet(q.id);
+      const aiWait = !aiT && !!getApiKey() && !aiTipFailed.has(q.id);
+      const aiCoreHtml = aiT ? escHtml(aiT.core) + ' <span class="tt-ai">✨AI</span>' : aiWait ? '<span class="tt-wait">老師正在看這題…</span>' : kb.core;
+      const aiTipHtml = aiT ? escHtml(aiT.tip) : aiWait ? '<span class="tt-wait">老師正在針對這題想口訣…</span>' : kb.tip;
       const intro = ans.correct
         ? `答對了！你選 (${ans.selected})，觀念很清楚，老師幫你把重點再收一次：`
         : `差一點點！你選了 (${ans.selected})，正確答案是 (${q.answer})，老師帶你把關鍵線索順一遍：`;
+      tutor.dataset.qid = q.id;
+      if (aiWait) aiTipFetch(q, kb);
       tutor.innerHTML = `
         <div class="tt-grid">
           <div class="tt-av"><div class="tt-face" aria-hidden="true">${pEmo}</div><span class="tt-role">AI 專屬家教</span><span class="tt-name">${pName}</span></div>
@@ -1156,8 +1163,8 @@
             <p>${intro}</p>
             ${wrongHook}
             ${expBlock}
-            <p><b>本節核心重點：</b>${kb.core}</p>
-            <div class="tt-tip">🧠 記憶口訣：${kb.tip}</div>
+            <p><b>核心重點：</b><span class="tt-core">${aiCoreHtml}</span></p>
+            <div class="tt-tip">🧠 記憶口訣：<span class="tt-tiptxt">${aiTipHtml}</span></div>
           </div>
         </div>
       `;
@@ -1401,6 +1408,75 @@
     }
     if (cur.length) paras.push(cur.join("<br>"));
     return paras.map((p) => `<p>${p}</p>`).join("");
+  }
+
+  // ---- AI 現寫這題的核心重點＋記憶口訣 ----
+  const AI_TIP_KEY = "soc_ai_tip_v1";
+  const aiTipFailed = new Set();
+  const aiTipPending = new Set();
+  function aiTipStore() {
+    try { return JSON.parse(localStorage.getItem(AI_TIP_KEY) || "{}") || {}; } catch (_) { return {}; }
+  }
+  function aiTipGet(id) { const v = aiTipStore()[id]; return v && v.tip ? v : null; }
+  function aiTipPut(id, v) {
+    const all = aiTipStore();
+    all[id] = { core: v.core, tip: v.tip, t: Date.now() };
+    const ids = Object.keys(all);
+    if (ids.length > 800) ids.sort((a, b) => (all[a].t || 0) - (all[b].t || 0)).slice(0, ids.length - 800).forEach((k) => delete all[k]);
+    try { localStorage.setItem(AI_TIP_KEY, JSON.stringify(all)); } catch (_) {}
+  }
+  function aiTipPaint(id, core, tip) {
+    document.querySelectorAll(".tutor-card").forEach((card) => {
+      if (card.dataset.qid !== id) return;
+      const c = card.querySelector(".tt-core"), t = card.querySelector(".tt-tiptxt");
+      if (c) c.innerHTML = core;
+      if (t) t.innerHTML = tip;
+    });
+  }
+  async function aiTipFetch(q, kb) {
+    if (aiTipPending.has(q.id)) return;
+    aiTipPending.add(q.id);
+    const plain = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const prompt = `你是台灣國中社會科老師。請針對下面這一題寫：
+1. core：這題考的核心觀念，一句話，35 字以內。
+2. tip：幫學生記住這題答案的記憶口訣，一句話，25 字以內，要好念好記（可押韻、諧音、縮字），內容必須直接對應這題的正確答案，不要寫成整個單元的口訣。
+用繁體中文、台灣國中課本用語。只輸出 JSON：{"core":"…","tip":"…"}
+
+單元：${plain(kb && kb.name)}
+題目：${plain(q.stemHtml)}
+A. ${plain(q.optionsHtml.A)}
+B. ${plain(q.optionsHtml.B)}
+C. ${plain(q.optionsHtml.C)}
+D. ${plain(q.optionsHtml.D)}
+正確答案：${q.answer}
+解析：${plain(q.expHtml)}`;
+    try {
+      let res = null;
+      for (const m of ["gemini-2.5-flash", "gemini-flash-latest"]) {
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(getApiKey())}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.8, responseMimeType: "application/json", thinkingConfig: { thinkingBudget: 0 } }
+          })
+        });
+        if (res.status !== 404) break;
+      }
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const txt = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+      const j = JSON.parse(txt.replace(/^[^{]*/, "").replace(/[^}]*$/, ""));
+      const core = String(j.core || "").trim(), tip = String(j.tip || "").trim();
+      if (!tip) throw new Error("empty");
+      aiTipPut(q.id, { core: core || plain(kb && kb.core), tip });
+      aiTipPaint(q.id, escHtml(core || plain(kb && kb.core)) + ' <span class="tt-ai">✨AI</span>', escHtml(tip));
+    } catch (_) {
+      aiTipFailed.add(q.id);
+      aiTipPaint(q.id, kb ? kb.core : "", kb ? kb.tip : "");
+    } finally {
+      aiTipPending.delete(q.id);
+    }
   }
 
   async function askGeminiTutor(apiKey, q, ans, userPrompt) {

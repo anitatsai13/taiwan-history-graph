@@ -1409,8 +1409,10 @@
       if (res.status !== 404) break;
     }
     if (!res.ok) {
+      let detail = "";
+      try { detail = (await res.json())?.error?.message || ""; } catch (_) {}
       const hint = res.status === 400 || res.status === 403 ? "（金鑰可能無效，請到「AI 家教設定」重新貼上）" : res.status === 429 ? "（用量暫時超過上限，稍等一下再問）" : "";
-      throw new Error(`HTTP ${res.status}${hint}`);
+      throw new Error(`HTTP ${res.status}${hint}${detail ? "｜" + detail.slice(0, 160) : ""}`);
     }
     const data = await res.json();
     return data.candidates?.[0]?.content?.parts?.[0]?.text || "老師暫時沒有回應，請再試一次。";
@@ -1498,7 +1500,7 @@
     }
 
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((r) => r.update()).catch(() => {});
     }
 
     const acctTopBtn = document.getElementById("acct-top-btn");

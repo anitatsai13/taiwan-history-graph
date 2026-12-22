@@ -1377,12 +1377,21 @@
     const sys = PERSONAS[state.persona].promptStyle;
     const plain = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     const prompt = `${sys}\n\n題目：${plain(q.stemHtml)}\n選項：\nA. ${plain(q.optionsHtml.A)}\nB. ${plain(q.optionsHtml.B)}\nC. ${plain(q.optionsHtml.C)}\nD. ${plain(q.optionsHtml.D)}\n正確答案：${q.answer}\n學生選擇：${ans.selected}\n解析：${plain(q.expHtml || "")}\n\n學生提問：${userPrompt}`;
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    // 模型停用時會回 404，依序改試下一個
+    const models = ["gemini-2.5-flash", "gemini-flash-latest"];
+    let res = null;
+    for (const m of models) {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      if (res.status !== 404) break;
+    }
+    if (!res.ok) {
+      const hint = res.status === 400 || res.status === 403 ? "（金鑰可能無效，請到「AI 家教設定」重新貼上）" : res.status === 429 ? "（用量暫時超過上限，稍等一下再問）" : "";
+      throw new Error(`HTTP ${res.status}${hint}`);
+    }
     const data = await res.json();
     return data.candidates?.[0]?.content?.parts?.[0]?.text || "老師暫時沒有回應，請再試一次。";
   }

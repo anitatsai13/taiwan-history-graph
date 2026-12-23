@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中國與東亞史捷運圖｜記憶路線導覽</title>
+<style>
+:root{
+  --navy:#102337;
+  --navy-2:#17314d;
+  --mint:#34d399;
+  --bg:#eef3f6;
+  --card:#ffffff;
+  --ink:#1e293b;
+  --muted:#64748b;
+  --hairline:#e2e8f0;
+  --panel:#f8fafc;
+  --red:#dc2626;
+  --blue:#2563eb;
+  --orange:#ea580c;
+  --green:#16a34a;
+  --purple:#9333ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+
+.topbar{
+  background:var(--navy); color:#fff;
+  padding:10px 20px;
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  position:sticky; top:0; z-index:40;
+  box-shadow:0 2px 10px rgba(16,35,55,.18);
+}
+.brand{display:flex; align-items:center; gap:10px; margin-right:6px}
+.brand-badge{
+  width:30px; height:30px; border-radius:8px; background:var(--mint); color:var(--navy);
+  display:grid; place-items:center; font-weight:800; font-size:15px; flex:none;
+}
+.brand-text{display:flex; flex-direction:column; line-height:1.15}
+.brand-text strong{font-size:15px; font-weight:700; letter-spacing:.3px}
+.brand-text span{font-size:11px; color:#94a3b8}
+
+.subj-nav{display:inline-flex; background:rgba(255,255,255,.08); padding:3px; border-radius:10px; gap:2px}
+.subj-link{
+  text-decoration:none; color:#cbd5e1; padding:5px 10px; border-radius:7px;
+  font-size:12.5px; font-weight:700; transition:.15s; white-space:nowrap;
+}
+.subj-link:hover{color:#fff; background:rgba(255,255,255,.1)}
+.subj-link.active{background:var(--mint); color:var(--navy)}
+
+.vol-switch{
+  display:inline-flex; background:rgba(255,255,255,.1); padding:3px; border-radius:10px; gap:3px;
+}
+.vol-btn{
+  border:none; background:transparent; color:#cbd5e1; padding:6px 12px; border-radius:7px;
+  font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; transition:.15s;
+}
+.vol-btn:hover{color:#fff}
+.vol-btn.active{background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(0,0,0,.2)}
+
+.top-select{
+  background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.18);
+  border-radius:8px; padding:6px 10px; font-size:13px; font-family:inherit; cursor:pointer;
+  max-width:190px;
+}
+.top-select option{background:var(--navy); color:#fff}
+
+.top-btn{
+  border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08); color:#fff;
+  padding:6px 12px; border-radius:8px; font-size:13px; font-weight:500; cursor:pointer;
+  font-family:inherit; display:inline-flex; align-items:center; gap:5px; transition:.15s; white-space:nowrap;
+}
+.top-btn:hover{background:rgba(255,255,255,.16)}
+.top-btn.on{background:#fbbf24; color:#0f172a; border-color:#fbbf24; font-weight:700}
+.top-btn.on:hover{background:#fcd34d}
+.top-btn.cta{background:var(--mint); color:var(--navy); border-color:var(--mint); font-weight:700; margin-left:auto}
+.top-btn.cta:hover{background:#6ee7b7}
+
+.subbar{
+  max-width:1380px; margin:12px auto 0; padding:0 18px;
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.status-pill{font-size:13px; color:var(--muted); display:flex; align-items:center; gap:8px; flex:1 1 260px}
+.status-pill b{color:var(--ink)}
+
+.search-wrap{position:relative; flex:0 1 280px; min-width:200px}
+.search-input{
+  width:100%; padding:7px 32px 7px 12px; border-radius:9999px;
+  border:1px solid #cbd5e1; background:#fff; color:var(--ink);
+  font-size:13px; font-family:inherit; outline:none;
+}
+.search-input:focus{border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.search-clear{
+  position:absolute; right:10px; top:50%; transform:translateY(-50%);
+  border:none; background:none; color:var(--muted); cursor:pointer; font-size:14px; display:none;
+}
+.search-clear.show{display:block}
+.search-results{
+  position:absolute; top:calc(100% + 6px); left:0; right:0; max-height:320px; overflow-y:auto;
+  background:#fff; border:1px solid var(--hairline); border-radius:12px;
+  box-shadow:0 12px 30px rgba(15,23,42,.14); z-index:50; display:none; padding:6px;
+}
+.search-results.show{display:block}
+.sr-item{padding:8px 10px; border-radius:8px; cursor:pointer; display:flex; flex-direction:column; gap:2px}
+.sr-item:hover{background:#f1f5f9}
+.sr-top{display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600}
+.sr-sub{font-size:11.5px; color:var(--muted)}
+
+.zoom-group{
+  display:inline-flex; align-items:center; background:#fff; border:1px solid #cbd5e1;
+  border-radius:10px; overflow:hidden;
+}
+.z-btn{
+  border:none; background:#fff; color:var(--ink); padding:6px 11px; font-size:12.5px; font-weight:600;
+  cursor:pointer; font-family:inherit; border-right:1px solid var(--hairline);
+}
+.z-btn:last-child{border-right:none}
+.z-btn:hover{background:#f1f5f9}
+.z-btn.active{background:var(--navy); color:#fff}
+
+.map-shell{max-width:1380px; margin:12px auto 24px; padding:0 18px}
+.map-card{
+  background:var(--card); border-radius:18px; border:1px solid var(--hairline);
+  box-shadow:0 8px 28px rgba(15,23,42,.06); overflow:hidden;
+}
+.card-head{
+  padding:16px 22px 12px; border-bottom:1px solid var(--hairline);
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+.card-title-group{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.card-title{font-size:20px; font-weight:800; color:var(--navy)}
+.scope-badge{
+  font-size:13px; font-weight:700; padding:4px 12px; border-radius:9999px;
+  background:#e0f2fe; color:#0369a1;
+}
+.line-legend{
+  padding:11px 22px; background:#f8fafc; border-bottom:1px solid var(--hairline);
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.line-pill{
+  display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:9px;
+  font-size:14px; font-weight:700; cursor:pointer; border:1.5px solid transparent;
+  background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.05); transition:.15s;
+}
+.line-pill:hover{transform:translateY(-1px)}
+.line-pill.active{border-color:var(--navy); background:#f1f5f9}
+.line-pill.dim{opacity:.4}
+.line-code{font-size:12.5px; font-weight:800; color:#fff; padding:2px 7px; border-radius:6px; letter-spacing:.3px}
+
+.svg-viewport{width:100%; overflow:auto; background:#ffffff; max-height:calc(100vh - 220px); min-height:460px}
+.svg-stage{transform-origin:top left; transition:width .18s ease, height .18s ease}
+svg#metroSvg{display:block; width:100%; height:auto; user-select:none}
+
+.station-g{cursor:pointer; transition:opacity .2s}
+.station-g.dim{opacity:.16}
+.station-g:hover .st-ring{transform:scale(1.16)}
+.st-ring{transform-box:fill-box; transform-origin:center; transition:transform .14s ease}
+.st-title{
+  font-size:16px; font-weight:800; fill:#0f172a; text-anchor:middle;
+  paint-order:stroke; stroke:#ffffff; stroke-width:5px; stroke-linejoin:round;
+}
+.st-sub{
+  font-size:13px; font-weight:600; fill:#334155; text-anchor:middle;
+  paint-order:stroke; stroke:#ffffff; stroke-width:4px; stroke-linejoin:round;
+}
+.mask-notes .st-sub{filter:blur(4px); opacity:.35}
+.station-g:hover .st-sub{filter:none; opacity:1}
+.track-path{fill:none; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; transition:opacity .2s}
+.track-path.dim{opacity:.14}
+
+.card-foot{
+  padding:10px 22px; background:#f8fafc; border-top:1px solid var(--hairline);
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  font-size:12px; color:var(--muted);
+}
+.foot-legends{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.foot-item{display:inline-flex; align-items:center; gap:5px}
+.dot-demo{width:11px; height:11px; border-radius:50%; border:3px solid var(--blue); background:#fff; display:inline-block}
+.xfer-demo{width:18px; height:11px; border-radius:999px; border:2.5px solid var(--navy); background:#fff; display:inline-block}
+
+dialog{
+  margin:auto; border:none; border-radius:20px; padding:0;
+  width:min(1120px, 95vw); max-height:92vh;
+  background:#fff; color:var(--ink);
+  box-shadow:0 24px 60px rgba(15,23,42,.28);
+  overflow:hidden;
+}
+dialog[open]{display:flex; flex-direction:column}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{
+  background:rgba(15,23,42,.55);
+  backdrop-filter:blur(3px);
+  overflow:hidden;
+  overscroll-behavior:contain;
+}
+dialog#tblDialog{width:min(1160px, 96vw)}
+
+.dlg-head{
+  padding:18px 26px; background:var(--navy); color:#fff;
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex:none;
+}
+.dlg-title-wrap{display:flex; flex-direction:column; gap:4px}
+.dlg-crumb{font-size:12.5px; color:#94a3b8; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.dlg-head h1{font-size:24px; font-weight:800; line-height:1.25}
+.dlg-close{
+  width:36px; height:36px; border-radius:50%; border:none;
+  background:rgba(255,255,255,.14); color:#fff; font-size:18px; cursor:pointer;
+  display:grid; place-items:center; flex:none;
+}
+.dlg-close:hover{background:rgba(255,255,255,.26)}
+
+.dlg-body{padding:24px 28px; overflow-y:auto; flex:1 1 auto; display:flex; flex-direction:column; gap:20px; font-size:16px; font-weight:500}
+.sum-box{
+  background:#f1f5f9; border-left:4px solid var(--navy); padding:14px 16px; border-radius:0 10px 10px 0;
+  font-size:16px; line-height:1.75; font-weight:500;
+}
+.mnemonic-box{
+  background:#fefce8; border:1px solid #fde047; border-left:4px solid #eab308;
+  border-radius:12px; padding:14px 18px; display:flex; flex-direction:column; gap:6px; flex:none;
+}
+.mn-title{font-size:16px; font-weight:800; color:#854d0e; display:flex; align-items:center; gap:6px}
+.mn-item{font-size:16px; line-height:1.75; color:#422006; font-weight:600}
+
+.diag-card{border:1px solid #cbd5e1; border-radius:14px; overflow:hidden; background:#ffffff; flex:none}
+.diag-head{padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; background:#f8fafc; border-bottom:1px solid #e2e8f0}
+.diag-head strong{font-size:14.5px; font-weight:800; color:#0f172a}
+.diag-zoom-btn{
+  border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; padding:4px 11px; border-radius:8px;
+  font-size:12px; font-weight:700; cursor:pointer; font-family:inherit;
+}
+.diag-zoom-btn:hover{background:#f1f5f9}
+.diag-stage{background:#0f243d; padding:10px; display:flex; justify-content:center}
+.diag-stage svg{width:100%; height:auto; display:block; max-height:260px}
+dialog#diagDialog{width:min(980px, 95vw)}
+dialog#diagDialog .dlg-body{background:#0f243d; padding:18px}
+dialog#diagDialog svg{width:100%; height:auto; display:block}
+
+.sec-title{font-size:16px; font-weight:800; color:#1e293b; letter-spacing:.3px; margin-bottom:10px; display:flex; align-items:center; gap:6px}
+.member-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:14px}
+.m-card{border:1px solid var(--hairline); border-radius:12px; padding:15px 17px; background:#fff; display:flex; flex-direction:column; gap:6px}
+.m-card.is-hl{border-color:#fca5a5; background:#fef2f2}
+.m-card.is-hb{border-color:#93c5fd; background:#eff6ff}
+.m-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.m-kind{font-size:12px; font-weight:700; padding:2px 9px; border-radius:9999px; color:#fff}
+.m-label{font-size:17px; font-weight:800}
+.m-sub{font-size:14px; font-weight:600; color:var(--muted)}
+.m-note{font-size:15.5px; font-weight:500; line-height:1.75; color:#1e293b; margin-top:4px; display:flex; flex-direction:column; gap:6px}
+.m-note p{margin:0}
+.m-note .note-list{margin:2px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px}
+.m-note .note-list li{display:flex; align-items:flex-start; gap:6px}
+.m-note .note-num{color:#2563eb; font-weight:700; flex:none}
+.m-note .note-lbl{font-weight:700; color:#0f172a}
+.m-rels{display:flex; flex-wrap:wrap; gap:7px; margin-top:8px; padding-top:8px; border-top:1px dashed #e2e8f0}
+.m-rel-chip{
+  font-size:14px; font-weight:600; padding:5px 12px; border-radius:9999px; border:1px solid #cbd5e1;
+  background:#f8fafc; color:#1e293b; cursor:pointer; font-family:inherit; transition:.12s;
+}
+.m-rel-chip:hover{background:#e0f2fe; border-color:#38bdf8; color:#0369a1}
+
+.xfer-list{display:flex; flex-wrap:wrap; gap:10px}
+.xfer-btn{
+  border:1px solid #cbd5e1; background:#f8fafc; color:var(--ink);
+  padding:8px 14px; border-radius:10px; font-size:14.5px; font-weight:700;
+  cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:7px;
+}
+.xfer-btn:hover{background:#e2e8f0}
+
+.tbl-preview-card{border:1px solid var(--hairline); border-radius:12px; padding:12px 14px; background:#f8fafc; margin-bottom:10px}
+.tbl-preview-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+.tbl-open-btn{
+  border:none; background:var(--navy); color:#fff; padding:5px 11px; border-radius:8px;
+  font-size:12px; font-weight:600; cursor:pointer; font-family:inherit;
+}
+.tbl-open-btn:hover{background:var(--navy-2)}
+
+.tm-group{margin-bottom:14px}
+.tm-group-title{font-size:12.5px; font-weight:700; color:var(--muted); margin-bottom:6px; padding-bottom:4px; border-bottom:1px solid var(--hairline)}
+.tm-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:8px}
+.tm-item{
+  border:1px solid var(--hairline); border-radius:10px; padding:9px 12px; cursor:pointer;
+  font-size:13px; font-weight:600; background:#fff; text-align:left; font-family:inherit; color:var(--ink);
+}
+.tm-item:hover{background:#f1f5f9; border-color:#94a3b8}
+
+#tblDialog .dlg-body, .tbl-preview-card{
+  --canvas:#ffffff; --panel:#f1f5f9; --card:#ffffff; --ink:#1e293b; --muted:#64748b;
+  --hairline:#cbd5e1; --blue:#2563eb; --red:#dc2626; --green:#16a34a; --orange:#ea580c; --theme:#7c3aed;
+}
+.tbl-wrap{overflow-x:auto; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff}
+.tbl-wrap table{width:100%; border-collapse:collapse; font-size:15.5px; font-weight:500; line-height:1.7; background:#ffffff}
+.tbl-wrap th, .tbl-wrap td{border:1px solid #cbd5e1; padding:10px 14px; text-align:left; vertical-align:top}
+.tbl-wrap th{background:#f1f5f9; color:#0f172a; font-weight:700; white-space:nowrap}
+.tbl-wrap tbody tr:nth-child(even) td{background:#f8fafc}
+.tbl-wrap tbody tr:hover td{background:#eff6ff}
+.tbl-wrap .grp{background:#7c3aed !important; color:#ffffff !important; font-weight:700; text-align:center; letter-spacing:.5px}
+.tbl-wrap .hl{color:#dc2626; font-weight:700}
+.tbl-wrap .hb{color:#2563eb; font-weight:700}
+.o-chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.o-chip{
+  font-size:12px; padding:4px 10px; border-radius:9999px; border:1px solid #cbd5e1;
+  background:#f8fafc; cursor:pointer; user-select:none;
+}
+.o-chip.on{background:var(--navy); color:#fff; border-color:var(--navy); font-weight:700}
+.k-hit{background:#fef08a !important}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">史</div>
+    <div class="brand-text">
+      <strong>中國與東亞史捷運圖</strong>
+      <span>記憶路線導覽・252 考點全收錄</span>
+    </div>
+  </div>
+
+  <nav class="subj-nav" aria-label="科目切換">
+    <a class="subj-link" href="metro.html">臺灣史 1–2</a>
+    <a class="subj-link active" href="cn-metro.html">中國東亞 3–4</a>
+    <a class="subj-link" href="world-metro.html">世界史 5–6</a>
+  </nav>
+
+  <div class="vol-switch" role="group" aria-label="分冊切換">
+    <button type="button" class="vol-btn active" data-vol="3">第三冊（商周～晚清）</button>
+    <button type="button" class="vol-btn" data-vol="4">第四冊（民國～當代）</button>
+  </div>
+
+  <select id="lineSelect" class="top-select" aria-label="選擇路線">
+    <option value="">全部路線</option>
+  </select>
+
+  <select id="stationSelect" class="top-select" aria-label="選站導覽">
+    <option value="">選站導覽…</option>
+  </select>
+
+  <button type="button" id="btnTables" class="top-btn">▦ 比較表 (<span id="tblCount">0</span>)</button>
+  <button type="button" id="btnKw" class="top-btn">★ 重點字</button>
+  <button type="button" id="btnMask" class="top-btn">遮住註解</button>
+  <button type="button" id="btnRandom" class="top-btn cta">🎲 隨機抽站</button>
+</header>
+
+<div class="subbar">
+  <div class="status-pill" id="statusText">全線 · 載入中…</div>
+  <div class="search-wrap">
+    <input id="searchInput" class="search-input" type="text" placeholder="搜尋 252 考點（例：長安-絲路）" autocomplete="off">
+    <button type="button" id="searchClear" class="search-clear" aria-label="清除搜尋">✕</button>
+    <div id="searchResults" class="search-results"></div>
+  </div>
+  <div class="zoom-group" role="group" aria-label="縮放控制">
+    <button type="button" class="z-btn" id="zOut" aria-label="縮小">－</button>
+    <button type="button" class="z-btn active" id="zFit">看全圖</button>
+    <button type="button" class="z-btn" id="zRead">放大閱讀</button>
+    <button type="button" class="z-btn" id="zIn" aria-label="放大">＋</button>
+  </div>
+</div>
+
+<main class="map-shell">
+  <section class="map-card">
+    <div class="card-head">
+      <div class="card-title-group">
+        <span class="card-title" id="cardTitle">中國與東亞史捷運圖｜第三冊：商周～晚清</span>
+        <span class="scope-badge" id="scopeBadge">商周至隋唐・宋元明清・晚清變局</span>
+      </div>
+      <span style="font-size:12px;color:var(--muted)" id="coverageBadge">資料完整度：252/252 節點</span>
+    </div>
+    <div class="line-legend" id="lineLegend"></div>
+    <div class="svg-viewport" id="svgViewport">
+      <div class="svg-stage" id="svgStage">
+        <svg id="metroSvg" viewBox="0 0 1280 850" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+    <div class="card-foot">
+      <div class="foot-legends">
+        <span class="foot-item"><i class="dot-demo"></i> 一般站</span>
+        <span class="foot-item"><i class="xfer-demo"></i> 轉乘站（跨線樞紐）</span>
+        <span class="foot-item">★ 比較表核心考點</span>
+        <span class="foot-item">▦ 附完整比較表</span>
+      </div>
+      <span>點任一站名看完整筆記、記憶口訣與比較表・滑鼠移上遮罩站可偷看摘要</span>
+    </div>
+  </section>
+</main>
+
+<dialog id="stationDialog" closedby="any" aria-labelledby="sdTitle">
+  <div class="dlg-head">
+    <div class="dlg-title-wrap">
+      <div class="dlg-crumb" id="sdCrumb"></div>
+      <h1 id="sdTitle"></h1>
+    </div>
+    <button type="button" class="dlg-close" id="sdClose" aria-label="關閉視窗">✕</button>
+  </div>
+  <div class="dlg-body" id="sdBody"></div>
+</dialog>
+
+<dialog id="tblMenuDialog" closedby="any" aria-labelledby="tmTitle">
+  <div class="dlg-head">
+    <div class="dlg-title-wrap">
+      <div class="dlg-crumb">完整收錄原檔所有比較表</div>
+      <h1 id="tmTitle">▦ 中國與東亞史比較表一覽</h1>
+    </div>
+    <button type="button" class="dlg-close" id="tmClose" aria-label="關閉視窗">✕</button>
+  </div>
+  <div class="dlg-body" id="tmBody"></div>
+</dialog>
+
+<dialog id="tblDialog" closedby="any" aria-labelledby="tdTitle">
+  <div class="dlg-head">
+    <div class="dlg-title-wrap">
+      <div class="dlg-crumb">點上方標籤可篩選高亮・Esc 或點背景關閉</div>
+      <h1 id="tdTitle">比較表</h1>
+    </div>
+    <button type="button" class="dlg-close" id="tdClose" aria-label="關閉視窗">✕</button>
+  </div>
+  <div class="dlg-body" id="tdBody"></div>
+</dialog>
+
+<dialog id="diagDialog" closedby="any" aria-labelledby="ddTitle">
+  <div class="dlg-head">
+    <div class="dlg-title-wrap">
+      <div class="dlg-crumb">圖解放大檢視・Esc 或點背景關閉</div>
+      <h1 id="ddTitle">圖解重點</h1>
+    </div>
+    <button type="button" class="dlg-close" id="ddClose" aria-label="關閉視窗">✕</button>
+  </div>
+  <div class="dlg-body" id="ddBody"></div>
+</dialog>
+
+<script>
+"use strict";
+
+const N = [
+/* ---------- 年代（row 0）：y 欄＝西元年，負數為西元前；朝代帶靠它定位 ---------- */
+{id:"y01",ch:5,kind:"time",era:"shang",y2:-1600,label:"前16世紀 商朝建立",sub:"黃河下游・分封鬆散",
+ note:"商人興起於黃河下游，征服其他部族建立商朝。商王是名義上的共主，透過分封承認既有勢力，但控制力有限。殷墟出土甲骨文，證實商已進入歷史時代。"},
+{id:"y02",ch:5,kind:"time",era:"zhou",y2:-1046,label:"前12世紀 西周建立",sub:"黃河中游・封建完備",
+ note:"黃河中游的周人滅商，建立西周。為鞏固新征服地，分封宗室、姻親與功臣為諸侯，並以宗法、禮樂維繫封建秩序。"},
+{id:"y03",ch:5,kind:"time",era:"ezhou",y2:-770,label:"前8世紀 王室東遷",sub:"犬戎入侵→東周開始",
+ note:"西周末年因內憂外患，犬戎入侵攻破首都鎬，周王室被迫東遷雒邑，進入東周。王室日漸衰微，諸侯勢力坐大。"},
+{id:"y04",ch:5,kind:"time",era:"ezhou",y2:-356,label:"前356 商鞅變法",sub:"秦國・厲行法治",
+ note:"戰國時代秦國任用商鞅變法：厲行法治、編列戶籍、獎勵耕織與戰鬥、按軍功授爵位與土地，為秦國統一天下奠定基礎。"},
+{id:"y05",ch:5,kind:"time",era:"qin",y2:-221,label:"前221 秦統一天下",sub:"皇帝制度・廢封建行郡縣",
+ note:"秦王嬴政兼併六國統一天下，以「皇帝」為君主稱號，自稱始皇帝。廢除封建、全面推行郡縣，郡縣長官由中央任免，確立中央集權，並統一文字、貨幣、車軌與度量衡。"},
+{id:"y06",ch:5,kind:"time",era:"han",y2:-139,label:"前139 張騫出使西域",sub:"漢武帝・聯絡西域抗匈奴",
+ note:"漢武帝派張騫出使西域，聯絡西域各國對抗匈奴。雖未達成聯盟，卻增進漢朝對西域的認識，帶動絲路的商貿活動。"},
+{id:"y07",ch:5,kind:"time",era:"han",y2:-134,label:"前134 察舉孝廉",sub:"漢武帝・以品德取才",
+ note:"漢武帝聽從儒家學者建議，令地方官定期推舉「孝子」與「廉吏」入朝為官，是為察舉；另設太學教授儒家經典，成績優秀者可任官。"},
+{id:"y08",ch:5,kind:"time",era:"han",y2:1,label:"1世紀 佛教傳入",sub:"起源印度・經西域入中國",
+ note:"佛教起源於印度，早期在西域流行，約於西漢末年、東漢初年（1 世紀前後）經西域傳入中國。"},
+{id:"y09",ch:5,kind:"time",era:"wei",y2:220,label:"220 九品官人之法",sub:"曹魏創立・重家世",
+ note:"漢末戰亂，地方難以推舉人才。曹魏改派中央官員到地方，依家世、才能、德行將士人分為九等第授官，形成「上品無寒門，下品無世族」的弊端。"},
+{id:"y10",ch:5,kind:"time",era:"wei",y2:311,label:"311 永嘉之禍",sub:"胡人攻陷洛陽→晉室南遷",
+ note:"西晉末年，胡人攻陷漢人政權首都洛陽，史稱永嘉之禍。晉室南遷長江流域開創東晉；胡人在黃河流域建立許多政權（五胡十六國）。被視為中國史上第一次人口大規模南遷。"},
+{id:"y11",ch:5,kind:"time",era:"wei",y2:493,label:"493 北魏遷都洛陽",sub:"孝文帝漢化政策",
+ note:"鮮卑族建立的北魏，孝文帝將首都由平城南遷洛陽，推行漢化：改穿漢服、說漢語、改漢姓（拓跋→元）、鼓勵胡漢通婚，加速胡漢融合。"},
+{id:"y12",ch:5,kind:"time",era:"suitang",y2:605,label:"605 始設科舉取士",sub:"隋・抑制世族",
+ note:"隋朝統一後，為抑制世族勢力，廢除九品官人之法，改行科舉考試取士。科舉使平民入仕機會增加，促進社會階層流動，一直沿用到清末。"},
+{id:"y13",ch:5,kind:"time",era:"suitang",y2:630,label:"630 唐太宗平東突厥",sub:"被尊為天可汗",
+ note:"唐太宗擊滅東突厥，被西北各族君長尊稱為「天可汗」，唐帝國成為東亞秩序的盟主，對外族採取較平等開放的態度。"},
+{id:"y14",ch:5,kind:"time",era:"suitang",y2:641,label:"641 文成公主和親吐蕃",sub:"漢藏交流",
+ note:"唐太宗時，文成公主嫁到吐蕃（今西藏），宣揚佛教並將中原農業技術帶入西藏；吐蕃亦派貴族子弟到唐留學，促成漢藏交流。"},
+{id:"y15",ch:5,kind:"time",era:"suitang",y2:751,label:"751 怛羅斯之役",sub:"造紙術西傳",
+ note:"唐軍與大食（阿拉伯帝國）交戰於中亞怛羅斯，唐軍戰敗，被俘士兵中有造紙工匠，造紙術因而西傳，影響日後西方文化發展。"},
+{id:"y16",ch:5,kind:"time",era:"suitang",y2:907,label:"907 唐亡",sub:"契丹趁勢崛起",
+ note:"唐朝滅亡後政局混亂，契丹、女真、蒙古等草原民族先後在亞洲北部興起，影響此後的東亞局勢。"},
+
+{id:"y17",ch:6,kind:"time",era:"song",y2:947,label:"947 契丹建遼",sub:"取燕雲十六州",
+ note:"契丹族於唐亡後崛起，建國號大遼，並取得長城以南的燕雲十六州，使漢人政權北方屏障盡失。女真、西夏、高麗都向遼稱臣納貢，遼成為東亞局勢的主導者。"},
+{id:"y18",ch:6,kind:"time",era:"song",y2:960,label:"960 北宋建立",sub:"趙匡胤・重文輕武",
+ note:"趙匡胤（宋太祖）建立宋朝，定都汴京（今開封），史稱北宋。採強幹弱枝、重文輕武，兵權收歸中央，導致軍力貧弱、難以應付外敵。"},
+{id:"y19",ch:6,kind:"time",era:"song",y2:1004,label:"1004 澶淵之盟",sub:"宋遼對等・歲幣",
+ note:"宋真宗時遼軍南侵，真宗親征後雙方訂立澶淵之盟：北宋每年付遼歲幣（銀、絹），雙方君主以兄弟相稱。這是中國首度與周邊國家建立對等關係，宋遼維持百餘年和平。"},
+{id:"y20",ch:6,kind:"time",era:"song",y2:1127,label:"1127 靖康之禍",sub:"金滅北宋→南宋偏安",
+ note:"北宋聯金滅遼後，金轉而南下攻陷汴京、俘虜徽欽二帝，史稱靖康之禍，北宋滅亡。宋室南遷定都臨安（今杭州），是為南宋，與金長期南北對峙。"},
+{id:"y21",ch:6,kind:"time",era:"yuan",y2:1206,label:"1206 蒙古國建立",sub:"鐵木真・成吉思汗",
+ note:"南宋中期，鐵木真統一蒙古各部建立蒙古國，被尊稱為「成吉思汗」（偉大的統治者）。"},
+{id:"y22",ch:6,kind:"time",era:"yuan",y2:1219,label:"1219 蒙古首次西征",sub:"三次西征・四大汗國",
+ note:"鐵木真與後繼者發動三次西征，建立欽察、窩闊臺、察合臺、伊兒四大汗國，帝國疆域橫跨歐亞，促進歐亞經濟與文化交流；期間滅西夏，並與南宋合作滅金。"},
+{id:"y23",ch:6,kind:"time",era:"yuan",y2:1279,label:"1279 元滅南宋",sub:"忽必烈・首個統一中國的草原民族",
+ note:"成吉思汗之孫忽必烈建立元朝、定都大都（今北京），是為元世祖；南下滅南宋完成統一，蒙古人成為第一個統治整個中國的草原民族。"},
+{id:"y24",ch:6,kind:"time",era:"ming",y2:1368,label:"1368 明朝建立",sub:"朱元璋・定都應天",
+ note:"元末群雄並起，朱元璋擊敗群雄，定都應天（今南京），國號大明，並北上驅逐蒙古人。是第一個崛起於江南而統一中國的政權。"},
+{id:"y25",ch:6,kind:"time",era:"ming",y2:1405,label:"1405 鄭和首次下西洋",sub:"明成祖・朝貢體制顛峰",
+ note:"15 世紀前期明成祖派鄭和率船隊出使西洋，範圍達東南亞、印度洋，最遠抵非洲東岸，共七次（1405–1433）。各國以進貢名義來華貿易，朝貢體制攀上顛峰，並奠定華僑在東南亞的政經基礎。"},
+{id:"y26",ch:6,kind:"time",era:"ming",y2:1582,label:"1582 利瑪竇來華",sub:"耶穌會・西學東漸",
+ note:"天主教耶穌會傳教士利瑪竇來華，允許中國教徒祭祖祀孔以利傳教，並向士大夫介紹西學。與徐光啟合譯《幾何原本》，並繪製具完整經緯的世界地圖。"},
+{id:"y27",ch:6,kind:"time",era:"qing",y2:1636,label:"1636 女真建大清",sub:"改族名滿洲",
+ note:"明末，原居東北的女真族再度崛起，改族名為「滿洲」，建國號「大清」，取代蒙古成為明朝主要外患。"},
+{id:"y28",ch:6,kind:"time",era:"qing",y2:1644,label:"1644 清兵入關",sub:"李自成破北京→明亡",
+ note:"明末大饑荒造成流寇四起，李自成攻陷北京，明朝滅亡。清兵在明降將吳三桂協助下入關、進占北京，隨後消滅流寇與明朝殘餘勢力。"},
+{id:"y29",ch:6,kind:"time",era:"qing",y2:1723,label:"1723 雍正全面禁教",sub:"禮儀之爭→交流中斷",
+ note:"清初教宗不准中國教徒祭祖祀孔，引發禮儀之爭；雍正即位後因傳教士涉及宮廷政爭，下令全面禁教，中西文化交流趨於沉寂。"},
+
+{id:"y30",ch:7,kind:"time",era:"qing",y2:1757,label:"18世紀中期 廣州一口通商",sub:"乾隆・公行制度",
+ note:"乾隆年間為方便管理外商與維持治安，限制貿易港口僅在廣州，外商須透過公行才能買賣，不能直接與官方往來。英國多次遣使要求放寬，因天朝體制與跪拜禮節爭議而無功而返。"},
+{id:"y31",ch:7,kind:"time",era:"qlate",y2:1840,label:"1840 鴉片戰爭",sub:"林則徐查禁鴉片",
+ note:"英國為平衡貿易逆差大量傾銷鴉片，造成中國白銀外流。道光皇帝派林則徐到廣州查禁鴉片，損害英商利益，英國出兵，1842 年清帝國戰敗。"},
+{id:"y32",ch:7,kind:"time",era:"qlate",y2:1842,label:"1842 南京條約",sub:"割香港・五口通商",
+ note:"《南京條約》：賠款、割讓香港、開放廣州廈門福州寧波上海五口通商。1843 年續約再給予協定關稅、領事裁判權、設立租界、片面最惠國待遇，中國喪失關稅、司法與部分領土主權。"},
+{id:"y33",ch:7,kind:"time",era:"qlate",y2:1853,label:"1853 黑船事件",sub:"美軍叩關→日本開港",
+ note:"19 世紀中期美國軍艦東來日本要求開放通商，1853 年美軍登陸，日本稱之為黑船事件。日本被迫解除鎖國、開港通商，有志之士轉而鼓吹維新運動。"},
+{id:"y34",ch:7,kind:"time",era:"qlate",y2:1857,label:"1857 英法聯軍",sub:"修約被拒→天津條約",
+ note:"英國要求修約以全面通商遭拒，兩度聯合法國出兵（1857–1860）。1858 年簽《天津條約》增開通商口岸（含臺灣），1860 年增開天津並割讓九龍司，列強勢力由沿海深入內地。"},
+{id:"y35",ch:7,kind:"time",era:"qlate",y2:1861,label:"1861 自強運動開始",sub:"器物層面・師夷長技",
+ note:"英法聯軍期間，恭親王奕訢、曾國藩、李鴻章等見識西方船堅炮利，推動自強運動，著重軍事與技術的器物層面改革，成立總理各國事務衙門統籌。"},
+{id:"y36",ch:7,kind:"time",era:"qlate",y2:1868,label:"1868 明治維新",sub:"制度層面・全面西化",
+ note:"明治天皇推動現代化改革，引進西方政治、經濟、軍事制度，採君主立憲、推行義務教育、建立現代化陸海軍，使日本成為亞洲第一個現代化國家，並開始向外擴張。"},
+{id:"y37",ch:7,kind:"time",era:"qlate",y2:1884,label:"1884 清法戰爭",sub:"越南問題→臺灣建省",
+ note:"因越南問題爆發清法戰爭。結果臺灣建省，越南則成為法國殖民地。"},
+{id:"y38",ch:7,kind:"time",era:"qlate",y2:1894,label:"1894 甲午戰爭",sub:"朝鮮問題→馬關條約",
+ note:"日本明治維新後向外擴張，以朝鮮半島與中國東北為目標。朝鮮動亂日本出兵干涉，引發中日衝突。清廷戰敗，北洋艦隊在黃海海戰全軍覆沒。"},
+{id:"y39",ch:7,kind:"time",era:"qlate",y2:1898,label:"1898 戊戌變法",sub:"制度改革・百日維新",
+ note:"甲午戰敗顯示自強運動成效有限，康有為、梁啟超謀求制度層面改革，光緒皇帝下詔變法：精簡政府機構、設立京師大學堂。因動搖守舊派利益，慈禧太后發動戊戌政變，變法僅 103 天。"},
+{id:"y40",ch:7,kind:"time",era:"qlate",y2:1900,label:"1900 義和團・八國聯軍",sub:"扶清滅洋→列強攻北京",
+ note:"清末仇洋反教情緒高漲，義和團以「扶清滅洋」為號召，在北京燒教堂、殺洋人。列強為保護僑民組成八國聯軍攻陷北京。"},
+{id:"y41",ch:7,kind:"time",era:"qlate",y2:1901,label:"1901 辛丑和約・庚子後新政",sub:"廢科舉・編練新軍",
+ note:"清帝國簽訂《辛丑和約》，賠鉅款、外人得駐兵北京，國防與財務損失重大。慈禧太后為籠絡民心推行庚子後新政：廢除科舉、推動新式教育、編練新軍。"},
+{id:"y42",ch:7,kind:"time",era:"qlate",y2:1904,label:"1904 日俄戰爭",sub:"爭奪中國東北",
+ note:"日俄為爭奪中國東北權益爆發戰爭（1904–1905），日本戰勝，勢力進入東北。中國朝野認為這是「立憲戰勝專制」。"},
+{id:"y43",ch:7,kind:"time",era:"qlate",y2:1906,label:"1906 立憲運動",sub:"下詔預備立憲",
+ note:"受日俄戰爭刺激，清廷下詔預備立憲，鼓吹制憲。"},
+{id:"y44",ch:7,kind:"time",era:"qlate",y2:1911,label:"1911 皇族內閣・辛亥革命",sub:"保路運動→武昌起事",
+ note:"清廷成立責任內閣，過半成員為滿族親貴，被譏為「皇族內閣」，立憲派大失所望轉而支持革命。同年鐵路收歸國有引發保路運動，清廷調湖北軍入川鎮壓造成防務空虛，10 月 10 日革命黨人於武昌起事，南方各省陸續獨立。"},
+
+{id:"y45",ch:8,kind:"time",era:"roc1",y2:1912,label:"民1（1912）中華民國建立",sub:"溥儀退位・臨時政府",
+ note:"1912 年元旦中華民國臨時政府在南京成立，孫中山被推選為臨時大總統。袁世凱與臨時政府議和，勸清帝溥儀退位，換取臨時大總統職位，並將首都遷往北京。雙十國慶源自武昌起事，元旦則為民國建立。"},
+{id:"y46",ch:8,kind:"time",era:"roc1",y2:1913,label:"民2（1913）二次革命",sub:"宋教仁遇刺→討袁失敗",
+ note:"國民黨贏得國會大選可望組閣，宋教仁卻遭暗殺，輿論多認為袁世凱是主謀。國民黨起兵討伐袁世凱，失敗，史稱二次革命。"},
+{id:"y47",ch:8,kind:"time",era:"roc1",y2:1915,label:"民4（1915）二十一條・新文化運動",sub:"五九國恥",
+ note:"一次大戰爆發後日本藉口對德宣戰進占山東，1915 年提出「二十一條要求」，袁世凱被迫接受大部分，史稱五九國恥。同年新文化運動興起，提倡民主與科學。"},
+{id:"y48",ch:8,kind:"time",era:"roc1",y2:1916,label:"民5（1916）洪憲帝制",sub:"稱帝遭反對→撤銷",
+ note:"袁世凱於民國 4 年底改國號為中華帝國，以民國 5 年為洪憲元年。因受國內外反對，被迫撤銷帝制，不久病逝。其死後各地將領據地自立，形成軍閥割據。"},
+{id:"y49",ch:8,kind:"time",era:"roc1",y2:1917,label:"民6（1917）南北分裂",sub:"護法・廣州政府",
+ note:"段祺瑞掌控北京政府，拒絕恢復《臨時約法》並加入一次大戰。孫中山號召護法，在廣州另立政府，中國陷入南北分裂（民國 6–17 年）。"},
+{id:"y50",ch:8,kind:"time",era:"roc1",y2:1919,label:"民8（1919）五四運動",sub:"爭山東權益・各階層覺醒",
+ note:"巴黎和會將德國在山東的權益轉給日本，引爆五四運動，爭取山東權益，帶動各階層覺醒，白話文運動與新思潮加速傳播。"},
+{id:"y51",ch:8,kind:"time",era:"roc1",y2:1921,label:"民10（1921）中共成立",sub:"共產主義引進",
+ note:"新文化運動期間引進共產主義，中國共產黨於民國 10 年成立。"},
+{id:"y52",ch:9,kind:"time",era:"roc2",y2:1926,label:"民15（1926）北伐開始",sub:"討伐軍閥・完成統一",
+ note:"孫中山生前聯俄容共、建立黃埔軍校並成立廣州國民政府。民國 15 年國民革命軍誓師北伐，目的是討伐軍閥、完成統一。"},
+{id:"y53",ch:9,kind:"time",era:"roc2",y2:1927,label:"民16（1927）清黨",sub:"國共決裂",
+ note:"北伐期間蔣中正發動清黨，國共決裂，成為北伐的阻力。"},
+{id:"y54",ch:9,kind:"time",era:"roc2",y2:1928,label:"民17（1928）北伐完成",sub:"張學良歸順・結束分裂",
+ note:"張學良宣布歸順國民政府，結束南北分裂，北伐完成，中國形式上統一。"},
+{id:"y55",ch:9,kind:"time",era:"roc2",y2:1931,label:"民20（1931）九一八事變",sub:"東北淪陷",
+ note:"受經濟大恐慌刺激，1930 年代日本軍國主義抬頭。九一八事變後東北淪陷。"},
+{id:"y56",ch:9,kind:"time",era:"roc2",y2:1932,label:"民21（1932）滿洲國",sub:"日本扶植溥儀",
+ note:"日本扶植清廢帝溥儀在東北成立滿洲國。國民政府採「先安內後攘外」，以剿共為先，中共因而展開長征。"},
+{id:"y57",ch:9,kind:"time",era:"roc2",y2:1936,label:"民25（1936）西安事變",sub:"結束剿共・中共轉危為安",
+ note:"西安事變迫使國民政府結束剿共，中共轉危為安，國共形成第二次合作，共同抗日。"},
+{id:"y58",ch:9,kind:"time",era:"roc3",y2:1937,label:"民26（1937）七七事變",sub:"引爆全面戰火",
+ note:"七七事變引爆中日全面戰爭。日軍進攻上海，政府遷都重慶，並發生南京大屠殺。"},
+{id:"y59",ch:9,kind:"time",era:"roc3",y2:1941,label:"民30（1941）珍珠港事變",sub:"美國參戰・歐亞戰場合流",
+ note:"珍珠港事變使美國參戰，中國與盟國並肩作戰，歐亞戰場合流。英美等國放棄在華特權，並召開開羅會議、雅爾達會議。"},
+{id:"y60",ch:9,kind:"time",era:"roc3",y2:1945,label:"民34（1945）日本投降",sub:"原子彈→無條件投降",
+ note:"美國投擲原子彈後，日本無條件投降，中日戰爭結束。"},
+
+/* ---------- 主題（row 5） ---------- */
+{id:"m5Feng",ch:5,kind:"theme",era:"zhou",label:"從封建到郡縣",sub:"地方分權→中央集權",
+ note:"商代封建初建、西周封建完備、東周封建瓦解、秦朝郡縣確立。核心對比：封建＝地方分權、官位世襲；郡縣＝中央集權、中央任免。郡縣制度成為日後國家統治的常態，漢代以後沿用。"},
+{id:"m5Xuan",ch:5,kind:"theme",era:"han",label:"選才制度的演變",sub:"血緣→才能→家世→考試",
+ note:"統治者為有效控制地方、吸納人才而設的選官制度。西周憑血緣世襲→東周用人唯才→漢代察舉與經學取士→曹魏九品官人之法（重家世）→隋唐至清末科舉考試。"},
+{id:"m5Min",ch:5,kind:"theme",era:"han",label:"民族互動與胡漢融合",sub:"農業民族 vs 草原民族",
+ note:"黃河流域的農業民族與北方草原民族長期互動衝突。長城大致成為農業文化與草原文化的分界線。魏晉南北朝是民族融合的重要時期，隋唐則進入華夷一家的開放時代。"},
+{id:"m5Wen",ch:5,kind:"theme",era:"suitang",label:"文化交流與東亞文化圈",sub:"佛教東傳・唐文化外傳",
+ note:"外來宗教（佛教、伊斯蘭教）傳入中國並中國化；唐文化外傳影響新羅、日本、吐蕃，形成以漢字、佛教、律令制度為特徵的東亞文化圈；造紙術則經怛羅斯之役西傳。"},
+
+{id:"m6Liao",ch:6,kind:"theme",era:"song",label:"遼宋金的對抗",sub:"多民族並立・對等外交",
+ note:"契丹建遼取燕雲十六州→北宋重文輕武、以歲幣換和平（澶淵之盟，中國首度對等外交）→女真建金，聯宋滅遼後南下造成靖康之禍→南宋偏安臨安，與金長期對峙。"},
+{id:"m6Yuan",ch:6,kind:"theme",era:"yuan",label:"蒙古帝國與元朝",sub:"三次西征・種族差別",
+ note:"鐵木真建蒙古國→三次西征建立四大汗國，帝國橫跨歐亞→忽必烈建元、滅南宋統一中國→實施蒙古人／色目人／漢人／南人的四等種族差別待遇→帝位繼承紛爭與財政混亂導致瓦解。"},
+{id:"m6Ming",ch:6,kind:"theme",era:"ming",label:"明清帝國的建立",sub:"驅逐蒙古→滿清入關",
+ note:"朱元璋建明、驅逐蒙古；明成祖遷都北京防蒙古並修長城。中期外患（蒙古、倭寇、女真）內憂（流寇）並起，李自成破北京，明亡。清以少數民族入主中國，高壓與懷柔並用，康雍乾三朝將臺灣、蒙古、西藏、新疆納入版圖。"},
+{id:"m6Eco",ch:6,kind:"theme",era:"song",label:"宋元的經濟與文化",sub:"市舶司・紙幣・三大發明",
+ note:"早熟稻引進使糧產大增；坊市制度廢除、夜市興起；設市舶司管理海上貿易、蒙古設驛站打通陸路；出現紙幣。文化上形成理學（朱熹集大成），火藥、活字印刷術、指南針三大發明先後西傳。"},
+{id:"m6Trade",ch:6,kind:"theme",era:"ming",label:"明清商貿與全球網絡",sub:"朝貢・海禁・白銀",
+ note:"明清以天朝自居，透過冊封建立朝貢體制；鄭和下西洋使朝貢攀上顛峰。海禁政策（明防倭寇、清防鄭氏）促成海商走私集團。新航路開通後美洲白銀大量流入，中國進入全球經濟網絡，美洲作物傳入緩解糧食問題。"},
+{id:"m6West",ch:6,kind:"theme",era:"ming",label:"東西文化交流",sub:"耶穌會→禮儀之爭→禁教",
+ note:"耶穌會傳教士東來，利瑪竇以允許祭祖祀孔的變通方式傳教，輸入西方科技、輸出中國典籍與瓷器並引發歐洲中國熱。清初禮儀之爭加上傳教士捲入政爭，雍正下令禁教，交流中斷。日本則實施鎖國，僅准中、荷於長崎貿易，衍生蘭學。"},
+
+{id:"m7Chong",ch:7,kind:"theme",era:"qlate",label:"西力對東亞的衝擊",sub:"中國被迫開港・日本被迫開國",
+ note:"中國：通商限制→鴉片戰爭→南京條約及續約，天朝體制瓦解、開啟百年不平等條約；英法聯軍使列強勢力深入內地。日本：黑船事件後被迫解除鎖國。"},
+{id:"m7Reform",ch:7,kind:"theme",era:"qlate",label:"晚清救國運動",sub:"器物→制度→革命",
+ note:"每一次對外戰敗都刺激一次改革：英法聯軍→自強運動（器物）；甲午戰爭→戊戌變法（制度）；八國聯軍→庚子後新政；日俄戰爭→立憲運動。皇族內閣使立憲派轉而支持革命。"},
+{id:"m7Soc",ch:7,kind:"theme",era:"qlate",label:"晚清社會文化變遷",sub:"城市新風貌・婦女覺醒",
+ note:"通商口岸與租界成為接觸西方文明的窗口，改變飲食、服飾、交通、照明與休閒；報刊雜誌等新媒體加速新思潮傳播；傳統家族觀念鬆動，婦女解放纏足、興辦女學，權利意識與婚姻自由觀念萌芽。"},
+
+{id:"m8Found",ch:8,kind:"theme",era:"roc1",label:"中華民國的建立",sub:"辛亥革命→民主共和",
+ note:"清末知識分子提出改革（君主立憲）與革命兩種救國途徑。孫中山成立興中會、同盟會推翻帝制。保路運動→武昌起事→南方各省獨立→1912 年元旦臨時政府在南京成立。"},
+{id:"m8Yuan",ch:8,kind:"theme",era:"roc1",label:"袁世凱與軍閥統治",sub:"帝制復辟→南北分裂",
+ note:"袁世凱接任臨時大總統並遷都北京；宋教仁遇刺引發二次革命；擴權廢《臨時約法》、接受二十一條、稱帝洪憲。其死後軍閥割據，段祺瑞拒恢復約法，孫中山護法另立廣州政府，形成南北分裂。"},
+{id:"m8New",ch:8,kind:"theme",era:"roc1",label:"新思潮與社會變遷",sub:"新文化運動・五四運動",
+ note:"新文化運動提倡民主與科學、推動白話文運動、引進共產主義；五四運動爭取山東權益，帶動各階層覺醒。此外婦女解放與關注兒童也成為社會新議題。"},
+{id:"m9Bei",ch:9,kind:"theme",era:"roc2",label:"北伐與十年建設",sub:"訓政・以黨治國",
+ note:"孫中山聯俄容共、建黃埔軍校；北伐討伐軍閥，清黨造成國共決裂，張學良歸順完成統一。十年建設期間實施訓政、國民黨以黨治國，財政上收回關稅自主權、廢兩改元、發行法幣；對內剿共、對外因應日本侵略。"},
+{id:"m9War",ch:9,kind:"theme",era:"roc3",label:"日本擴張與中日戰爭",sub:"九一八→七七→投降",
+ note:"經濟大恐慌刺激日本軍國主義抬頭。九一八事變後東北淪陷、扶植滿洲國；西安事變結束剿共促成合作抗日；七七事變引爆全面戰爭；珍珠港事變後美國參戰、歐亞戰場合流，最終日本無條件投降。"},
+
+/* ---------- 重點與實例 ---------- */
+{id:"p5Shang",ch:5,kind:"point",era:"shang",label:"商：封建初建",sub:"共主・關係鬆散",
+ note:"商王透過分封承認既有勢力，維繫共主地位，但彼此關係鬆散，商王控制力有限。"},
+{id:"p5Zhou",ch:5,kind:"point",era:"zhou",label:"西周：封建完備",sub:"分封＋宗法＋禮樂",
+ note:"目的＝鞏固對新征服地的統治。方式＝將爵位、土地和人民分封給宗室、姻親與功臣，使其駐守要地、保衛王室。維繫＝①宗法：以血緣親疏確立貴族身分的繼承順序 ②禮樂：規範貴族依身分等級所能使用的器物或儀式。"},
+{id:"e5Zong",ch:5,kind:"ex",era:"zhou",ord:1,label:"宗法制度",sub:"血緣・嫡長子繼承",
+ note:"以血緣親疏確立貴族身分的繼承順序，嫡長子繼承。天子分封諸侯，諸侯分封卿大夫，並在封地建宗廟祭祀以凝聚族人向心力。"},
+{id:"e5Li",ch:5,kind:"ex",era:"zhou",ord:2,label:"禮樂制度",sub:"貴族專屬・身分等級",
+ note:"規範貴族依據身分等級所能使用的器物或儀式，為貴族專屬，平民和奴隸不得享有。商周時期的青銅器既是藝術品，也是區分貴族與平民、彰顯貴族身分的表徵。"},
+{id:"e5Class",ch:5,kind:"ex",era:"zhou",ord:3,label:"貴族・平民・奴隸",sub:"階級嚴明",
+ note:"貴族（天子、諸侯等）擁有土地，掌握禮樂、官職與受教育之權；平民承擔保家衛國責任；奴隸為貴族提供勞力，沒有生命與財產的自主權。"},
+{id:"p5East",ch:5,kind:"point",era:"ezhou",label:"東周：封建瓦解",sub:"王室衰微・諸侯坐大",
+ note:"春秋（東周前期）王室日漸衰微、諸侯勢力坐大，封建體制鬆動；戰國（東周後期）王室名存實亡，諸侯彼此征戰兼併，封建秩序瓦解。國君為求富國強兵而推動改革、用人唯才。"},
+{id:"e5Shang2",ch:5,kind:"ex",era:"ezhou",ord:1,label:"商鞅變法",sub:"秦國・法治・軍功授爵",
+ note:"①編列戶籍：以家戶為單位登錄人口、性別與年齡，頒布法律管理，有利人力資源運用 ②獎勵耕織與戰鬥：生產布帛糧食多者免徭役，按軍功授予爵位和土地。奠定秦國統一天下的基礎。"},
+{id:"e5Hu",ch:5,kind:"ex",era:"ezhou",ord:2,label:"編列戶籍",sub:"徵兵徵稅的依據",
+ note:"戶籍制度起源於東周，掌握人力作為徵集賦稅和勞役的依據。成年者須繳人頭稅及服徭役。後世中國賦稅有田賦、人頭稅、勞役三種。"},
+{id:"e5Bu",ch:5,kind:"ex",era:"ezhou",ord:3,label:"布衣卿相",sub:"平民參與政治",
+ note:"各國國君為削弱貴族勢力，重用有才能的平民，平民逐漸參與政治，是「用人唯才」的具體表現。"},
+{id:"e5Si",ch:5,kind:"ex",era:"ezhou",ord:4,label:"私人講學",sub:"知識不再被貴族壟斷",
+ note:"流落民間的貴族以學識謀生，私人講學興起，各種學說蓬勃發展（百家爭鳴），平民有機會接受教育，知識不再被貴族壟斷。儒家主張國君施行仁政、重視守禮與倫理秩序。"},
+{id:"p5Qin",ch:5,kind:"point",era:"qin",label:"秦：中央集權確立",sub:"廢封建・行郡縣",
+ note:"①開創皇帝制度：以皇帝為共同稱號，自稱始皇帝 ②廢封建、行郡縣：郡縣長官由中央直接任免、不再世襲 ③統一文物：文字（小篆）、貨幣（半兩錢）、車軌和度量衡。以法治國，中央集權成為日後統治常態。"},
+{id:"e5Huang",ch:5,kind:"ex",era:"qin",ord:1,label:"皇帝制度",sub:"始皇帝・德兼三皇功過五帝",
+ note:"秦王嬴政以「皇帝」作為君王新稱號，自稱「始皇帝」。中國的帝制自秦始皇起，至清宣統在位時結束。"},
+{id:"e5Jun",ch:5,kind:"ex",era:"qin",ord:2,label:"郡縣制度",sub:"中央任免・非世襲",
+ note:"東周時期已有部分國家設郡縣以直接掌控地方，秦朝全面推行。郡縣呈報戶口、賦稅給丞相，再上呈皇帝。隋唐沿用，並影響日本、朝鮮。"},
+{id:"e5Tong",ch:5,kind:"ex",era:"qin",ord:3,label:"統一文物制度",sub:"文字・貨幣・度量衡",
+ note:"文字：齊楚燕韓趙魏各異，統一為秦小篆（後隸書出現，西元前 2 世紀漢朝定隸書為官方文字）。貨幣：刀幣（齊）、蟻鼻錢（楚）、布錢（韓趙魏）、圜錢（秦）統一為半兩錢。有助帝國內部整合與各地經濟文化交流。"},
+{id:"e5QinFall",ch:5,kind:"ex",era:"qin",ord:4,label:"秦朝滅亡",sub:"高壓統治・濫用民力",
+ note:"統治嚴厲，又壓迫人民興修長城、宮殿與陵寢等大型工程，濫用民力，人民群起反抗而滅亡。但中央集權體制已確立，成為日後國家統治的常態。"},
+
+{id:"p5Cha",ch:5,kind:"point",era:"han",label:"漢：察舉與經學取士",sub:"品德・儒家經典",
+ note:"察舉＝地方官員定期向中央推舉孝子、廉吏，流弊是推舉不公、標準不一。經學取士＝在中央設太學教授儒家經典，成績優秀者可任官。熟讀經學成為任官重要途徑，至漢末形成「經學傳家、累世當官」的世族，儒家思想成為中國思想文化主流。"},
+{id:"e5Shi",ch:5,kind:"ex",era:"han",label:"世族的形成",sub:"經學傳家・累世當官",
+ note:"士人將經書見解傳授給家族子弟，逐漸形成經學傳家、累世當官的世家大族。世族重視門第觀念，婚配、交友講究門當戶對。"},
+{id:"p5Jiu",ch:5,kind:"point",era:"wei",label:"曹魏：九品官人之法",sub:"重家世・世族鼎盛",
+ note:"漢末戰亂人才流離、地方鄉舉困難，曹魏改由中央派官員到各地，依家世（最看重）、才能、德行分九品授官。流弊：評選流於形式，世族子弟擁有任官優勢，形成「上品無寒門，下品無世族」。世族因而掌握政治權力、擁有土地並享減免賦稅的經濟特權，勢力達於鼎盛。"},
+{id:"e5Shang3",ch:5,kind:"ex",era:"wei",label:"上品無寒門，下品無世族",sub:"九品官人法的弊端",
+ note:"九等第分上品（上上、上中、上下）、中品（中上、中中、中下）、下品（下上、下中、下下）。評比看重家世，寒門難入上品，世族不落下品，對統治者維繫政權造成威脅，皇帝也得妥協。"},
+{id:"p5Ke",ch:5,kind:"point",era:"suitang",label:"隋唐：科舉制度",sub:"分科考試・階層流動",
+ note:"隋朝為抑制世族勢力廢除九品官人之法，改行科舉；唐宋更完善，沿用至清末（庚子後新政時廢除）。影響：①世族沒落，逐漸退出政治舞臺 ②平民任官機會增加，促進社會階層流動 ③帶動讀書教育風氣，有利帝國統治。"},
+
+{id:"p5Xiong",ch:5,kind:"point",era:"han",label:"匈奴與長城",sub:"農牧分界線",
+ note:"東周時代匈奴興起，黃河中下游國家修築城牆防禦；秦連接各國城牆為長城。長城大致成為農業文化與草原文化的分界線。漢初國力弱對匈奴採和親與貿易，漢武帝轉為出兵征伐。"},
+{id:"e5Zhang",ch:5,kind:"ex",era:"han",ord:1,label:"張騫出使西域",sub:"漢武帝・聯絡西域",
+ note:"漢武帝派張騫出使西域，聯絡西域各國對抗匈奴。西域通常指玉門關以西之地，即今新疆、中亞一帶。"},
+{id:"e5Silk",ch:5,kind:"ex",era:"han",ord:2,label:"絲路",sub:"絲綢西銷・佛教東傳",
+ note:"帶動東西貿易：中國絲綢大量銷往西方（經絲路傳入羅馬帝國）；西域的物產、音樂、雜技與佛教等經絲路傳入中國。"},
+{id:"p5Yong",ch:5,kind:"point",era:"wei",label:"永嘉之禍與江南開發",sub:"晉室南遷・第一次大規模南遷",
+ note:"漢末胡人移居黃河流域，與漢人因風俗差異產生摩擦。西晉末年胡人攻陷洛陽（永嘉之禍），晉室南遷開創東晉。北方南遷漢人帶來農耕技術與人力，加速長江流域開發，為日後經濟文化中心南移埋下伏筆。"},
+{id:"p5Bei",ch:5,kind:"point",era:"wei",label:"北魏孝文帝漢化",sub:"鮮卑・胡漢融合",
+ note:"胡人君主為平息胡漢衝突、鞏固政權而推動融合。措施：①遷都平城→洛陽 ②禁胡服改漢服（胡左衣衽→漢右衣衽）③禁北語改說漢語 ④改漢姓（拓跋→元）⑤鼓勵胡漢通婚。漢人生活也受胡人影響，如食羊肉、喝酪乳。"},
+{id:"p5Tian",ch:5,kind:"point",era:"suitang",label:"天可汗與華夷一家",sub:"唐太宗・平等開放",
+ note:"隋唐皇室多具胡人血統，對外族採平等開放態度。唐太宗擊滅東突厥，被西北各族尊為天可汗，唐成為東亞秩序盟主。外族商人、僧侶、留學生大量移居中國，甚至擔任官員，長安城胡商雲集。"},
+{id:"e5Hu2",ch:5,kind:"ex",era:"suitang",label:"胡風",sub:"胡服・胡食・胡旋舞",
+ note:"唐人喜喝葡萄酒、穿短衣窄袖的胡服，休閒以胡旋舞為娛樂，「漢戴胡帽，胡戴漢帽」體現民族文化交流。唐三彩陶器多胡人造型。"},
+
+{id:"p5Fo",ch:5,kind:"point",era:"wei",label:"佛教傳入與中國化",sub:"漢傳入→南北朝盛→唐鼎盛",
+ note:"起源於印度，漢代（1 世紀）經西域傳入。魏晉南北朝戰亂頻繁，宗教成為人民精神寄託，加上帝王提倡與佛經翻譯而廣為流傳，石窟藝術盛行。唐代達於鼎盛，玄奘赴印度取經、返國後主持譯經，促進佛教中國化。"},
+{id:"e5Ku",ch:5,kind:"ex",era:"wei",label:"三大石窟",sub:"敦煌莫高・大同雲岡・洛陽龍門",
+ note:"莫高窟（甘肅敦煌）、雲岡石窟（山西大同）、龍門石窟（河南洛陽）。胡人君主信佛，推動大型佛像石窟藝術。"},
+{id:"e5Xuan2",ch:5,kind:"ex",era:"suitang",label:"玄奘取經",sub:"7世紀・譯經・佛教中國化",
+ note:"唐初玄奘前往印度取經，回國後主持大量佛經翻譯，有助佛教與中國本土思想文化融合，發展出具本土特色的內容。"},
+{id:"e5Yi",ch:5,kind:"ex",era:"suitang",label:"伊斯蘭教傳入",sub:"唐代・穆斯林商人",
+ note:"唐代（7 世紀）由穆斯林商人經波斯、阿拉伯傳入中國，中國現存最早的清真寺建於唐代廣州，展現宗教多元風貌。"},
+{id:"p5Dong",ch:5,kind:"point",era:"suitang",label:"東亞文化圈",sub:"漢字・佛教・律令制度",
+ note:"唐朝前期國力強盛、文化發達，吸引周邊國家前往學習。新羅、日本派遣使節積極模仿唐朝制度與文化，形成以漢字、佛教、律令制度為特徵的東亞文化圈。"},
+{id:"e5Xin",ch:5,kind:"ex",era:"suitang",ord:1,label:"新羅（君子國）",sub:"7世紀統一朝鮮半島",
+ note:"新羅 7 世紀統一朝鮮半島南部，加強中央集權，全力模仿中國文字、曆法、儒學和佛教，有「君子國」之稱。"},
+{id:"e5Ri",ch:5,kind:"ex",era:"suitang",ord:2,label:"日本・大化革新",sub:"7世紀中期・唐化運動",
+ note:"日本多次派遣使節團、學生與僧侶到長安學習中國文化與佛法（儒家思想、律令制度、文字）。7 世紀中期天皇推動唐化運動，建立以天皇為中心的集權國家，史稱大化革新。日文假名仿自漢字（片假名：仁→ニ、千→チ；平假名：太→た、加→か）。"},
+{id:"e5Tubo",ch:5,kind:"ex",era:"suitang",ord:3,label:"文成公主和親吐蕃",sub:"漢藏交流・農業技術",
+ note:"唐太宗時文成公主嫁到吐蕃（今西藏），宣揚佛教並將中原農業技術帶入西藏，吐蕃亦派貴族子弟到唐留學。"},
+{id:"e5Zhi",ch:5,kind:"ex",era:"suitang",ord:4,label:"怛羅斯之役・造紙術西傳",sub:"8世紀・唐 vs 大食",
+ note:"唐軍與大食（阿拉伯帝國）交戰於中亞怛羅斯，唐軍戰敗，被俘士兵中有造紙工匠，造紙術因而西傳。造紙術由漢代蔡倫改良，有助知識流通。"},
+
+{id:"p6Qidan",ch:6,kind:"point",era:"song",label:"契丹建遼",sub:"取燕雲十六州・北方強權",
+ note:"契丹族於唐亡後在中國東北崛起建遼，取得長城以南的漢人農業區燕雲十六州（後晉石敬瑭所割讓），使漢人政權北方屏障盡失、北防洞開。女真、西夏、高麗都向遼稱臣納貢，遼成為東亞國際局勢的主導者。"},
+{id:"e6Yan",ch:6,kind:"ex",era:"song",label:"燕雲十六州",sub:"長城以南・北方屏障",
+ note:"位於長城以南，是漢人政權的北方屏障。遼取得後長城失去防禦功能，北宋屢次試圖收復而與遼衝突。"},
+{id:"p6Bei",ch:6,kind:"point",era:"song",label:"北宋：重文輕武",sub:"強幹弱枝・軍力貧弱",
+ note:"宋太祖趙匡胤結束多國並立，杯酒釋兵權、召回地方將領、命文臣守地方，兵權收歸中央，改正軍人干政惡習；但偏重文人政治使軍事實力貧弱，難以應付外敵、邊防不振。"},
+{id:"e6Chan",ch:6,kind:"ex",era:"song",ord:1,label:"澶淵之盟",sub:"1004・對等外交・歲幣",
+ note:"宋真宗時遼軍南侵，真宗御駕親征（寇準力主），雙方簽約議和：①北宋每年支付遼銀、絹等歲幣 ②雙方君主以兄弟相稱，中國首度與周邊國家建立對等關係。宋遼維持百餘年和平。"},
+{id:"p6Jin",ch:6,kind:"point",era:"song",label:"女真建金",sub:"聯宋滅遼→南下滅宋",
+ note:"北宋末年東北女真族建金。與北宋結盟滅遼後，因宋軍衰弱而轉攻北宋，攻陷汴京、俘虜徽欽二帝。"},
+{id:"e6Jing",ch:6,kind:"ex",era:"song",label:"靖康之禍",sub:"1127・北宋滅亡",
+ note:"金兵攻陷宋都汴京、俘虜皇帝，史稱靖康之禍，北宋滅亡。與永嘉之禍並列為外族入侵首都導致亡國的兩大事件。"},
+{id:"p6Nan",ch:6,kind:"point",era:"song",label:"南宋偏安臨安",sub:"岳飛抗金・南北對峙",
+ note:"殘餘宋室南遷定都臨安（今浙江杭州）。金持續南下，遭岳飛等人力抗，勢力無法越過長江以南，雙方簽和議形成南北對峙，最後南宋亡於元。"},
+
+{id:"p6Meng",ch:6,kind:"point",era:"yuan",label:"蒙古國與三次西征",sub:"鐵木真・四大汗國",
+ note:"13 世紀初鐵木真統一蒙古各部建國，被尊為成吉思汗。與後繼者發動三次西征：第一次繞裏海占俄羅斯（成吉思汗）、第二次向西北至東歐（拔都）、第三次向西南至西亞（旭烈兀），建立欽察、窩闊臺、察合臺、伊兒四大汗國。期間滅西夏，並與南宋合作滅金。"},
+{id:"e6Xi",ch:6,kind:"ex",era:"yuan",label:"四大汗國",sub:"橫跨歐亞・都城和林",
+ note:"欽察汗國（俄羅斯）、窩闊臺汗國、察合臺汗國、伊兒汗國（波斯）。蒙古國都城為和林。西征促進歐亞經濟與文化交流，打通歐亞陸路交通。"},
+{id:"p6YuanD",ch:6,kind:"point",era:"yuan",label:"元世祖忽必烈",sub:"定都大都・滅南宋",
+ note:"鐵木真之孫忽必烈建立元朝，定都大都（今北京），南下滅南宋完成中國統一，蒙古成為第一個統治整個中國的草原民族。曾再向日本與越南出兵，失敗後終止對外擴張。與四大汗國漸行漸遠。"},
+{id:"e6Zhong",ch:6,kind:"ex",era:"yuan",label:"四等種族政策",sub:"蒙古・色目・漢人・南人",
+ note:"蒙古人地位最高，擔任重要官職；色目人為西域以西各族統稱，多負責財政（收稅）；漢人指原受金統治的漢人、契丹人、女真人；南人為原受南宋統治的漢人及南方各族，地位最低。後兩者在政治、法律與科舉皆受不平等待遇。"},
+{id:"p6MingJ",ch:6,kind:"point",era:"ming",label:"明太祖朱元璋",sub:"平民出身・定都應天",
+ note:"元末群雄並起，朱元璋擊敗群雄、攻占金陵（今南京），定都應天，國號大明，北上驅逐蒙古人。是第一個崛起於江南而統一中國的政權。"},
+{id:"e6Qian",ch:6,kind:"ex",era:"ming",label:"明成祖遷都北京",sub:"防蒙古・修長城",
+ note:"明成祖為防範退守長城以北的蒙古人，將首都由應天遷到北京，並修長城、北伐蒙古，國勢達到鼎盛。與北魏孝文帝為漢化而遷都洛陽並列為主動遷都的例子。"},
+{id:"e6Liu",ch:6,kind:"ex",era:"ming",label:"流寇李自成",sub:"大饑荒・攻陷北京",
+ note:"明末大饑荒造成大批災民與饑兵結合形成流寇，其中以李自成勢力最大，攻陷北京，導致明朝滅亡。"},
+{id:"p6Qing",ch:6,kind:"point",era:"qing",label:"清的入關與盛世",sub:"高壓懷柔並用",
+ note:"明降將吳三桂引清軍入關，進占北京並消滅流寇與明朝殘餘勢力。清以少數民族入主，對漢人高壓（薙髮留辮、大興文字獄）與懷柔（禮遇明遺臣、舉行科舉）並用，對蒙古、西藏則以宗教與婚盟拉攏。康雍乾三朝將臺灣、蒙古、西藏、新疆納入版圖，史稱康雍乾盛世。"},
+
+{id:"p6Nong",ch:6,kind:"point",era:"song",label:"早熟稻與農業",sub:"占城引進・糧產大增",
+ note:"宋代自占城（今越南）引進早熟稻，配合盛行的耕作技術使稻米產量大增，成為最重要的糧食作物，促進人口成長與經濟活躍。"},
+{id:"p6Shi",ch:6,kind:"point",era:"song",label:"市舶司與國際貿易",sub:"廣州泉州・海陸並進",
+ note:"唐代始在廣州設市舶司，宋元在廣州、泉州設立，負責管理商船、檢查貨物與徵稅，功能類似今日海關，稅收成為政府重要財源。宋代陸路受西夏阻隔而不發達，以海路為主；元代蒙古西征打通東西陸路並廣設驛站，形成大型國際貿易體系。"},
+{id:"e6Fang",ch:6,kind:"ex",era:"song",ord:1,label:"坊市制度廢除",sub:"夜市出現",
+ note:"唐中期以前坊（住宅區）、市（商業區）之間築牆區隔，有固定開放與關閉時間。自宋代起坊市合一，商人可隨處、隨時交易，夜市因而興旺。"},
+{id:"e6Qing2",ch:6,kind:"ex",era:"song",ord:2,label:"清明上河圖",sub:"張擇端・汴京榮景",
+ note:"北宋畫家張擇端所繪，描繪當時汴京城的榮景與貿易興盛，畫中可見說書（瓦子）、酒樓正店、塞外駱駝商隊。"},
+{id:"e6Zhi2",ch:6,kind:"ex",era:"song",ord:3,label:"紙幣（交子・寶鈔）",sub:"世界最早的紙幣",
+ note:"宋代因銅錢流向海外、貨幣流通不足，四川商人聯合發行「交子」，被視為中國紙幣起源；南宋稱「會子」，元朝稱「寶鈔」，寶鈔上印有「偽造者處死」。中國貨幣演變：秦統一銅錢→宋元紙幣→明清白銀與銅錢並用→中華民國法幣。"},
+{id:"p6Li",ch:6,kind:"point",era:"song",label:"理學與朱熹",sub:"儒學融合佛學・四書集注",
+ note:"宋代政府重視文人政治、提倡儒學，儒家學者融合佛學等思想形成「理學」。南宋朱熹集大成，著《四書集注》（論語、孟子、大學、中庸），元代以後成為科舉考試的標準本，並傳入朝鮮、日本。"},
+{id:"p6San",ch:6,kind:"point",era:"song",label:"三大發明西傳",sub:"指南針・活字印刷・火藥",
+ note:"指南針：宋代用於航海，經阿拉伯人傳入歐洲，有助日後新航路發現。活字印刷術：北宋畢昇發明膠泥活字，改善不能重新排版的缺點，經蒙古西征傳入歐洲，影響宗教改革與啟蒙運動。火藥：宋代應用於戰爭，經蒙古人改良後傳入歐洲，改變戰爭型態。"},
+
+{id:"p6Chao",ch:6,kind:"point",era:"ming",label:"朝貢體制",sub:"天朝・冊封・藩屬國",
+ note:"明清以天朝自居，透過冊封建立以中國為中心的世界觀。只有受冊封的國家才能以進貢名義通商，並得到中國支持與保護（如朝鮮、琉球，稱為藩屬國）。宗主國給予冊封與賞賜，藩屬國則職貢、朝覲、進貢。"},
+{id:"e6Zheng",ch:6,kind:"ex",era:"ming",label:"鄭和下西洋",sub:"1405–1433・七次・至非洲東岸",
+ note:"明成祖派鄭和率船隊出使西洋（今東南亞、印度洋一帶），最遠抵非洲東岸。共七次、船隊約二百多艘、人數約二萬餘人，海域含東海、南海、印度洋、紅海。影響：明帝國聲威遠播、朝貢體制攀上顛峰，漢人大量移民東南亞，奠定華僑在東南亞的政經基礎。當時以渤泥為界，以西稱西洋。"},
+{id:"p6Hai",ch:6,kind:"point",era:"ming",label:"海禁政策",sub:"明防倭寇・清防鄭氏",
+ note:"明初為防備倭寇實施海禁，禁止民間擅自出海、限制外商到中國通商；廣東、福建居民迫於生計仍私自出海，形成擁有武裝力量的海商走私集團。明後期（16 世紀中期）平定倭寇後局部解除，漢人海商貿易網遍及中國、日本與東南亞。清初則為圍堵鄭氏而海禁（片板不許下海，粒貨不許越疆），攻下臺灣後解除。"},
+{id:"p6Yin",ch:6,kind:"point",era:"ming",label:"白銀與美洲作物",sub:"全球經濟網絡",
+ note:"新航路開通後歐洲人在東亞建立據點，以日本、歐洲與美洲的白銀購買中國絲綢、瓷器、茶葉，再轉賣世界各地獲取高利，加速全球經濟網絡形成。影響：①白銀流入中國，取代嚴重貶值的紙幣，形成白銀與銅錢並用 ②玉米、番薯、馬鈴薯等美洲作物傳入，緩和人口增加造成的糧食不足。海商貿易對象也從朝貢體制國家轉向馬尼拉（西）、澳門（葡）、大員（荷）等殖民者。"},
+{id:"e6Zhen",ch:6,kind:"ex",era:"ming",label:"專業市鎮",sub:"景德鎮製瓷",
+ note:"隨著市場擴大與分工細密，專業市鎮紛紛興起，如江西景德鎮是製瓷業中心。瓷器十四世紀帶動商機，結合中國和波斯的原料，十六世紀由西班牙船隻從馬尼拉運往美洲販賣。"},
+{id:"p6Li2",ch:6,kind:"point",era:"ming",label:"利瑪竇與耶穌會",sub:"允許祭祖祀孔・輸入西學",
+ note:"天主教耶穌會推動教會改革、積極向外傳教，隨探險隊和商人東來。利瑪竇允許中國教徒祭祖祀孔（稱利瑪竇規矩），並向士大夫介紹西學，奠定天主教在華發展基礎。輸入西學包括數學、地理學、火炮與天文曆法。"},
+{id:"e6Ji",ch:6,kind:"ex",era:"ming",ord:1,label:"幾何原本・徐光啟",sub:"利瑪竇合譯",
+ note:"利瑪竇與徐光啟合譯《幾何原本》；利瑪竇並繪製中國第一幅具有完整經緯的世界地圖（坤輿萬國全圖）。"},
+{id:"e6Hot",ch:6,kind:"ex",era:"ming",ord:2,label:"歐洲中國熱",sub:"儒家經典・園林・瓷器",
+ note:"傳教士將中國典籍、園林建築、瓷器、醫藥等傳入歐洲，引發 17～18 世紀歐洲的「中國熱」，如法王路易十四曾派傳教士出使中國，建造凡爾賽宮時使用中式裝潢。"},
+{id:"e6Rite",ch:6,kind:"ex",era:"qing",ord:3,label:"禮儀之爭",sub:"教宗禁祭祖祀孔",
+ note:"清初教宗不准中國天主教徒祭祖、祀孔，引發禮儀之爭。康熙皇帝取消傳教許可但未嚴格實施。"},
+{id:"e6Suo",ch:6,kind:"ex",era:"ming",label:"日本鎖國與蘭學",sub:"長崎・限中荷",
+ note:"天主教傳入日本後與傳統文化衝突、引起社會不安，江戶幕府於 17 世紀前期實施鎖國，限制西方傳教士與商人活動，只准中國和荷蘭商船至長崎貿易。日人稱荷蘭商人帶來的西方學術為「蘭學」，為近代日本科學發展奠基。"},
+
+{id:"p7Guang",ch:7,kind:"point",era:"qing",label:"廣州一口通商",sub:"乾隆・公行・天朝體制",
+ note:"大航海時代歐洲商人陸續來華。乾隆年間為方便管理外商與維持治安，限制貿易港口僅在廣州，外商須透過公行買賣、不能直接與官方往來。18 世紀中期後英國為拓展市場陸續遣使來華要求放寬，因天朝體制與跪拜禮節爭議無功而返，衝突越發激烈。"},
+{id:"p7Opium",ch:7,kind:"point",era:"qlate",label:"鴉片戰爭",sub:"林則徐查禁鴉片・1840",
+ note:"工業革命後英國急需中國市場，又大量購買中國茶葉，為平衡貿易逆差將印度種植的鴉片銷往中國，損害中國人民健康並造成白銀大量外流。道光皇帝派林則徐到廣州查禁鴉片（強制沒收、銷毀），英商利益受損，英國出兵藉此打開中國門戶，1842 年清帝國戰敗。"},
+{id:"e7Nan",ch:7,kind:"ex",era:"qlate",ord:1,label:"南京條約",sub:"賠款・割香港・五口通商",
+ note:"1842 年（道光 22 年）簽訂：賠款、割讓香港、開放五口通商（廣州、廈門、福州、寧波、上海）。打破中國天朝體制，開啟百年不平等條約的束縛，結束閉關自守。"},
+{id:"e7Priv",ch:7,kind:"ex",era:"qlate",ord:2,label:"續約四大特權",sub:"關稅・領判・租界・最惠國",
+ note:"1843 年續約給予英國：①協定關稅－關稅需與外國政府協議，破壞關稅自主權（十年建設期間收回）②領事裁判權－外人在華不受中國法律約束，破壞司法自主權 ③設立租界－外國人居住區不受中國政府管轄，形成國中之國，破壞領土主權 ④片面最惠國待遇－使權利一體均霑。"},
+{id:"p7Ying",ch:7,kind:"point",era:"qlate",label:"英法聯軍",sub:"修約被拒・天津條約",
+ note:"英國希望修約與中國全面通商遭清廷拒絕，兩度聯合法國出兵（1857–1860）。1858 年簽《天津條約》增開沿海（北方、臺灣、海南）與長江沿岸口岸，使列強勢力由沿海深入內地；1860 年增開天津並割讓九龍司。"},
+{id:"p7Hei",ch:7,kind:"point",era:"qlate",label:"黑船事件",sub:"美軍叩關・日本開港",
+ note:"19 世紀中期美國軍艦東來日本要求開放通商，1853 年美軍登陸，日本稱之為黑船事件，被迫解除鎖國、開港通商，有志之士鼓吹維新運動。"},
+{id:"p7Ziqiang",ch:7,kind:"point",era:"qlate",label:"自強運動",sub:"器物層面・1861–1894",
+ note:"英法聯軍期間恭親王奕訢、曾國藩、李鴻章等見識西方船堅炮利而推動。內容：外交＝成立總理各國事務衙門統籌；軍事＝設兵工廠、新式造船廠、成立北洋艦隊；交通＝修築鐵路、架電報；教育＝設新式學堂、官派留學生赴歐美。成效有限：側重器物層面缺乏整體規畫，守舊派反對勢力強大，甲午戰敗顯示改革成效有限；但傳播新觀念與培養人才，奠定現代化基礎。"},
+{id:"e7Zong",ch:7,kind:"ex",era:"qlate",ord:1,label:"總理各國事務衙門",sub:"自強運動統籌機構",
+ note:"成立於自強運動初期，統籌外交事務，日後成為推行自強運動的機構。"},
+{id:"e7Bei",ch:7,kind:"ex",era:"qlate",ord:2,label:"北洋艦隊",sub:"黃海海戰全軍覆沒",
+ note:"自強運動時期建立的近代海軍，在甲午戰爭的黃海海戰遭到重創、全軍覆沒。"},
+{id:"p7Meiji",ch:7,kind:"point",era:"qlate",label:"明治維新",sub:"制度層面・1868",
+ note:"明治天皇推動現代化改革，引進西方政治、經濟、軍事制度：採君主立憲、推行義務教育、建立現代化陸海軍、遷都東京、派使節團訪歐。日本成為亞洲第一個現代化國家，國力增強後積極向外擴張，出兵臺灣（牡丹社事件）、吞併琉球，並介入朝鮮內政。"},
+{id:"p7Jia",ch:7,kind:"point",era:"qlate",label:"甲午戰爭",sub:"朝鮮問題・1894–1895",
+ note:"日本以朝鮮半島與中國東北為擴張目標。朝鮮動亂日本出兵干涉，中日爆發衝突，清廷戰敗。"},
+{id:"e7Ma",ch:7,kind:"ex",era:"qlate",ord:1,label:"馬關條約",sub:"割臺澎・通商口岸設廠",
+ note:"1895 年簽訂：①清廷承認朝鮮獨立（日本於 1910 年併吞朝鮮）②割讓臺灣、澎湖、遼東半島（遼東後因俄國介入由中國贖回）③允許日人在通商口岸設廠製造，歐美列強援引最惠國待遇比照，衝擊中國本土工商業發展。"},
+{id:"e7Gua",ch:7,kind:"ex",era:"qlate",ord:2,label:"瓜分風潮・勢力範圍",sub:"租借港灣・畫分勢力",
+ note:"日本國際地位提升，中國面臨瓜分危機，列強要求租借港灣、畫分勢力範圍：俄國（旅順大連／長城以北、東北）、德國（膠州灣／山東）、英國（威海衛、新界／長江流域）、日本（無／福建）、法國（廣州灣／西南地區）。租借期滿可收回，香港 1997 年回歸即來自新界租期屆滿。美國另提門戶開放政策要求列強開放勢力範圍供各國貿易。"},
+{id:"p7Wu",ch:7,kind:"point",era:"qlate",label:"戊戌變法",sub:"制度改革・百日維新",
+ note:"甲午戰敗象徵自強運動成效有限，康有為、梁啟超謀求制度層面改革。光緒 24 年（1898）光緒皇帝採納康梁建議下詔變法：裁撤冗員、精簡政府機構、設立京師大學堂。內容龐雜、動搖守舊派利益，慈禧太后與守舊派發動戊戌政變，變法僅 103 天，故稱百日維新，革新措施僅存京師大學堂。"},
+{id:"e7Jing",ch:7,kind:"ex",era:"qlate",label:"京師大學堂",sub:"北京大學前身",
+ note:"戊戌變法設立，主張「中學為體，西學為用」，是今日北京大學的前身，也是變法後僅存的革新措施。"},
+{id:"p7Ba",ch:7,kind:"point",era:"qlate",label:"八國聯軍",sub:"義和團・扶清滅洋",
+ note:"清末各地民眾仇洋反教情緒高漲。1900 年義和團（又稱義和拳的民間宗教團體，成員稱拳民）以「扶清滅洋」為號召，在北京燒教堂、殺洋人。列強為保護僑民組成八國聯軍攻陷北京。"},
+{id:"e7Xin",ch:7,kind:"ex",era:"qlate",label:"辛丑和約",sub:"賠鉅款・外人駐兵北京",
+ note:"1901 年簽訂，賠鉅款、外人得駐兵北京，造成國防與財務上的重大損失。"},
+{id:"p7Geng",ch:7,kind:"point",era:"qlate",label:"庚子後新政",sub:"慈禧太后・廢科舉",
+ note:"八國聯軍後慈禧太后為籠絡民心推行新政：廢除科舉制度、推動新式教育培養新知識分子、編練新軍。科舉自隋朝開始，至此正式廢除。"},
+{id:"p7RiE",ch:7,kind:"point",era:"qlate",label:"日俄戰爭",sub:"爭東北・立憲勝專制",
+ note:"1904–1905 年日俄為爭奪中國東北權益爆發戰爭，君主立憲的日本戰勝君主專制的俄國，勢力逐漸進入東北。清末中國東北的競逐：甲午後俄國將東北劃入勢力範圍、八國聯軍時俄國趁機占東北、日俄戰後日本介入東北事務。"},
+{id:"p7Lixian",ch:7,kind:"point",era:"qlate",label:"立憲運動",sub:"預備立憲→皇族內閣",
+ note:"日俄戰爭使中國朝野認為是「立憲戰勝專制」，因而鼓吹制憲。1906 年下詔預備立憲，1911 年成立責任內閣，但過半成員為滿族親貴，被譏為「皇族內閣」。立憲派大失所望，轉而支持革命。"},
+{id:"p7City",ch:7,kind:"point",era:"qlate",label:"城市新風貌",sub:"通商口岸・租界・上海",
+ note:"鴉片戰爭後陸續開放通商口岸，各國開闢的租界成為接觸西方文明的窗口，以上海最具代表性。引進自來水、電車、電燈等設施促進生活現代化；飲食有西餐與咖啡廳、服飾流行西裝洋裝與斷髮放足、交通有西式馬車與汽車、休閒有歌劇電影與賽馬。但鄉村仍維持傳統生活模式，城鄉差距擴大。"},
+{id:"e7Media",ch:7,kind:"ex",era:"qlate",label:"新媒體・萬國公報",sub:"報刊雜誌・電報郵政",
+ note:"19 世紀中期西方人在通商口岸創辦報刊雜誌引進新思潮，如《萬國公報》、《申報》，成為介紹中外時事與西方新思潮的重要媒介；知識分子利用媒體發表言論，增進大眾對公眾事務的關心。重要口岸城市並鋪設電報線、設郵政機構。"},
+{id:"p7Woman",ch:7,kind:"point",era:"qlate",label:"婦女角色轉變",sub:"不纏足・興辦女學",
+ note:"傳統家族以宗族為生活核心、累世同居共財，婦女須遵守三從四德、受纏足限制行動，婚姻憑父母之命。西方思潮引進與新知識分子（傳教士、梁啟超等）倡導後，男尊女卑觀念受批評，發起不纏足運動、興辦女學，婦女權利意識與婚姻自由觀念萌芽，女性逐漸走出家庭。通商口岸的工商業也間接增加婦女就業機會。"},
+
+{id:"p8Xin",ch:8,kind:"point",era:"roc1",label:"辛亥革命",sub:"保路運動→武昌起事",
+ note:"清末知識分子提出改革與革命兩種救國途徑，孫中山成立興中會、同盟會試圖推翻帝制、建立民主共和。1911 年清廷將民間集資興建的鐵路收歸國有，引發保路運動，四川抗爭最激烈；清廷調湖北軍隊入川鎮壓造成湖北防務空虛，10 月 10 日革命黨人於武昌起事，南方各省陸續宣告獨立。清廷派袁世凱南下鎮壓。"},
+{id:"e8Found",ch:8,kind:"ex",era:"roc1",label:"孫中山任臨時大總統",sub:"1912元旦・南京",
+ note:"1912 年元旦中華民國臨時政府在南京成立，孫中山被推選為臨時大總統。雙十國慶源自武昌起事，元旦則為民國建立。"},
+{id:"p8Yuan",ch:8,kind:"point",era:"roc1",label:"袁世凱主政",sub:"南北議和→洪憲帝制",
+ note:"袁世凱與臨時政府議和，勸清帝退位換取臨時大總統職位，就職前臨時政府通過《臨時約法》改採內閣制以防其專權。袁將首都遷往北京就職，其後解散國會、廢除《臨時約法》，接受二十一條，最後改國號中華帝國稱帝，因國內外反對而撤銷，不久病逝。"},
+{id:"e8Lin",ch:8,kind:"ex",era:"roc1",ord:1,label:"臨時約法",sub:"內閣制・虛位元首",
+ note:"民國元年由南京參議院通過，原採總統制，為防袁世凱專權改行內閣制，總統為虛位元首，內閣總理負責實際政務。"},
+{id:"e8Song",ch:8,kind:"ex",era:"roc1",ord:2,label:"宋教仁遇刺",sub:"1913・輿論指袁世凱",
+ note:"民國 2 年國民黨贏得國會大選、可望組織內閣，宋教仁卻遭暗殺，輿論多認為袁世凱是主謀。"},
+{id:"e8Er",ch:8,kind:"ex",era:"roc1",ord:3,label:"二次革命",sub:"國民黨討袁失敗",
+ note:"國民黨起兵討伐袁世凱，失敗。此後袁世凱就任正式大總統，解散國會、廢除《臨時約法》。"},
+{id:"e8Er2",ch:8,kind:"ex",era:"roc1",ord:4,label:"二十一條要求",sub:"五九國恥・山東",
+ note:"民國 3 年一次大戰爆發，日本藉口對德宣戰進占山東（德國的勢力範圍）；民國 4 年提出二十一條要求，袁世凱被迫接受大部分，史稱五九國恥。這也是日後五四運動的遠因。"},
+{id:"e8Hong",ch:8,kind:"ex",era:"roc1",ord:5,label:"洪憲帝制",sub:"中華帝國・遭反對撤銷",
+ note:"民國 4 年底改國號為中華帝國，以民國 5 年為洪憲元年；因受國內外反對，被迫撤銷帝制，不久病逝。"},
+{id:"p8Jun",ch:8,kind:"point",era:"roc1",label:"軍閥割據與南北分裂",sub:"護法・廣州政府",
+ note:"袁世凱死後各地將領憑武力據地自立，爭奪北京政府控制權，以武力解決政治糾紛、大小戰禍不斷。民國 6 年段祺瑞掌控北京政府，拒絕恢復《臨時約法》並加入一次大戰；孫中山號召護法，在廣州另立政府，中國陷入南北分裂（民國 6–17 年，北京政府 vs. 廣州政府）。"},
+{id:"p8Xinwen",ch:8,kind:"point",era:"roc1",label:"新文化運動",sub:"民主與科學・白話文",
+ note:"提倡民主與科學，推動白話文運動使思想更易傳播，並引進共產主義（中共於民國 10 年成立）。"},
+{id:"p8Wusi",ch:8,kind:"point",era:"roc1",label:"五四運動",sub:"爭山東權益・各階層覺醒",
+ note:"因巴黎和會將德國在山東的權益轉給日本而爆發，爭取山東權益，帶動學生、工商各階層覺醒，新思潮加速傳播。"},
+{id:"p8Woman",ch:8,kind:"point",era:"roc1",label:"婦女解放與關注兒童",sub:"民初社會變遷",
+ note:"延續晚清的婦女解放，民初進一步推動女權，並開始關注兒童議題。"},
+
+{id:"p9Pre",ch:9,kind:"point",era:"roc2",label:"北伐前的準備",sub:"聯俄容共・黃埔軍校",
+ note:"孫中山採聯俄容共政策、建立黃埔軍校培養軍事幹部，並成立廣州國民政府，為北伐奠定基礎。"},
+{id:"p9Bei",ch:9,kind:"point",era:"roc2",label:"北伐統一",sub:"民15–17・討伐軍閥",
+ note:"目的＝討伐軍閥、完成統一；阻力＝蔣中正清黨造成國共決裂；完成＝張學良歸順，結束南北分裂。"},
+{id:"e9Qing",ch:9,kind:"ex",era:"roc2",ord:1,label:"清黨",sub:"1927・國共決裂",
+ note:"北伐期間蔣中正發動清黨，國共決裂，成為北伐的阻力。"},
+{id:"e9Zhang",ch:9,kind:"ex",era:"roc2",ord:2,label:"張學良歸順",sub:"1928・結束分裂",
+ note:"張學良宣布歸順國民政府，結束南北分裂，北伐完成。"},
+{id:"p9Ten",ch:9,kind:"point",era:"roc2",label:"十年建設",sub:"民17–26・訓政",
+ note:"體制＝實施訓政，國民黨以黨治國；財政＝收回關稅自主權、廢兩改元、發行法幣；對內先安內（剿共，迫使中共展開長征）、對外後攘外（因應日本侵略）。"},
+{id:"e9Fa",ch:9,kind:"ex",era:"roc2",ord:1,label:"廢兩改元・法幣",sub:"財政統一",
+ note:"廢除銀兩改用銀元，並發行法幣，統一全國貨幣。中國貨幣演變的最後一階段。"},
+{id:"e9Jiao",ch:9,kind:"ex",era:"roc2",ord:2,label:"剿共與長征",sub:"先安內後攘外",
+ note:"國民政府採「先安內後攘外」政策，對中共進行圍剿，中共因而展開長征。"},
+{id:"p9Jiu",ch:9,kind:"point",era:"roc2",label:"九一八事變",sub:"1931・東北淪陷",
+ note:"經濟大恐慌刺激下 1930 年代日本軍國主義抬頭。九一八事變後東北淪陷，日本扶植清廢帝溥儀成立滿洲國。"},
+{id:"e9Man",ch:9,kind:"ex",era:"roc2",label:"滿洲國",sub:"1932・日本扶植溥儀",
+ note:"日本於東北扶植清廢帝溥儀成立滿洲國，作為其侵華的據點。"},
+{id:"p9Xian",ch:9,kind:"point",era:"roc2",label:"西安事變",sub:"1936・結束剿共",
+ note:"西安事變迫使國民政府結束剿共，中共轉危為安，國共形成第二次合作、共同抗日，是抗戰前的重要轉折。"},
+{id:"p9Qi",ch:9,kind:"point",era:"roc3",label:"七七事變與前期戰況",sub:"民26–30",
+ note:"七七事變引爆全面戰火；日軍進攻上海，政府遷都重慶，並發生南京大屠殺。"},
+{id:"e9Chong",ch:9,kind:"ex",era:"roc3",ord:1,label:"遷都重慶",sub:"持久抗戰",
+ note:"日軍進攻上海後，國民政府將首都遷往重慶，以爭取戰略縱深、進行持久抗戰。"},
+{id:"e9Nan",ch:9,kind:"ex",era:"roc3",ord:2,label:"南京大屠殺",sub:"1937",
+ note:"日軍攻陷南京後對軍民進行大規模屠殺。"},
+{id:"p9Zhen",ch:9,kind:"point",era:"roc3",label:"珍珠港事變與後期戰況",sub:"民30–34",
+ note:"轉捩點＝珍珠港事變使美國參戰，中國與盟國並肩作戰，歐亞戰場合流。外交上英美等放棄在華特權，並召開開羅會議、雅爾達會議。結束＝美國投擲原子彈後日本無條件投降。"},
+{id:"e9Kai",ch:9,kind:"ex",era:"roc3",ord:1,label:"開羅會議",sub:"戰後領土安排",
+ note:"中美英三國領袖會商戰後對日處置與領土安排。"},
+{id:"e9Ya",ch:9,kind:"ex",era:"roc3",ord:2,label:"雅爾達會議",sub:"戰後國際秩序",
+ note:"盟國領袖會商戰後國際秩序安排。"},
+{id:"e9Yuan",ch:9,kind:"ex",era:"roc3",ord:3,label:"原子彈與日本投降",sub:"1945",
+ note:"美國投擲原子彈後，日本無條件投降，第二次世界大戰結束。"},
+{id:"y61",ch:10,kind:"time",era:"civil",y2:1946,label:"民35（1946）國共內戰",sub:"爭奪日軍占領區",
+ note:"中日戰爭期間中共趁機發展勢力，戰後獲蘇聯援助實力大增。日本投降後國、共為爭奪日軍占領區衝突不斷，美國派人調停失敗，內戰爆發。"},
+{id:"y62",ch:10,kind:"time",era:"civil",y2:1947,label:"民36（1947）行憲",sub:"中華民國憲法施行",
+ note:"民國 36 年頒布並施行《中華民國憲法》；民國 37 年國民政府改制為中華民國政府，並頒布《動員戡亂時期臨時條款》，凍結憲法對總統權力的限制。"},
+{id:"y63",ch:10,kind:"time",era:"prc1",y2:1949,label:"民38（1949）中共建政・政府遷臺",sub:"10月1日中華人民共和國成立",
+ note:"1949 年 10 月 1 日中華人民共和國成立、定都北京，毛澤東擔任最高領導人，採中國共產黨一黨專政。同年底中華民國政府遷臺。"},
+{id:"y64",ch:10,kind:"time",era:"prc1",y2:1950,label:"1950 韓戰",sub:"抗美援朝・臺灣轉危為安",
+ note:"1950–1953 年。二次大戰後朝鮮半島以北緯 38 度線分裂為北韓、南韓。北韓在蘇聯支持下入侵南韓，以美國為首的聯合國部隊出兵援助南韓，中共派志願軍「抗美援朝」。1953 年協議停戰、劃定停戰線對峙至今。因美國巡防臺灣海峽並提供美援，臺灣局勢轉危為安。"},
+{id:"y65",ch:10,kind:"time",era:"prc1",y2:1958,label:"1958 大躍進運動",sub:"超英趕美→大饑荒",
+ note:"毛澤東希望快速讓農、工業產量「超英趕美」。農業建「人民公社」開辦公共食堂、集體生產物資平分；工業號召「全民大煉鋼」。結果農民生產意願低落、糧產下降、各地虛報產量的「浮誇」風，煉出一堆廢鐵、農田荒蕪，引發大饑荒導致數千萬人死亡。"},
+{id:"y66",ch:10,kind:"time",era:"prc1",y2:1961,label:"1961 越戰美國出兵",sub:"北緯17度・南北越",
+ note:"1954 年越南脫離法國殖民，以北緯 17 度為界分裂為北越（共產，蘇聯與中共援助）與南越（民主）。北越入侵南越，1961 年美國出兵協助南越使戰爭規模擴大；美國國內反戰聲浪高漲，1973 年撤軍，1975 年北越占領南越（西貢），越南統一成為共產國家。"},
+{id:"y67",ch:10,kind:"time",era:"prc1",y2:1966,label:"1966 文化大革命",sub:"紅衛兵・十年浩劫",
+ note:"大躍進失敗後毛澤東為奪回權力進行政治鬥爭，口號「革命無罪，造反有理」。利用青年學生組成紅衛兵批鬥官員、知識分子與師長；號召「破四舊，立四新」破壞文物；塑造個人崇拜（《毛語錄》）。1976 年毛澤東去世後結束，被視為十年浩劫。"},
+{id:"y68",ch:10,kind:"time",era:"prc1",y2:1969,label:"1969 中蘇邊界衝突",sub:"珍寶島",
+ note:"中、蘇因東北邊界珍寶島的歸屬問題爆發軍事衝突，關係降至冰點，此後兩國在邊界駐軍加以管理。"},
+{id:"y69",ch:10,kind:"time",era:"prc2",y2:1978,label:"1978 改革開放",sub:"鄧小平・經濟特區",
+ note:"鄧小平為改善文革造成的經濟停滯，在維持共產黨專政的前提下開放自由貿易，於沿海設立經濟特區（深圳、珠海、汕頭、廈門、海南）吸引外商投資。中國經濟快速成長，但城鄉發展失衡、貧富差距擴大。"},
+{id:"y70",ch:10,kind:"time",era:"prc2",y2:1979,label:"1979 中美建交",sub:"聯美制蘇",
+ note:"1970 年代毛澤東希望改善中美關係、美國希望拉攏中共制衡蘇聯，雙方關係開始正常化，並於 1979 年建交。"},
+{id:"y71",ch:10,kind:"time",era:"prc2",y2:1989,label:"1989 六四天安門事件",sub:"要求政治改革→鎮壓",
+ note:"改革開放下人民教育程度提升，知識分子追求民主。1989 年 4 月改革派官員胡耀邦逝世引發悼念集會，學生聚集北京天安門廣場要求政治改革；6 月 4 日中共派軍隊鎮壓造成許多傷亡。中國遭西方國家經濟制裁，經濟發展短暫停滯。"},
+{id:"y72",ch:10,kind:"time",era:"prc2",y2:1997,label:"1997 香港回歸",sub:"1999 澳門・特別行政區",
+ note:"中國與英國、葡萄牙交涉取回香港（1997 年自英國）、澳門（1999 年自葡萄牙）主權，回歸後設立特別行政區加以管理。"},
+
+{id:"m10Prc",ch:10,kind:"theme",era:"prc1",label:"中共建政與早期發展",sub:"土改・大躍進・文革",
+ note:"國共內戰後中共建政，以土地改革、消滅私營、思想改造鞏固政權；大躍進追求超英趕美卻造成大饑荒；文化大革命為奪權鬥爭，成為十年浩劫。"},
+{id:"m10Open",ch:10,kind:"theme",era:"prc2",label:"改革開放與當代中國",sub:"經濟開放・政治保守",
+ note:"鄧小平推動改革開放，設經濟特區、經濟快速成長，但維持共黨專政；六四天安門事件遭西方制裁。後續取回港澳主權、加入 WTO、主辦北京奧運，仍面臨領土爭議、貧富差距、人權等挑戰。"},
+{id:"m10Cold",ch:10,kind:"theme",era:"prc1",label:"冷戰下的東亞局勢",sub:"美蘇對峙・區域衝突",
+ note:"二次大戰後形成以美國為首的民主陣營與以蘇聯為首的共產陣營，相互對峙常引發區域衝突但避免全面戰爭。東亞的具體衝突為韓戰與越戰，並牽動中美蘇三角關係。"},
+{id:"m10Org",ch:10,kind:"theme",era:"prc2",label:"東南亞國際組織",sub:"反共→區域統合",
+ note:"東南亞公約組織（1955，軍事反共，1977 解散）→ 東南亞國家協會（1967，區域統合，冷戰後轉向經貿合作）。東協是我國重要進出口市場。"},
+
+{id:"p10Civil",ch:10,kind:"point",era:"civil",label:"國共內戰",sub:"美國調停失敗・政府遷臺",
+ note:"導火線＝日本投降後國共爭奪日軍占領區。美國調停失敗，內戰爆發。後期因官員貪汙腐敗、未能解決通貨膨脹，民怨四起，局勢轉而有利中共；中華民國政府軍隊節節敗退，民國 38 年底政府遷臺。"},
+{id:"e10Con",ch:10,kind:"ex",era:"civil",ord:1,label:"中華民國憲法・動員戡亂",sub:"民36行憲・民37臨時條款",
+ note:"民國 36 年頒布並施行《中華民國憲法》；民國 37 年頒布《動員戡亂時期臨時條款》，凍結憲法對總統權力的限制。民國 80 年終止動員戡亂。"},
+{id:"p10Found",ch:10,kind:"point",era:"prc1",label:"中共建政與鞏固政權",sub:"土改・消滅私營・思想改造",
+ note:"1949 年建國、定都北京，毛澤東一黨專政。鞏固政權三手段：①土地改革－沒收地主土地重新分配給貧農，鬥清地主 ②消滅私營－民間工商企業收歸國有 ③思想改造－控制知識分子言論思想、清除反對勢力。中共早期在華北農村發展勢力，透過群眾運動批鬥地主、均分土地獲得農民支持。"},
+{id:"p10Leap",ch:10,kind:"point",era:"prc1",label:"大躍進運動",sub:"人民公社・全民大煉鋼",
+ note:"1958 年起追求「超英趕美」。農業建人民公社、開公共食堂、集體生產物資平分；工業全民大煉鋼、各地建土高爐。結果生產意願低落、浮誇風、煉出廢鐵、農田荒蕪，引發大饑荒數千萬人死亡。"},
+{id:"p10Cr",ch:10,kind:"point",era:"prc1",label:"文化大革命",sub:"1966–1976・革命無罪造反有理",
+ note:"背景＝大躍進失敗後毛澤東為奪回權力。作法＝紅衛兵批鬥、破四舊立四新、個人崇拜（毛語錄）。國內影響＝破壞傳統文物文化、社會動盪、經濟衰退、教育停頓、道德扭曲，是為十年浩劫；國際影響＝推廣共產革命，助長歐美學生運動（1968 法國學運）。"},
+{id:"e10Red",ch:10,kind:"ex",era:"prc1",ord:1,label:"紅衛兵・破四舊立四新",sub:"批鬥・破壞文物",
+ note:"利用青年學生組成紅衛兵批鬥官員、知識分子與師長。破四舊＝破除傳統思想、文化、風俗、習慣；立四新＝樹立符合共產主義價值觀的思想、文化、風俗、習慣。"},
+{id:"p10Deng",ch:10,kind:"point",era:"prc2",label:"改革開放",sub:"鄧小平・經濟特區",
+ note:"1978 年鄧小平為改善文革造成的經濟停滯，在維持共產黨專政的前提下開放自由貿易，沿海設經濟特區（深圳、珠海、汕頭、廈門、海南）吸引外商投資。影響＝經濟快速成長；衝擊＝城鄉發展失衡、貧富差距擴大。"},
+{id:"e10Sez",ch:10,kind:"ex",era:"prc2",ord:1,label:"經濟特區",sub:"深圳・珠海・汕頭・廈門・海南",
+ note:"沿海設立以吸引外商投資，深圳最具代表性。鄰近的香港、澳門回歸後則設為特別行政區。"},
+{id:"p10Tian",ch:10,kind:"point",era:"prc2",label:"六四天安門事件",sub:"1989・要求政治改革",
+ note:"改革開放下教育程度提升，知識分子追求民主。1989 年學生聚集天安門廣場要求政治改革，6 月 4 日中共派軍隊鎮壓造成許多傷亡，中國遭西方國家經濟制裁、經濟發展短暫停滯。"},
+{id:"e10Back",ch:10,kind:"ex",era:"prc2",ord:2,label:"港澳回歸・加入WTO",sub:"特別行政區・國際參與",
+ note:"與英國、葡萄牙交涉取回香港（1997）、澳門（1999）主權，設特別行政區管理；並積極參與國際事務，如加入 WTO、主辦北京奧運。挑戰＝領土爭議、貧富差距、沿海與內陸發展不均、人權問題。"},
+{id:"p10War",ch:10,kind:"point",era:"prc1",label:"韓戰",sub:"1950–1953・抗美援朝",
+ note:"朝鮮半島以北緯 38 度線分裂。北韓在蘇聯支持下入侵南韓，以美國為首的聯合國部隊援助南韓，中共派志願軍抗美援朝。1953 年停戰、南北韓對峙至今。影響臺灣：美國巡防臺灣海峽、提供美援，臺灣局勢轉危為安。"},
+{id:"p10Viet",ch:10,kind:"point",era:"prc1",label:"越戰",sub:"1961–1975・北緯17度",
+ note:"1954 年越南脫離法國殖民後以北緯 17 度分裂為北越（共產）南越（民主）。北越入侵南越，1961 年美國出兵，戰爭擴大；美國反戰聲浪高漲，1973 年撤軍；1975 年北越占領西貢，越南統一成為共產國家。"},
+{id:"p10Tri",ch:10,kind:"point",era:"prc1",label:"中美蘇三角關係",sub:"友好→交惡→聯美制蘇→正常化",
+ note:"1950 年代初中蘇友好（蘇聯提供資金技術人才）→ 1950 年代末起中蘇交惡（毛澤東認為蘇聯企圖控制中國內政外交）→ 1969 年珍寶島邊界衝突關係降至冰點 → 1970 年代中美聯合制蘇，1979 年建交 → 1980 年代後鄧小平推動改革開放，中蘇恢復正常往來。"},
+{id:"p10Seato",ch:10,kind:"point",era:"prc1",label:"東南亞公約組織",sub:"1955・軍事反共・1977解散",
+ note:"1954 年南北越分治後，美國為反制共產勢力在東南亞擴張，聯合英、美成立（SEATO）。目的＝透過軍事聯盟將東南亞納入亞太圍堵體系。成員共 8 個，泰國、菲律賓是其中唯二的東南亞國家。因意見與利益分歧，1977 年解散。美國另與未加入的東亞國家簽約，如與我國簽《中美共同防禦條約》。"},
+{id:"p10Asean",ch:10,kind:"point",era:"prc2",label:"東南亞國家協會",sub:"1967・區域統合",
+ note:"擺脫殖民獨立的東南亞各國為加強合作、維護區域政治社會穩定而成立。創始國＝印尼、泰國、新加坡、菲律賓、馬來西亞；目前共 11 個會員國。冷戰後轉型注重經貿合作與互惠，吸引各國投資並與其他經濟體合作（RCEP）。東協地區是我國重要進出口市場。"},
+{id:"y42a",ch:8,kind:"time",era:"roc1",y2:1905,label:"1905 同盟會",sub:"日本東京・結合革命團體",
+ note:"孫中山 1894 年受甲午戰敗刺激，在夏威夷檀香山成立興中會；1905 年在日本東京結合其他革命團體成立同盟會。"},
+{id:"y51a",ch:9,kind:"time",era:"roc2",y2:1923,label:"民12（1923）聯俄容共",sub:"第一次國共合作",
+ note:"孫中山為對抗軍閥、效法蘇聯革命成功經驗，採聯俄容共：中共黨員以個人身分加入國民黨（造成「黨中有黨」），並在廣州黃埔成立陸軍軍官學校，蔣中正任校長。"},
+{id:"y59a",ch:9,kind:"time",era:"roc3",y2:1943,label:"民32（1943）平等新約・開羅會議",sub:"廢除不平等條約",
+ note:"民國 32 年 1 月英美等國與中國簽訂平等新約，放棄在華特權，解除中國百年來不平等條約的束縛。同年年底中、美、英三國領袖（蔣中正、羅斯福、邱吉爾）在埃及開羅會議，聲明日本應將東北、臺灣、澎湖歸還中華民國。"},
+{id:"y68a",ch:10,kind:"time",era:"prc1",y2:1972,label:"1972 尼克森訪中",sub:"上海公報・一個中國政策",
+ note:"美國國家安全顧問季辛吉牽線，1972 年美國總統尼克森與毛澤東在北京會談，雙方簽署《上海公報》，美國表示理解「一個中國政策」，中美關係開始緩解。"},
+
+{id:"e8Chen",ch:8,kind:"ex",era:"roc1",ord:1,label:"陳獨秀・新青年",sub:"民4創刊・運動序幕",
+ note:"民國 4 年陳獨秀主編《青年雜誌》（後改名《新青年》）創刊，介紹西方思想、批判傳統文化，揭開新文化運動序幕。主張：要擁護德先生，便不得不反對孔教、禮法、貞節、舊倫理、舊政治。"},
+{id:"e8Cai",ch:8,kind:"ex",era:"roc1",ord:2,label:"蔡元培・北京大學",sub:"自由學風・運動重鎮",
+ note:"民國 6 年蔡元培擔任北京大學校長，延聘胡適、陳獨秀等人任教，建立學術自由與兼容並蓄的學風，北大成為新文化運動的重鎮。北大前身是戊戌變法設立的京師大學堂。"},
+{id:"e8Hu",ch:8,kind:"ex",era:"roc1",ord:3,label:"胡適・文學改良芻議",sub:"白話文八事",
+ note:"民國 6 年胡適發表〈文學改良芻議〉，打響白話文變革第一槍，主張八事：不用典、不用陳腔濫調、不講對仗、不避俗字俗語、須講求文法、不作無病呻吟、不模仿古人、須言之有物。"},
+{id:"e8Lu",ch:8,kind:"ex",era:"roc1",ord:4,label:"魯迅・狂人日記",sub:"首篇白話文小說",
+ note:"魯迅發表中國第一篇白話文小說《狂人日記》，並使用新式標點符號，被視為白話文創作的典範。他也注重兒童的自由與意志，把兒童視為一個完整的「人」看待。"},
+{id:"e8Paris",ch:8,kind:"ex",era:"roc1",ord:5,label:"巴黎和會",sub:"山東權益轉交日本",
+ note:"民國 8 年中國以第一次世界大戰戰勝國身分參加巴黎和會，提出收回山東權益，和會卻決議將德國在山東的權益讓與日本（日美事先達成協議），消息傳回引爆五四運動。"},
+
+{id:"e9Huang",ch:9,kind:"ex",era:"roc2",ord:1,label:"黃埔軍校",sub:"1924廣州・蔣中正任校長",
+ note:"民國 13 年蘇聯協助孫中山在廣州黃埔創辦陸軍軍官學校，蔣中正出任校長，為北伐培養軍事幹部。"},
+{id:"e9Ning",ch:9,kind:"ex",era:"roc2",ord:2,label:"寧漢分裂與復合",
+ sub:"南京反共・武漢分共",
+ note:"民國 16 年國民政府遷武漢後遭親共人士把持，蔣中正在上海清黨、以武力掃除中共分子，並在南京（又名江寧）另組國民政府，史稱寧漢分裂；武漢政府隨後結束與共黨合作（武漢分共），併入南京政府，是為寧漢復合。"},
+{id:"e9San",ch:9,kind:"ex",era:"roc2",ord:3,label:"建國三階段",sub:"軍政→訓政→憲政",
+ note:"依孫中山建國理念：軍政（《中華民國臨時約法》，武力打倒軍閥，至民國 17 年北伐完成）→ 訓政（《中華民國訓政時期約法》，以黨治國、訓練人民參政，至民國 36 年公布憲法）→ 憲政（《中華民國憲法》，依憲治國）。"},
+{id:"e9Song",ch:9,kind:"ex",era:"roc3",ord:4,label:"淞滬會戰",sub:"1937.8・粉碎三月亡華",
+ note:"民國 26 年 8 月 13 日日本進攻上海企圖速戰速決，中國採「以空間換取時間」力抗三個月，粉碎日本「三月亡華」的美夢，隨後國民政府遷都重慶。"},
+{id:"e9Ping",ch:9,kind:"ex",era:"roc3",ord:5,label:"平等新約",sub:"1943・廢除不平等條約",
+ note:"民國 32 年英美等國與中國簽訂平等新約，放棄在華特權，解除中國自鴉片戰爭以來百年不平等條約的束縛。"},
+{id:"e9Mar",ch:10,kind:"ex",era:"civil",ord:1,label:"馬歇爾調停",sub:"美國主持・失敗",
+ note:"民國 35 年美國派馬歇爾來華調停國共衝突，雙方在重慶談判未能達成共識，調停失敗，全面內戰爆發。"},
+{id:"e9Xian2",ch:10,kind:"ex",era:"civil",ord:2,label:"行憲與動員戡亂",sub:"民36行憲・民37臨時條款",
+ note:"民國 36 年 12 月 25 日正式實行《中華民國憲法》；民國 37 年國民大會選出行憲後第一任總統蔣中正、副總統李宗仁，同年公布《動員戡亂時期臨時條款》，限制部分憲法條文、提高總統權力，憲政難以落實。民國 80 年終止動員戡亂。"},
+
+{id:"e10Gang",ch:10,kind:"ex",era:"prc1",ord:2,label:"四人幫",sub:"江青・1976受審",
+ note:"1976 年毛澤東死後，以江青為首的「四人幫」失勢受審，文化大革命落幕。"},
+{id:"e10Nixon",ch:10,kind:"ex",era:"prc1",ord:3,label:"上海公報・建交公報",sub:"1972訪中・1979建交",
+ note:"1972 年尼克森訪中與毛澤東北京會談，簽署《上海公報》，美國理解「一個中國政策」；1979 年中華人民共和國與美國建交、簽署《建交公報》，同時美國與中華民國斷交、廢止《中美共同防禦條約》。"},
+{id:"e10Zhen",ch:10,kind:"ex",era:"prc1",ord:4,label:"珍寶島事件",sub:"1969・中蘇邊界武裝衝突",
+ note:"1969 年中蘇兩國因東北邊界珍寶島的歸屬問題發生武裝衝突，兩國關係降至冰點，此後在邊界駐軍管理。"},
+{id:"e10Gor",ch:10,kind:"ex",era:"prc2",ord:5,label:"戈巴契夫訪中",sub:"1989・中蘇回溫",
+ note:"1980 年代鄧小平改革開放後希望改善與蘇聯的緊張關係，1989 年蘇聯領導人戈巴契夫訪中，兩國恢復正常交往。"},
+{id:"p10Now",ch:10,kind:"point",era:"prc2",label:"當代中國的領導人與挑戰",sub:"江澤民→胡錦濤→習近平",
+ note:"江澤民（1993–2003，港澳回歸、2001 加入 WTO）→ 胡錦濤（2003–2013，2008 北京奧運、2010 上海世博）→ 習近平（2013–，2013 推動一帶一路、修法延任）。路線＝維持保守的威權統治與開放的經濟政策。挑戰＝人權不彰、領土爭議、貧富不均與沿海內陸失衡、出生率下降人口老化。越南、北韓等國也仿效中國複製經濟特區作法。"},
+{id:"p10Cross",ch:10,kind:"point",era:"prc2",label:"兩岸關係三階段",sub:"武力→政治→交流",
+ note:"武力對峙（1949–1979）＝古寧頭之役、八二三炮戰；政治對峙（1979–1987）＝中共一國兩制、三通四流 vs 我方三不政策、三民主義統一中國；兩岸交流（1987–）＝開放大陸探親、辜汪會談、小三通、大三通、馬習會。"},
+{id:"e10Seato2",ch:10,kind:"ex",era:"prc1",ord:6,label:"亞太圍堵體系",sub:"美日安保・中美共同防禦",
+ note:"美國協防西太平洋所建的條約網：1951《美日安保條約》、1951《美菲共同防禦條約》、1953《美韓共同防禦條約》、1954《中美共同防禦條約》（臺灣）、1954《美澳紐安全條約》，另創建東南亞公約組織。中華民國因部分會員國（英法等）反對而無法加入東約組織。"}
+];
+const E = [
+/* ---------- 單元 5 ---------- */
+["m5Feng","p5Shang","封建初建"],
+["m5Feng","p5Zhou","封建完備"],
+["m5Feng","p5East","封建瓦解"],
+["m5Feng","p5Qin","郡縣確立"],
+["p5Zhou","e5Zong","維繫①"],
+["p5Zhou","e5Li","維繫②"],
+["p5Zhou","e5Class","社會階級"],
+["p5East","e5Shang2","變法代表・富國強兵",0,1],
+["p5East","e5Bu","用人唯才"],
+["p5East","e5Si","知識普及"],
+["e5Shang2","e5Hu","編列戶籍"],
+["p5Qin","e5Huang","①皇帝制度"],
+["p5Qin","e5Jun","②廢封建行郡縣→中央集權",0,1],
+["p5Qin","e5Tong","③統一文物"],
+["p5Qin","e5QinFall","濫用民力"],
+["y01","p5Shang","",1],
+["y02","p5Zhou","",1],
+["y03","p5East","王室東遷",0,1],
+["y04","e5Shang2","",1],
+["y05","p5Qin","",1],
+["e5Shang2","p5Qin","奠定統一基礎",0,1],
+
+["m5Xuan","p5Cha","漢"],
+["m5Xuan","p5Jiu","曹魏"],
+["m5Xuan","p5Ke","隋唐～清末"],
+["p5Cha","e5Shi","經學傳家、累世當官",0,1],
+["p5Jiu","e5Shang3","弊端"],
+["y07","p5Cha","",1],
+["y09","p5Jiu","",1],
+["y12","p5Ke","",1],
+["e5Shi","p5Jiu","重家世",0,1],
+["p5Jiu","p5Ke","為抑制世族",0,1],
+["e5Bu","p5Cha","用人唯才的延續",1],
+
+["m5Min","p5Xiong","秦漢"],
+["m5Min","p5Yong","魏晉南北朝"],
+["m5Min","p5Bei","北魏漢化"],
+["m5Min","p5Tian","隋唐"],
+["p5Xiong","e5Zhang","經營西域"],
+["e5Zhang","e5Silk","開通絲路",0,1],
+["p5Tian","e5Hu2","胡風盛行"],
+["y06","e5Zhang","",1],
+["y10","p5Yong","",1],
+["y11","p5Bei","",1],
+["y13","p5Tian","",1],
+["p5Yong","p5Bei","胡人建國後求融合",0,1],
+
+["m5Wen","p5Fo","外來宗教"],
+["m5Wen","e5Yi","伊斯蘭教"],
+["m5Wen","p5Dong","唐文化外傳"],
+["p5Fo","e5Ku","石窟藝術"],
+["p5Fo","e5Xuan2","中國化"],
+["p5Dong","e5Xin","新羅"],
+["p5Dong","e5Ri","日本"],
+["p5Dong","e5Tubo","吐蕃"],
+["p5Dong","e5Zhi","大食"],
+["y08","p5Fo","",1],
+["y14","e5Tubo","",1],
+["y15","e5Zhi","",1],
+["e5Silk","p5Fo","佛教東傳",0,1],
+["p5Yong","p5Fo","戰亂→精神寄託",0,1],
+["p5Ke","e5Ri","律令制度外傳",1],
+
+/* ---------- 單元 6 ---------- */
+["m6Liao","p6Qidan","契丹"],
+["m6Liao","p6Bei","北宋"],
+["m6Liao","p6Jin","女真"],
+["m6Liao","p6Nan","南宋"],
+["p6Qidan","e6Yan","取得"],
+["p6Bei","e6Chan","軍力貧弱→議和",0,1],
+["p6Jin","e6Jing","轉攻北宋",0,1],
+["y16","p6Qidan","唐亡後崛起",0,1],
+["y17","p6Qidan","",1],
+["y18","p6Bei","",1],
+["y19","e6Chan","",1],
+["y20","e6Jing","",1],
+["e6Yan","p6Bei","北方屏障盡失",0,1],
+["p6Bei","p6Jin","聯金滅遼",0,1],
+["e6Jing","p6Nan","宋室南遷",0,1],
+
+["m6Yuan","p6Meng","建國與西征"],
+["m6Yuan","p6YuanD","建元統一"],
+["p6Meng","e6Xi","三次西征→橫跨歐亞",0,1],
+["p6YuanD","e6Zhong","統治政策"],
+["y21","p6Meng","",1],
+["y22","e6Xi","",1],
+["y23","p6YuanD","",1],
+["p6Meng","p6Nan","聯南宋滅金",1],
+["p6YuanD","p6Nan","滅南宋",0,1],
+
+["m6Ming","p6MingJ","明的建立"],
+["m6Ming","e6Qian","遷都防蒙古"],
+["m6Ming","e6Liu","明的滅亡"],
+["m6Ming","p6Qing","清的入關與盛世"],
+["y24","p6MingJ","",1],
+["y27","p6Qing","女真建大清",1],
+["y28","e6Liu","",1],
+["p6YuanD","p6MingJ","元末民變→驅逐蒙古",0,1],
+["e6Liu","p6Qing","明亡→清兵入關",0,1],
+
+["m6Eco","p6Nong","農業"],
+["m6Eco","p6Shi","國際貿易"],
+["m6Eco","p6Li","學術"],
+["m6Eco","p6San","科技"],
+["p6Shi","e6Fang","國內商業"],
+["p6Shi","e6Qing2","汴京榮景"],
+["p6Shi","e6Zhi2","貨幣"],
+["p6Nong","e6Fang","人口成長→城市繁盛",0,1],
+["e6Xi","p6Shi","打通東西陸路",0,1],
+["p6San","e6Xi","蒙古西征西傳",1],
+
+["m6Trade","p6Chao","朝貢體制"],
+["m6Trade","p6Hai","海禁政策"],
+["m6Trade","p6Yin","全球網絡"],
+["m6Trade","e6Zhen","專業市鎮"],
+["p6Chao","e6Zheng","鄭和下西洋→朝貢顛峰",0,1],
+["y25","e6Zheng","",1],
+["p6Hai","p6Yin","走私→海商轉向殖民者",0,1],
+["p6Yin","e6Zhen","瓷器外銷",1],
+
+["m6West","p6Li2","耶穌會東來"],
+["m6West","e6Suo","日本鎖國"],
+["p6Li2","e6Ji","西學輸入"],
+["p6Li2","e6Hot","中學西傳"],
+["p6Li2","e6Rite","爭議"],
+["y26","p6Li2","",1],
+["y29","e6Rite","雍正禁教",1],
+["p6Yin","p6Li2","新航路帶來傳教士",0,1],
+
+/* ---------- 單元 7 ---------- */
+["m7Chong","p7Guang","通商限制"],
+["m7Chong","p7Opium","鴉片戰爭"],
+["m7Chong","p7Ying","英法聯軍"],
+["m7Chong","p7Hei","衝擊日本"],
+["p7Opium","e7Nan","戰敗簽約",0,1],
+["p7Opium","e7Priv","續約特權"],
+["y30","p7Guang","",1],
+["y31","p7Opium","",1],
+["y32","e7Nan","",1],
+["y33","p7Hei","",1],
+["y34","p7Ying","",1],
+["p6Hai","p7Guang","海禁的延續",1],
+["p7Guang","p7Opium","貿易衝突升高",0,1],
+["e7Nan","e7Priv","續約",0,1],
+["p7Ying","p7Ziqiang","見識船堅炮利",0,1],
+["p7Hei","p7Meiji","被迫開國→維新",0,1],
+
+["m7Reform","p7Ziqiang","器物"],
+["m7Reform","p7Wu","制度"],
+["m7Reform","p7Geng","新政"],
+["m7Reform","p7Lixian","立憲"],
+["p7Ziqiang","e7Zong","外交"],
+["p7Ziqiang","e7Bei","軍事"],
+["p7Wu","e7Jing","僅存"],
+["p7Ba","e7Xin","簽辛丑和約",0,1],
+["y35","p7Ziqiang","",1],
+["y36","p7Meiji","",1],
+["y37","p7Ziqiang","清法戰爭期間",1],
+["y38","p7Jia","",1],
+["y39","p7Wu","",1],
+["y40","p7Ba","",1],
+["y41","p7Geng","",1],
+["y42","p7RiE","",1],
+["y43","p7Lixian","",1],
+["y44","p7Lixian","皇族內閣",1],
+["p7Meiji","p7Jia","向外擴張",0,1],
+["p7Jia","e7Ma","戰敗簽約",0,1],
+["e7Ma","e7Gua","列強瓜分",0,1],
+["p7Jia","p7Wu","刺激制度改革",0,1],
+["p7Ziqiang","p7Jia","甲午戰敗證明成效有限",0,1],
+["e7Bei","p7Jia","黃海海戰全軍覆沒",1],
+["p7Ba","p7Geng","刺激新政",0,1],
+["p7Geng","e7Jing","廢科舉→新式教育",1],
+["p7RiE","p7Lixian","立憲勝專制",0,1],
+["p7Lixian","p8Xin","皇族內閣→轉支持革命",0,1],
+
+["m7Soc","p7City","城市"],
+["m7Soc","e7Media","媒體"],
+["m7Soc","p7Woman","婦女"],
+["e7Priv","p7City","租界→西方文明窗口",0,1],
+["e7Media","p7Woman","新思潮傳播",0,1],
+["p7Woman","p8Woman","延續到民初",1],
+
+/* ---------- 單元 8 ---------- */
+["m8Found","p8Xin","辛亥革命"],
+["m8Found","e8Found","民國建立"],
+["m8Yuan","p8Yuan","袁世凱"],
+["m8Yuan","p8Jun","軍閥"],
+["p8Yuan","e8Lin","制度制衡"],
+["p8Yuan","e8Song","二次革命起因"],
+["p8Yuan","e8Er","討袁"],
+["p8Yuan","e8Er2","外交屈辱"],
+["p8Yuan","e8Hong","稱帝"],
+["y44","p8Xin","武昌起事",1],
+["y45","e8Found","",1],
+["y46","e8Er","",1],
+["y47","e8Er2","",1],
+["y48","e8Hong","",1],
+["y49","p8Jun","南北分裂",1],
+["p8Xin","e8Found","南方各省獨立",0,1],
+["e8Found","p8Yuan","南北議和",0,1],
+["e8Song","e8Er","輿論指袁為主謀",0,1],
+["e8Er","e8Hong","擴權→稱帝",0,1],
+["e8Hong","p8Jun","袁死後割據",0,1],
+
+["m8New","p8Xinwen","新文化運動"],
+["m8New","p8Wusi","五四運動"],
+["m8New","p8Woman","社會變遷"],
+["y47","p8Xinwen","",1],
+["y50","p8Wusi","",1],
+["y51","p8Xinwen","引進共產主義",1],
+["e8Er2","p8Wusi","山東權益",0,1],
+["p8Xinwen","p8Wusi","思想啟蒙",0,1],
+
+/* ---------- 單元 9 ---------- */
+["m9Bei","p9Pre","北伐前"],
+["m9Bei","p9Bei","北伐統一"],
+["m9Bei","p9Ten","十年建設"],
+["p9Bei","e9Qing","阻力"],
+["p9Bei","e9Zhang","完成"],
+["p9Ten","e9Fa","財政"],
+["p9Ten","e9Jiao","先安內"],
+["y52","p9Bei","",1],
+["y53","e9Qing","",1],
+["y54","e9Zhang","",1],
+["p8Jun","p9Bei","討伐軍閥",0,1],
+["p9Pre","p9Bei","黃埔軍校為基礎",0,1],
+["e9Zhang","p9Ten","統一後推動建設",0,1],
+["e9Jiao","p9Xian","剿共→西安事變",0,1],
+
+["m9War","p9Jiu","日本擴張"],
+["m9War","p9Xian","轉折"],
+["m9War","p9Qi","前期戰況"],
+["m9War","p9Zhen","後期戰況"],
+["p9Jiu","e9Man","東北淪陷→扶植傀儡",0,1],
+["p9Qi","e9Chong","遷都"],
+["p9Qi","e9Nan","暴行"],
+["p9Zhen","e9Kai","外交"],
+["p9Zhen","e9Ya","外交"],
+["p9Zhen","e9Yuan","美國參戰→日本投降",0,1],
+["y55","p9Jiu","",1],
+["y56","e9Man","",1],
+["y57","p9Xian","",1],
+["y58","p9Qi","",1],
+["y59","p9Zhen","",1],
+["y60","e9Yuan","",1],
+["p9Xian","p9Qi","國共合作→全面抗戰",0,1],
+["p9Qi","p9Zhen","戰事擴大",0,1],
+
+/* ---------- 跨冊對照（虛線） ---------- */
+["p7Meiji","p7Ziqiang","同期改革對照",1],
+["p6Hai","p6Chao","海禁 vs 朝貢",1],
+["e6Jing","p5Yong","亡國模式對照",1],
+["p6Jin","p6Qing","女真兩政權",1],
+["e5Jun","e5Huang","秦制兩支柱",1],
+["p5Ke","p7Geng","科舉的起與廢",1],
+["m10Prc","p10Civil","國共內戰"],
+["m10Prc","p10Found","建政與鞏固"],
+["m10Prc","p10Leap","大躍進"],
+["m10Prc","p10Cr","文化大革命"],
+["p10Civil","e10Con","內政"],
+["p10Cr","e10Red","作法"],
+["y61","p10Civil","",1],
+["y62","e10Con","",1],
+["y63","p10Found","",1],
+["y65","p10Leap","",1],
+["y67","p10Cr","",1],
+["p10Civil","p10Found","中共勝出、政府遷臺",0,1],
+["p10Found","p10Leap","鞏固後推動生產躍進",0,1],
+["p10Leap","p10Cr","大躍進失敗→奪權鬥爭",0,1],
+
+["m10Open","p10Deng","改革開放"],
+["m10Open","p10Tian","六四"],
+["p10Deng","e10Sez","措施"],
+["p10Tian","e10Back","後續發展"],
+["y69","p10Deng","",1],
+["y71","p10Tian","",1],
+["y72","e10Back","港澳回歸",1],
+["p10Cr","p10Deng","文革經濟停滯→改革開放",0,1],
+["p10Deng","p10Tian","教育提升→追求民主",0,1],
+["p10Tian","e10Back","遭制裁後續參與國際",0,1],
+
+["m10Cold","p10War","韓戰"],
+["m10Cold","p10Viet","越戰"],
+["m10Cold","p10Tri","中美蘇關係"],
+["y64","p10War","",1],
+["y66","p10Viet","",1],
+["y68","p10Tri","中蘇邊界衝突",1],
+["y70","p10Tri","中美建交",1],
+["p10War","p10Tri","抗美援朝→中蘇友好",0,1],
+["p10Tri","p10Deng","中蘇恢復往來",1],
+
+["m10Org","p10Seato","反共軍事聯盟"],
+["m10Org","p10Asean","區域統合"],
+["p10Viet","p10Seato","南北越分治→美國反制",0,1],
+["p10Seato","p10Asean","解散後轉向區域統合",1],
+
+/* 跨單元銜接 */
+["e9Yuan","p10Civil","戰後爭奪占領區",0,1],
+["p9Bei","p10Civil","國共關係演進",1],
+["e9Jiao","p10Civil","剿共→內戰",1],
+["p8Xinwen","p10Cr","同樣批判儒家傳統",1],
+["p8Wusi","p10Tian","學生運動對照",1],
+["y42a","p8Xin","同盟會",1],
+["y51a","p9Pre","",1],
+["y59a","e9Ping","",1],
+["y68a","e10Nixon","",1],
+["p8Xinwen","e8Chen","序幕"],
+["p8Xinwen","e8Cai","重鎮"],
+["p8Xinwen","e8Hu","白話文"],
+["p8Xinwen","e8Lu","白話文典範"],
+["p8Wusi","e8Paris","導火線"],
+["e8Paris","p8Wusi","山東權益轉日→爆發",0,1],
+["e8Er2","e8Paris","日本繼承德國權益",0,1],
+["p9Pre","e9Huang","建軍"],
+["p9Bei","e9Ning","清黨分裂"],
+["e9Ning","e9Zhang","復合後續北伐",0,1],
+["p9Ten","e9San","訓政"],
+["p9Qi","e9Song","速戰速決被粉碎"],
+["p9Zhen","e9Ping","戰時外交"],
+["p10Civil","e9Mar","調停失敗"],
+["p10Civil","e9Xian2","行憲與戡亂"],
+["e9Mar","p10Civil","調停失敗→全面內戰",0,1],
+["p10Cr","e10Gang","四人幫受審"],
+["p10Tri","e10Nixon","破冰與建交"],
+["p10Tri","e10Zhen","邊界衝突"],
+["p10Tri","e10Gor","中蘇回溫"],
+["m10Open","p10Now","當代發展"],
+["m10Open","p10Cross","兩岸關係"],
+["p10Tian","p10Now","制裁後續發展",0,1],
+["m10Cold","e10Seato2","圍堵體系"],
+["p10War","e10Seato2","韓戰後強化",0,1],
+["e9Xian2","p10Cross","動員戡亂→兩岸分治",0,1],
+["e9San","e9Xian2","訓政→憲政",0,1]
+];
+const REIGNS = [
+  {tier:1, ch:5, label:"商",         from:-1600, to:-1046, c:"orange"},
+  {tier:1, ch:5, label:"西周",       from:-1046, to:-770,  c:"blue"},
+  {tier:1, ch:5, label:"東周",       from:-770,  to:-221,  c:"red"},
+  {tier:2, ch:5, label:"春秋",       from:-770,  to:-476,  c:"red"},
+  {tier:2, ch:5, label:"戰國",       from:-476,  to:-221,  c:"orange"},
+  {tier:1, ch:5, label:"秦",         from:-221,  to:-206,  c:"green"},
+  {tier:1, ch:5, label:"漢",         from:-206,  to:220,   c:"orange"},
+  {tier:1, ch:5, label:"魏晉南北朝", from:220,   to:589,   c:"red"},
+  {tier:1, ch:5, label:"隋唐",       from:589,   to:907,   c:"blue"},
+  {tier:2, ch:5, label:"隋",         from:589,   to:618,   c:"green"},
+  {tier:2, ch:5, label:"唐",         from:618,   to:907,   c:"blue"},
+  {tier:1, ch:6, label:"遼宋金",     from:907,   to:1279,  c:"green"},
+  {tier:2, ch:6, label:"北宋",       from:960,   to:1127,  c:"green"},
+  {tier:2, ch:6, label:"南宋",       from:1127,  to:1279,  c:"blue"},
+  {tier:1, ch:6, label:"元",         from:1279,  to:1368,  c:"red"},
+  {tier:1, ch:6, label:"明",         from:1368,  to:1644,  c:"orange"},
+  {tier:1,       label:"清",         from:1644,  to:1912,  c:"blue"},
+  {tier:2, ch:6, label:"盛清（康雍乾）", from:1662, to:1795, c:"blue"},
+  {tier:2, ch:7, label:"晚清",       from:1840,  to:1912,  c:"red"},
+  {tier:1,       label:"中華民國",   from:1912,  to:1949,  c:"orange"},
+  {tier:2, ch:8, label:"袁世凱・軍閥", from:1912, to:1928,  c:"orange"},
+  {tier:2, ch:9, label:"十年建設",   from:1928,  to:1937,  c:"green"},
+  {tier:2, ch:9, label:"中日戰爭",   from:1937,  to:1945,  c:"red"},
+  {tier:2, ch:10, label:"國共內戰",  from:1945,  to:1949,  c:"red"},
+  {tier:1, ch:10, label:"中華人民共和國", from:1949, to:2000, c:"blue"},
+  {tier:2, ch:10, label:"毛澤東時期", from:1949,  to:1976,  c:"blue"},
+  {tier:2, ch:10, label:"改革開放",   from:1978,  to:2000,  c:"green"}
+];
+const TABLES = {
+c1:{title:"封建制度 vs 郡縣制度",html:`<table>
+<tr><th>項目</th><th>封建制度</th><th>郡縣制度</th></tr>
+<tr><th>盛行時代</th><td><span class="hl">西周</span></td><td><span class="hl">秦</span></td></tr>
+<tr><th>權力性質</th><td><span class="hl">地方分權</span>（周天子是名義上共主）</td><td><span class="hl">中央集權</span>（皇帝是權力中心）</td></tr>
+<tr><th>地方治理</th><td>間接統治，諸侯國具地方獨立性</td><td>直接統治，地方絕對服從中央</td></tr>
+<tr><th>官吏來源</th><td>諸侯官位<span class="hb">世襲</span>，各擁封地</td><td>由<span class="hb">皇帝</span>直接派任，非世襲</td></tr>
+<tr><th>缺點</th><td>易導致諸侯擁兵自重</td><td>地方自主性小、宗室缺乏屏障</td></tr>
+<tr><th colspan="3" style="text-align:left">演變：商（封建初建）→ 西周（封建完備，加<span class="hl">宗法、禮樂</span>）→ 東周（封建瓦解，出現<span class="hl">郡縣</span>雛形）→ 秦（郡縣確立）→ 漢以後沿用</th></tr>
+</table>`},
+
+c2:{title:"中國歷代選才制度",html:`<table>
+<tr><th>時期</th><th>制度</th><th>依據</th><th>影響</th></tr>
+<tr><th><span class="hb">西周</span></th><td>封建世襲</td><td><span class="hl">血緣</span></td><td>只有貴族可受教育，官位世襲，階級嚴明</td></tr>
+<tr><th><span class="hb">東周</span></th><td>用人唯才</td><td><span class="hl">才能</span></td><td><span class="hl">布衣卿相</span>，貴族沒落、平民崛起</td></tr>
+<tr><th><span class="hb">漢</span></th><td><span class="hl">察舉</span>（孝廉）<br><span class="hl">經學取士</span>（太學）</td><td>品德<br>儒家經學</td><td>熟讀經學成為任官途徑 → 形成<span class="hl">世族</span>（經學傳家、累世當官）；儒家成為文化主流</td></tr>
+<tr><th><span class="hb">曹魏</span></th><td><span class="hl">九品官人之法</span></td><td><span class="hl">家世</span>（最看重）</td><td>世族掌握政治權力與經濟特權，勢力鼎盛 → 「<span class="hl">上品無寒門，下品無世族</span>」</td></tr>
+<tr><th><span class="hb">隋唐～清末</span></th><td><span class="hl">科舉制度</span></td><td>分科<span class="hl">考試</span></td><td>世族沒落退出政治舞臺；平民入仕機會增加，<span class="hl">促進社會階層流動</span>；<span class="hb">庚子後新政</span>時廢除</td></tr>
+<tr><th colspan="4" style="text-align:left"><b>世族興衰</b>：漢末<span class="hl">形成</span>（經學傳家）→ 魏晉南北朝<span class="hl">鼎盛</span>（九品官人法重家世）→ 隋唐<span class="hl">沒落</span>（科舉）</th></tr>
+</table>`},
+
+c3:{title:"歷代與草原民族的互動",html:`<table>
+<tr><th>中國政權</th><th>草原民族</th><th>互動</th></tr>
+<tr><th>西周</th><td><span class="hb">犬戎</span></td><td>入侵首都鎬，導致周王室東遷</td></tr>
+<tr><th>東周</th><td><span class="hb">匈奴</span></td><td>黃河流域各國修築城牆防禦</td></tr>
+<tr><th>秦</th><td>匈奴</td><td>連結各國城牆為<span class="hl">長城</span>，派兵討伐 → 長城成為<span class="hl">農牧文化分界線</span></td></tr>
+<tr><th>漢</th><td>匈奴</td><td>漢初<span class="hb">和親</span>；武帝出兵征伐，派<span class="hl">張騫通西域</span> → 開啟<span class="hl">絲路</span></td></tr>
+<tr><th>西晉</th><td><span class="hb">五胡</span>（匈奴鮮卑羯氐羌）</td><td><span class="hl">永嘉之禍</span>，胡人攻陷洛陽，晉室南遷</td></tr>
+<tr><th>北魏</th><td><span class="hb">鮮卑</span></td><td><span class="hl">孝文帝漢化政策</span>，加速胡漢交流</td></tr>
+<tr><th>唐</th><td><span class="hb">突厥</span></td><td>太宗滅東突厥，獲<span class="hl">天可汗</span>稱號</td></tr>
+<tr><th>北宋</th><td><span class="hb">契丹</span>（遼）</td><td><span class="hl">澶淵之盟</span>，付歲幣、兄弟相稱（首度<span class="hl">對等外交</span>）</td></tr>
+<tr><th>北宋末</th><td><span class="hb">女真</span>（金）</td><td>聯金滅遼 → <span class="hl">靖康之禍</span>，北宋亡</td></tr>
+<tr><th>南宋</th><td><span class="hb">蒙古</span></td><td>聯蒙滅金 → 元世祖滅南宋</td></tr>
+<tr><th>明</th><td>蒙古・<span class="hb">女真</span></td><td>成祖遷都北京、修長城防蒙古；女真改稱滿洲建大清</td></tr>
+</table>`},
+
+c4:{title:"中西文化交流四階段",html:`<table>
+<tr><th>時期</th><th>7～8 世紀</th><th>13 世紀</th><th>16 世紀中期後</th><th>19 世紀中期起</th></tr>
+<tr><th>關鍵</th><td><span class="hl">天可汗體系</span></td><td><span class="hl">蒙古西征</span></td><td><span class="hl">耶穌會東來</span></td><td>列強設立<span class="hl">租界</span></td></tr>
+<tr><th>傳入中國</th><td><span class="hb">伊斯蘭教</span>、胡風、佛教</td><td>伊斯蘭文化（天文曆法、數學、醫學）</td><td>西方知識（曆法、數學、地理、火炮）</td><td><span class="hb">西方思潮</span></td></tr>
+<tr><th>傳出中國</th><td><span class="hb">造紙術</span>（怛羅斯之役）、<span class="hl">唐文化</span>（日本、新羅）</td><td><span class="hb">火藥、印刷術</span>（蒙古西征）、<span class="hb">指南針</span>（阿拉伯人）</td><td>儒家經典、園林建築、瓷器 → 歐洲<span class="hl">中國熱</span></td><td>—</td></tr>
+<tr><th colspan="5" style="text-align:left">阿拉伯人的角色：<span class="hb">傳入</span>伊斯蘭教（唐）；<span class="hb">傳出</span>造紙術（唐）、指南針（宋）</th></tr>
+</table>`},
+
+c5:{title:"宋元多民族政權比較",html:`<table>
+<tr><th>民族</th><th>政權</th><th>發展策略</th><th>外交策略</th><th>滅亡</th></tr>
+<tr><th>漢人</th><td><span class="hl">北宋</span></td><td>文人政治、<span class="hb">強幹弱枝</span>；付<span class="hb">歲幣</span>換和平</td><td>宋遼<span class="hl">澶淵之盟</span>、<span class="hb">聯金滅遼</span></td><td><span class="hl">靖康之禍</span>，亡於金</td></tr>
+<tr><th>漢人</th><td><span class="hl">南宋</span></td><td>偏安<span class="hb">臨安</span>，岳飛抗金</td><td><span class="hb">聯蒙古滅金</span></td><td>亡於元</td></tr>
+<tr><th>契丹</th><td>遼</td><td>取得<span class="hl">燕雲十六州</span></td><td>宋遼澶淵之盟</td><td>亡於金</td></tr>
+<tr><th>女真</th><td>金</td><td>仿效漢人制度</td><td>聯北宋滅遼</td><td>亡於蒙古</td></tr>
+<tr><th>蒙古</th><td>蒙古國</td><td><span class="hl">三次西征</span>，建四大汗國</td><td>滅西夏、聯南宋滅金</td><td>分裂為元與四大汗國</td></tr>
+<tr><th>蒙古</th><td>元</td><td><span class="hl">四等種族差別待遇</span></td><td>軍事征服</td><td>遭明驅逐，退居長城以北</td></tr>
+<tr><th colspan="5" style="text-align:left"><b>首都</b>：北宋<span class="hb">汴京</span>（開封）｜南宋<span class="hb">臨安</span>（杭州）｜元<span class="hb">大都</span>（北京）｜明<span class="hb">應天→北京</span>｜清北京<br>
+<b>亡國模式對照</b>：<span class="hl">永嘉之禍</span>（西晉，胡人陷洛陽）／<span class="hl">靖康之禍</span>（北宋，金陷汴京）——都造成王朝南遷</th></tr>
+</table>`},
+
+c6:{title:"明清限制對外貿易政策",html:`<table>
+<tr><th>時期</th><th>施行背景</th><th>影響</th><th>解除</th></tr>
+<tr><th>明初</th><td>防範<span class="hl">倭寇</span></td><td>民間改以<span class="hb">走私</span>維生，形成武裝海商集團</td><td>明中期後海禁趨緩</td></tr>
+<tr><th>清初</th><td>封鎖<span class="hl">鄭氏</span>政權<br>（片板不許下海，粒貨不許越疆）</td><td>鄭氏採行走私貿易</td><td>攻下臺灣後解除</td></tr>
+<tr><th>清乾隆</th><td>集中管理外商</td><td><span class="hl">廣州一口通商</span>、公行制度；中英爆發貿易衝突</td><td>《<span class="hl">南京條約</span>》結束閉關自守</td></tr>
+<tr><th colspan="4" style="text-align:left"><b>外來作物</b>：北宋自<span class="hb">占城</span>引進<span class="hl">早熟稻</span>→稻米大增；明自<span class="hb">美洲</span>引進<span class="hl">番薯、玉米、馬鈴薯</span>→緩和糧食不足<br>
+<b>貨幣演變</b>：秦統一銅錢 → 宋元紙幣（北宋<span class="hb">交子</span>、南宋<span class="hb">會子</span>、元<span class="hb">寶鈔</span>）→ 明清<span class="hl">白銀與銅錢並用</span> → 中華民國<span class="hb">法幣</span></th></tr>
+</table>`},
+
+c7:{title:"晚清對外戰爭比較　★★核心",html:`<table>
+<tr><th>戰爭</th><th>時間</th><th>背景／導火線</th><th>條約</th><th>割地</th><th>影響</th></tr>
+<tr><th><span class="hl">鴉片戰爭</span></th><td>1840</td><td><span class="hb">林則徐</span>查禁鴉片</td><td>《<span class="hl">南京條約</span>》及續約</td><td><span class="hb">香港</span></td><td>1. 打破<span class="hl">天朝體制</span>、結束閉關自守<br>2. 開啟百年<span class="hl">不平等條約</span>束縛<br>3. 喪失關稅、司法自主權</td></tr>
+<tr><th><span class="hl">英法聯軍</span></th><td>1857–1860</td><td>英欲<span class="hb">修約</span>全面通商被拒</td><td>《<span class="hl">天津條約</span>》</td><td><span class="hb">九龍司</span></td><td>1. 增開口岸（含<span class="hb">臺灣</span>），勢力由沿海<span class="hl">深入內地</span><br>2. 刺激<span class="hl">自強運動</span></td></tr>
+<tr><th><span class="hl">清法戰爭</span></th><td>1884</td><td><span class="hb">越南</span>問題</td><td>—</td><td>—</td><td>1. <span class="hl">臺灣建省</span><br>2. 越南成為法國殖民地</td></tr>
+<tr><th><span class="hl">甲午戰爭</span></th><td>1894–1895</td><td><span class="hb">朝鮮</span>問題</td><td>《<span class="hl">馬關條約</span>》</td><td><span class="hb">臺、澎</span></td><td>1. 承認朝鮮獨立<br>2. 外人可在<span class="hl">通商口岸設廠</span><br>3. 引發列強<span class="hl">瓜分風潮</span><br>4. 刺激<span class="hl">戊戌變法</span>與革命</td></tr>
+<tr><th><span class="hl">八國聯軍</span></th><td>1900</td><td><span class="hb">義和團</span>事件（扶清滅洋）</td><td>《<span class="hl">辛丑和約</span>》</td><td>—</td><td>1. 國防與財務重大損失、外人駐兵北京<br>2. 促成<span class="hl">庚子後新政</span></td></tr>
+<tr><th><span class="hl">日俄戰爭</span></th><td>1904–1905</td><td>爭奪中國<span class="hb">東北</span>權益</td><td>—</td><td>—</td><td>日本戰勝 → 「<span class="hl">立憲勝專制</span>」→ 刺激<span class="hl">立憲運動</span></td></tr>
+</table>`},
+
+c8:{title:"清末改革運動比較　★★核心",html:`<table>
+<tr><th>項目</th><th>自強運動</th><th>戊戌變法</th><th>庚子後新政</th><th>立憲運動</th></tr>
+<tr><th>開始時間</th><td>1861</td><td>1898</td><td>1901</td><td>1906</td></tr>
+<tr><th>主導者</th><td><span class="hb">地方官員</span>（奕訢、曾國藩、李鴻章）</td><td><span class="hb">光緒、康有為、梁啟超</span></td><td><span class="hb">慈禧太后</span></td><td><span class="hb">立憲派</span></td></tr>
+<tr><th>外力刺激</th><td><span class="hl">英法聯軍</span></td><td><span class="hl">甲午戰爭</span></td><td><span class="hl">八國聯軍</span></td><td><span class="hl">日俄戰爭</span></td></tr>
+<tr><th>改革層面</th><td><span class="hl">器物</span></td><td><span class="hl">制度</span></td><td>制度</td><td>制度</td></tr>
+<tr><th>主要內容</th><td><span class="hb">總理各國事務衙門</span>、北洋艦隊、鐵路、留學生</td><td>精簡政府組織、設<span class="hb">京師大學堂</span></td><td><span class="hb">廢除科舉</span>、新式教育、編練新軍</td><td>下詔預備立憲、成立<span class="hb">責任內閣</span></td></tr>
+<tr><th>結果</th><td>甲午戰敗，成效有限</td><td>慈禧發動<span class="hl">戊戌政變</span>，僅 103 天（百日維新）</td><td>—</td><td>出現<span class="hl">皇族內閣</span>，立憲派改支持革命</td></tr>
+</table>`},
+
+c9:{title:"自強運動 vs 明治維新",html:`<table>
+<tr><th>項目</th><th>自強運動（中國）</th><th>明治維新（日本）</th></tr>
+<tr><th>時間</th><td>1861 年起</td><td>1868 年起</td></tr>
+<tr><th>西力壓迫</th><td><span class="hl">英法聯軍</span>戰敗</td><td><span class="hl">美國叩關</span>（黑船事件）</td></tr>
+<tr><th>主導者</th><td>恭親王<span class="hb">奕訢</span>、曾國藩、<span class="hb">李鴻章</span></td><td><span class="hb">明治天皇</span></td></tr>
+<tr><th>改革層面</th><td><span class="hl">器物</span>層面（軍事、技術）</td><td><span class="hl">制度</span>層面（全面仿效西方）</td></tr>
+<tr><th>結果</th><td><span class="hl">失敗</span>——甲午戰敗</td><td><span class="hl">成功</span>——甲午、日俄戰爭皆勝，成為<span class="hb">亞洲第一個現代化國家</span></td></tr>
+<tr><th colspan="3" style="text-align:left"><b>通商限制對照</b>：中國＝雍正禁教→乾隆<span class="hb">廣州</span>一口通商，英國叩關；日本＝江戶幕府<span class="hb">鎖國</span>，僅中、荷於<span class="hb">長崎</span>貿易，美國叩關<br>
+<b>唐化 vs 西化</b>：<span class="hl">大化革新</span>（7 世紀中期・唐化運動）／<span class="hl">明治維新</span>（19 世紀中期・西化改革）</th></tr>
+</table>`},
+
+c10:{title:"列強在華勢力範圍（甲午後瓜分風潮）",html:`<table>
+<tr><th>國家</th><th>租借港灣</th><th>勢力範圍</th></tr>
+<tr><th><span class="hb">俄國</span></th><td>旅順、大連</td><td>長城以北、<span class="hl">東北</span></td></tr>
+<tr><th><span class="hb">德國</span></th><td>膠州灣</td><td><span class="hl">山東</span></td></tr>
+<tr><th><span class="hb">英國</span></th><td>威海衛、新界</td><td>長江流域</td></tr>
+<tr><th><span class="hb">日本</span></th><td>無</td><td>福建</td></tr>
+<tr><th><span class="hb">法國</span></th><td>廣州灣</td><td>西南地區</td></tr>
+<tr><th colspan="3" style="text-align:left"><b>租借港灣</b>期滿可收回 → 香港 1997 回歸源自「<span class="hl">新界</span>」租期屆滿（1898–1997）<br>
+<b>勢力範圍</b>＝在該地區享有獨占權利 → 一戰時日本強占德國在<span class="hl">山東</span>的勢力範圍，逼中國簽「<span class="hl">二十一條要求</span>」，成為<span class="hl">五四運動</span>的遠因<br>
+<b>門戶開放政策</b>：美國無利可圖，要求列強開放勢力範圍供各國貿易，獲英國支持</th></tr>
+</table>`},
+
+c11:{title:"民國初年政局演變",html:`<table>
+<tr><th>時間</th><th>事件</th><th>內容</th></tr>
+<tr><th>民元（1912）</th><td><span class="hl">民國建立</span></td><td>臨時政府於<span class="hb">南京</span>成立，<span class="hb">孫中山</span>任臨時大總統；袁世凱勸溥儀退位換取總統職位，遷都<span class="hb">北京</span>；通過《<span class="hl">臨時約法</span>》改採<span class="hl">內閣制</span></td></tr>
+<tr><th>民 2（1913）</th><td><span class="hl">二次革命</span></td><td><span class="hb">宋教仁</span>遇刺 → 國民黨討袁失敗 → 袁就任正式大總統、解散國會、廢《臨時約法》</td></tr>
+<tr><th>民 4（1915）</th><td><span class="hl">二十一條</span></td><td>一戰時日本進占<span class="hb">山東</span>，提出二十一條要求，袁被迫接受大部分（<span class="hl">五九國恥</span>）</td></tr>
+<tr><th>民 5（1916）</th><td><span class="hl">洪憲帝制</span></td><td>改國號中華帝國 → 國內外反對 → 撤銷帝制、不久病逝 → <span class="hl">軍閥割據</span></td></tr>
+<tr><th>民 6（1917）</th><td><span class="hl">南北分裂</span></td><td><span class="hb">段祺瑞</span>拒恢復《臨時約法》→ 孫中山號召<span class="hb">護法</span>，於<span class="hb">廣州</span>另立政府（民 6–17 年）</td></tr>
+<tr><th>民 8（1919）</th><td><span class="hl">五四運動</span></td><td>爭取<span class="hb">山東權益</span>，各階層覺醒；新文化運動提倡<span class="hl">民主與科學</span>、<span class="hl">白話文</span>，引進共產主義（民 10 中共成立）</td></tr>
+</table>`},
+
+c12:{title:"北伐、十年建設與中日戰爭",html:`<table>
+<tr><th colspan="3" class="grp">北伐與十年建設</th></tr>
+<tr><th style="width:16%">北伐前</th><td colspan="2">孫中山<span class="hl">聯俄容共</span>、建立<span class="hl">黃埔軍校</span>、成立廣州國民政府</td></tr>
+<tr><th>北伐統一<br>（民 15–17）</th><td colspan="2">目的＝討伐軍閥、完成統一｜阻力＝蔣中正<span class="hl">清黨</span>，國共決裂｜完成＝<span class="hb">張學良歸順</span>，結束南北分裂</td></tr>
+<tr><th>十年建設<br>（民 17–26）</th><td colspan="2">體制＝<span class="hl">訓政</span>，國民黨<span class="hl">以黨治國</span>｜財政＝收回<span class="hb">關稅自主權</span>、<span class="hb">廢兩改元</span>、發行<span class="hl">法幣</span>｜先安內＝<span class="hb">剿共</span>（中共展開<span class="hb">長征</span>）｜後攘外＝因應日本侵略</td></tr>
+<tr><th colspan="3" class="grp">日本擴張與中日戰爭</th></tr>
+<tr><th>背景</th><td colspan="2"><span class="hb">經濟大恐慌</span>刺激，1930 年代<span class="hl">軍國主義</span>抬頭</td></tr>
+<tr><th>民 20（1931）</th><td colspan="2"><span class="hl">九一八事變</span> → 東北淪陷 → 民 21 扶植<span class="hb">溥儀</span>成立<span class="hl">滿洲國</span></td></tr>
+<tr><th>民 25（1936）</th><td colspan="2"><span class="hl">西安事變</span> → 結束剿共，中共<span class="hb">轉危為安</span>，國共第二次合作</td></tr>
+<tr><th>前期戰況<br>（民 26–30）</th><td colspan="2"><span class="hl">七七事變</span>引爆戰火 → 日軍進攻上海 → 政府<span class="hb">遷都重慶</span> → <span class="hb">南京大屠殺</span></td></tr>
+<tr><th>後期戰況<br>（民 30–34）</th><td colspan="2">轉捩點＝<span class="hl">珍珠港事變</span>，美國參戰、歐亞戰場合流｜外交＝英美<span class="hb">放棄在華特權</span>、<span class="hb">開羅會議</span>、<span class="hb">雅爾達會議</span>｜結束＝美國投擲<span class="hl">原子彈</span>，日本<span class="hl">無條件投降</span></td></tr>
+</table>`},
+
+c14:{title:"國共關係演進　★★核心",html:`<table>
+<tr><th>階段</th><th>容共</th><th>分共</th><th>剿共</th><th>聯共</th><th>抗共</th></tr>
+<tr><th>事件</th><td>①<span class="hl">聯俄容共</span><br>（第一次合作）</td><td>②<span class="hl">國共分裂</span><br>（清黨）</td><td>③<span class="hl">剿共</span><br>（中共長征）</td><td>④<span class="hl">聯共抗日</span><br>（第二次合作）</td><td>⑤<span class="hl">國共內戰</span> ⑥<span class="hl">反共戡亂</span></td></tr>
+<tr><th>民國年</th><td><span class="hb">12</span></td><td><span class="hb">16</span></td><td><span class="hb">19</span>（23–24 長征）</td><td><span class="hb">25</span> 西安事變<br><span class="hb">26</span> 七七事變</td><td><span class="hb">34</span> 二戰結束<br><span class="hb">38</span> 政府遷臺<br><span class="hb">80</span> 終止動員戡亂</td></tr>
+<tr><th colspan="6" style="text-align:left">國共內戰時，中共獲<span class="hl">蘇聯扶植</span>，國民政府則<span class="hl">外交逐漸陷入困境</span>；民國 68 年<span class="hb">中國與美建交</span></th></tr>
+</table>`},
+
+c15:{title:"新文化運動 vs 文化大革命",html:`<table>
+<tr><th>事件</th><th>新文化運動</th><th>文化大革命</th></tr>
+<tr><th>時間</th><td><span class="hb">1915 年起</span>（民 4）</td><td><span class="hb">1966～1976 年</span></td></tr>
+<tr><th>背景</th><td>知識分子主張思想文化革新，以擺脫<span class="hl">國家積弱不振</span></td><td><span class="hl">毛澤東</span>為了<span class="hl">奪回權力</span></td></tr>
+<tr><th>推動者</th><td><span class="hb">陳獨秀、胡適、蔡元培、魯迅</span></td><td><span class="hb">毛澤東</span></td></tr>
+<tr><th>口號</th><td>「<span class="hl">德先生，賽先生</span>」（民主、科學）</td><td>「<span class="hl">革命無罪，造反有理</span>」、「<span class="hl">破四舊，立四新</span>」</td></tr>
+<tr><th>內容</th><td>・引進西方思潮（例：共產主義）<br>・推廣<span class="hl">白話文</span>（魯迅〈狂人日記〉）</td><td>・利用<span class="hl">紅衛兵</span>階級鬥爭，破壞傳統文物<br>・宣傳毛澤東思想及塑造個人崇拜（《毛語錄》）</td></tr>
+<tr><th>影響</th><td>有助於新思潮在中國的傳播</td><td>造成<span class="hl">十年浩劫</span>，革命思想刺激歐美學運</td></tr>
+<tr><th colspan="3" style="text-align:left">共同點：兩者<span class="hl">均批判儒家傳統文化</span></th></tr>
+</table>`},
+
+c16:{title:"五四運動 vs 六四天安門事件",html:`<table>
+<tr><th>事件</th><th>五四運動</th><th>六四天安門事件</th></tr>
+<tr><th>時間</th><td><span class="hb">1919 年</span></td><td><span class="hb">1989 年</span></td></tr>
+<tr><th>起因</th><td>巴黎和會<span class="hl">山東</span>問題</td><td>改革開放後經濟成長、<span class="hl">政治保守</span></td></tr>
+<tr><th>訴求</th><td>「<span class="hl">外爭主權，內除國賊</span>」、「<span class="hl">還我青島</span>」</td><td><span class="hl">政治改革</span>、民主自由</td></tr>
+<tr><th>結果</th><td>北京政府<span class="hl">拒簽對德和約</span></td><td>統治當局派軍隊<span class="hl">鎮壓</span>廣場群眾</td></tr>
+<tr><th>影響</th><td>促成各階層覺醒，強化對國家民族的認同</td><td>遭西方國家<span class="hl">經濟制裁</span>，一度衝擊中國經濟</td></tr>
+</table>`},
+
+c17:{title:"韓戰 vs 越戰（冷戰下的東亞）",html:`<table>
+<tr><th>戰爭</th><th>韓戰</th><th>越戰</th></tr>
+<tr><th>時間</th><td><span class="hb">1950～1953 年</span></td><td><span class="hb">1961～1975 年</span></td></tr>
+<tr><th>分界</th><td>北緯 <span class="hl">38</span> 度線</td><td>北緯 <span class="hl">17</span> 度線</td></tr>
+<tr><th>背景</th><td>朝鮮半島分裂為受<span class="hb">蘇聯</span>扶植的北韓與親西方的南韓</td><td>越南脫離<span class="hb">法國</span>殖民後，共產黨控制北越，美國援助南越</td></tr>
+<tr><th>經過</th><td>北韓進攻南韓，<span class="hl">聯合國部隊</span>支援南韓；<span class="hl">中共</span>派志願軍「<span class="hl">抗美援朝</span>」</td><td>1961 年<span class="hl">美軍</span>投入，戰爭規模擴大；美國反戰聲浪高漲，1973 年撤軍</td></tr>
+<tr><th>結果</th><td>雙方簽停戰協定，<span class="hl">南北韓分裂至今</span></td><td>北越攻占<span class="hl">西貢</span>，越南統一成為共產國家</td></tr>
+<tr><th>對臺影響</th><td>美國<span class="hl">巡防臺灣海峽</span>、提供<span class="hl">美援</span> ➡ 臺灣局勢<span class="hl">轉危為安</span></td><td>—</td></tr>
+<tr><th colspan="3" style="text-align:left">意義：均為冷戰期間<span class="hl">美蘇勢力角逐</span>造成的區域衝突</th></tr>
+</table>`},
+
+c18:{title:"東南亞兩大國際組織",html:`<table>
+<tr><th>組織</th><th>東南亞公約組織（SEATO）</th><th>東南亞國家協會（東協）</th></tr>
+<tr><th>成立</th><td><span class="hb">1955 年</span></td><td><span class="hb">1967 年</span></td></tr>
+<tr><th>性質</th><td><span class="hl">軍事聯盟・反共</span></td><td><span class="hl">區域統合</span></td></tr>
+<tr><th>背景</th><td>1954 年南北越分治後，美國為<span class="hl">反制共產勢力</span>擴張</td><td>擺脫殖民獨立的東南亞各國，為加強合作、維護區域穩定</td></tr>
+<tr><th>成員</th><td>共 8 個：美英法澳紐巴基斯坦＋<span class="hb">泰國、菲律賓</span>（唯二東南亞國家）</td><td>創始＝<span class="hb">印尼、泰國、新加坡、菲律賓、馬來西亞</span>；目前 <span class="hb">11 國</span>，均為東南亞國家</td></tr>
+<tr><th>結果</th><td>意見利益分歧，<span class="hl">1977 年解散</span></td><td>冷戰後轉型注重<span class="hl">經貿合作</span>，並與中日韓澳紐組成 <span class="hb">RCEP</span></td></tr>
+<tr><th colspan="3" style="text-align:left">美國另與未加入東約組織的東亞國家簽約，如與我國簽《<span class="hl">中美共同防禦條約</span>》；東協地區是我國重要<span class="hl">進出口市場</span></th></tr>
+</table>`},
+
+c19:{title:"中美蘇三角關係演變",html:`<table>
+<tr><th>時期</th><th>1950 年代初期</th><th>1950 年代末期起</th><th>1970 年代</th><th>1980 年代後</th></tr>
+<tr><th>關係</th><td><span class="hl">中蘇友好</span></td><td><span class="hl">中蘇交惡</span></td><td><span class="hl">中美聯合制蘇</span></td><td><span class="hl">中蘇恢復往來</span></td></tr>
+<tr><th>背景</th><td>中共的成立與勢力擴張均與<span class="hb">蘇聯</span>支持有關</td><td><span class="hb">毛澤東</span>認為蘇聯企圖控制中國內政與外交</td><td>毛澤東希望改善中美關係；美國希望<span class="hb">拉攏中共制衡蘇聯</span></td><td><span class="hb">鄧小平</span>推動改革開放，希望改善與蘇聯的緊張關係</td></tr>
+<tr><th>互動</th><td>中共採<span class="hb">親蘇</span>政策，蘇聯提供資金、技術、人才</td><td>蘇聯停止援助；<span class="hl">1969 年珍寶島邊界衝突</span>，關係降至冰點</td><td>關係正常化，<span class="hl">1979 年建交</span></td><td>雙方恢復正常往來</td></tr>
+</table>`},
+
+c20:{title:"國共兩次合作比較　★★核心",html:`<table>
+<tr><th>項目</th><th>第一次合作</th><th>第二次合作</th></tr>
+<tr><th>背景</th><td>孫中山欲打倒軍閥、統一中國 ➡ 採<span class="hl">聯俄容共</span>，接受<span class="hb">蘇聯</span>援助</td><td>日本積極侵略，張學良發動<span class="hl">西安事變</span> ➡ 國民政府停止剿共</td></tr>
+<tr><th>時間</th><td><span class="hb">民國 12～16 年</span></td><td><span class="hb">民國 26～34 年</span></td></tr>
+<tr><th>發展</th><td>共黨黨員以<span class="hl">個人身分</span>加入國民黨 ➡ 國民黨形成「<span class="hl">黨中有黨</span>」</td><td>國民政府與中共攜手抗日 ➡ 共產黨<span class="hl">趁機坐大</span></td></tr>
+<tr><th>結束</th><td>親共人士控制武漢國民政府 ➡ 蔣中正發動<span class="hl">清黨</span>（寧漢分裂）</td><td>戰後日軍占領區的接收問題 ➡ 爆發<span class="hl">國共內戰</span></td></tr>
+<tr><th colspan="3" style="text-align:left"><b>國共關係一條線</b>：中共成立（民10）→ <span class="hl">聯俄容共</span>（民12）→ 武漢親共（民15）→ <span class="hl">清黨・寧漢分裂・武漢分共・寧漢復合</span>（民16）→ <span class="hl">五次剿共</span>（民19–25，中共長征）→ <span class="hl">聯共抗日</span>（民26–34）→ <span class="hl">國共內戰</span>（民35–38）→ 反共戡亂（民80 終止）</th></tr>
+</table>`},
+
+c21:{title:"兩岸政經比一比　★★跨冊",html:`<table>
+<tr><th>分期</th><th colspan="2"><span class="hl">武力對峙</span>（1949–1979）</th><th colspan="2"><span class="hl">政治對峙</span>（1979–1987）</th><th colspan="2"><span class="hl">兩岸交流</span>（1987–）</th></tr>
+<tr><th>中國大陸</th><td colspan="2"><span class="hb">毛澤東</span>：土地改革・大躍進・文化大革命・加入聯合國</td><td colspan="2"><span class="hb">鄧小平</span>：改革開放・與美建交・六四天安門・南巡講話</td><td colspan="2"><span class="hb">江澤民</span>（港澳回歸）→<span class="hb">胡錦濤</span>（北京奧運・上海世博）→<span class="hb">習近平</span>（一帶一路）</td></tr>
+<tr><th>對峙焦點</th><td colspan="2"><span class="hl">古寧頭之役</span>、<span class="hl">八二三炮戰</span></td><td colspan="2">中共＝<span class="hl">一國兩制</span>、三通四流｜我方＝<span class="hl">三不政策</span>、三民主義統一中國</td><td colspan="2"><span class="hl">辜汪會談</span>→小三通→大三通→<span class="hl">馬習會</span></td></tr>
+<tr><th>臺灣</th><td colspan="2"><span class="hb">蔣中正</span>：二二八事件・動員戡亂・實施戒嚴・雷震案・退出聯合國</td><td colspan="2"><span class="hb">蔣經國</span>：臺美斷交・《中美共同防禦條約》廢止・<span class="hl">解除戒嚴</span>・開放大陸探親</td><td colspan="2"><span class="hb">李登輝</span>（三月學運・廢動員戡亂・首次民選總統）→<span class="hb">陳水扁</span>（首次政黨輪替）→<span class="hb">馬英九</span>（二次輪替）→<span class="hb">蔡英文</span>（三次輪替・新南向）</td></tr>
+</table>`},
+
+c22:{title:"民初政局與新思潮",html:`<table>
+<tr><th>時間</th><th>事件</th><th>內容</th></tr>
+<tr><th>民元（1912）</th><td><span class="hl">民國建立</span></td><td>臨時政府於<span class="hb">南京</span>成立，<span class="hb">孫中山</span>任第一任臨時大總統；袁世凱勸溥儀退位換取總統職位、遷都<span class="hb">北京</span>；《<span class="hl">臨時約法</span>》採<span class="hl">內閣制</span>制衡袁</td></tr>
+<tr><th>民 2（1913）</th><td><span class="hl">二次革命</span></td><td><span class="hb">宋教仁</span>遇刺 ➡ 國民黨討袁失敗 ➡ 袁就任正式大總統、<span class="hl">解散國會、廢《臨時約法》</span>、另訂《中華民國約法》改<span class="hl">總統制</span></td></tr>
+<tr><th>民 4（1915）</th><td><span class="hl">二十一條</span>・<span class="hl">新文化運動</span></td><td>日本進占<span class="hb">山東</span>並提二十一條，袁被迫接受（<span class="hl">五九國恥</span>）；<span class="hb">陳獨秀</span>創《青年雜誌》，<span class="hb">蔡元培</span>掌北大，<span class="hb">胡適</span>倡白話文、<span class="hb">魯迅</span>《狂人日記》</td></tr>
+<tr><th>民 5（1916）</th><td><span class="hl">洪憲帝制</span></td><td>改國號中華帝國 ➡ 國內外反對撤銷、袁病逝 ➡ <span class="hl">軍閥割據</span>（張作霖據東北）</td></tr>
+<tr><th>民 6（1917）</th><td><span class="hl">南北分裂</span></td><td><span class="hb">段祺瑞</span>拒恢復《臨時約法》、對德宣戰參加一戰 ➡ 孫中山南下<span class="hb">廣州護法</span>另立軍政府（民 6–17）</td></tr>
+<tr><th>民 8（1919）</th><td><span class="hl">五四運動</span></td><td><span class="hb">巴黎和會</span>將山東權益轉交日本 ➡ 北大等校學生示威，訴求「<span class="hl">外爭主權，內除國賊</span>」「還我青島」，罷課罷工罷市、抵制日貨 ➡ 北京政府<span class="hl">拒簽對德和約</span></td></tr>
+<tr><th colspan="3" style="text-align:left">清末民初革新三層次：<span class="hl">器物</span>（自強運動）→ <span class="hl">制度</span>（戊戌變法、庚子後新政、立憲運動、革命運動）→ <span class="hl">思想文化</span>（新文化運動）</th></tr>
+</table>`},
+
+c13:{title:"重要城市一覽",html:`<table>
+<tr><th>城市</th><th>朝代</th><th>重要性</th></tr>
+<tr><th rowspan="2"><span class="hl">廣州</span></th><td>唐</td><td>始設<span class="hb">市舶司</span></td></tr>
+<tr><td>清</td><td>乾隆時<span class="hb">一口通商</span>；鴉片戰爭後五口之一</td></tr>
+<tr><th><span class="hl">開封（汴京）</span></th><td>北宋</td><td>都城；<span class="hb">坊市合一、夜市</span>出現；張擇端《清明上河圖》的地點</td></tr>
+<tr><th><span class="hl">泉州</span></th><td>宋元</td><td>設<span class="hb">市舶司</span>；穆斯林聚居、建清淨寺</td></tr>
+<tr><th><span class="hl">杭州（臨安）</span></th><td>南宋</td><td>偏安時都城</td></tr>
+<tr><th rowspan="2"><span class="hl">北京（大都）</span></th><td>元</td><td>都城；朝廷聘<span class="hb">色目人</span>任財政官員、推行全國性紙幣</td></tr>
+<tr><td>明清</td><td>都城（<span class="hb">明成祖</span>由南京遷來）；<span class="hb">英法聯軍</span>、<span class="hb">八國聯軍</span>皆曾攻陷</td></tr>
+<tr><th><span class="hl">上海</span></th><td>清</td><td>《南京條約》開港；各國設<span class="hb">租界</span>（國中之國）；<span class="hb">城市新風貌</span>代表</td></tr>
+<tr><th><span class="hl">景德鎮</span></th><td>明清</td><td><span class="hb">專業市鎮</span>，製瓷業中心</td></tr>
+<tr><th><span class="hl">長崎</span></th><td>明清</td><td>日本鎖國時期唯一開放港，僅准<span class="hb">中國、荷蘭</span>商船</td></tr>
+</table>`}
+};
+const TBL_MAP = {
+c1:["m5Feng","p5Zhou","p5Qin","e5Jun"],
+c2:["m5Xuan","p5Cha","p5Jiu","p5Ke","e5Shi","e5Shang3"],
+c3:["m5Min","p5Xiong","p5Yong","p5Bei","p5Tian"],
+c4:["m5Wen","p5Dong","e5Zhi","m6West","p6San"],
+c5:["m6Liao","m6Yuan","p6Bei","p6Jin","p6Nan","p6Meng","p6YuanD","e6Jing"],
+c6:["m6Trade","p6Hai","p6Yin","p6Nong","e6Zhi2"],
+c7:["m7Chong","p7Opium","p7Ying","p7Jia","p7Ba","p7RiE"],
+c8:["m7Reform","p7Ziqiang","p7Wu","p7Geng","p7Lixian"],
+c9:["p7Meiji","p7Hei","p7Guang"],
+c10:["e7Gua","e7Ma"],
+c11:["m8Found","m8Yuan","m8New","p8Xin","p8Yuan","p8Jun","p8Xinwen","p8Wusi"],
+c12:["m9Bei","m9War","p9Bei","p9Ten","p9Jiu","p9Xian","p9Qi","p9Zhen"],
+c13:["p6Shi","e6Fang","p7City","e6Zhen","e6Suo"],
+c14:["p10Civil","p9Bei","e9Jiao","p9Xian","e10Con"],
+c15:["p8Xinwen","p10Cr","e10Red"],
+c16:["p8Wusi","p10Tian"],
+c17:["m10Cold","p10War","p10Viet"],
+c18:["m10Org","p10Seato","p10Asean"],
+c19:["p10Tri","e10Nixon","e10Zhen","e10Gor"],
+c20:["p9Pre","p9Bei","e9Ning","p9Xian","e9Qing","p10Civil"],
+c21:["m10Open","p10Cross","p10Now"],
+c22:["m8Found","m8Yuan","m8New","p8Yuan","p8Jun","p8Xinwen","p8Wusi","e8Chen","e8Paris"]
+};
+const TBL_GROUPS = [
+  ["跨單元總表（同類比較）", ["c2","c3","c4","c13"]],
+  ["⑤ 商周至隋唐",          ["c1"]],
+  ["⑥ 宋元明清",            ["c5","c6"]],
+  ["⑦ 晚清變局",            ["c7","c8","c9","c10"]],
+  ["⑧⑨ 民國與抗戰",         ["c11","c12"]]
+];
+
+const METRO_LINES = {"3":[{"id":"BR","name":"商周秦漢隋唐線","color":"#8d5b4c","y":110},{"id":"G","name":"宋元明清商貿線","color":"#16a34a","y":270},{"id":"O","name":"東西交流與社會線","color":"#e67e22","y":430},{"id":"BL","name":"晚清外患與條約線","color":"#2563eb","y":590},{"id":"R","name":"晚清救國運動線","color":"#dc2626","y":750}],"4":[{"id":"BL","name":"民初建國與新思潮線","color":"#2563eb","y":110},{"id":"G","name":"北伐十年與抗戰線","color":"#16a34a","y":270},{"id":"P","name":"國共內戰與中共早期線","color":"#9333ea","y":430},{"id":"R","name":"改革開放與當代中國線","color":"#dc2626","y":590},{"id":"O","name":"冷戰東亞與國際組織線","color":"#e67e22","y":750}]};
+const STATIONS = [{"id":"v3_feng","vol":3,"lines":["BR"],"x":120,"y":110,"title":"商周封建制度","l1":"西周分封・宗法禮樂","l2":"血緣嫡長子・階級嚴明","memberIds":["y01","y02","m5Feng","p5Shang","p5Zhou","e5Zong","e5Li","e5Class"]},{"id":"v3_qin","vol":3,"lines":["BR"],"x":320,"y":110,"title":"東周變法與秦集權","l1":"商鞅法治・秦廢封建郡縣","l2":"統一文字貨幣度量衡","memberIds":["y03","y04","p5East","e5Shang2","e5Hu","e5Bu","e5Si","y05","p5Qin","e5Huang","e5Jun","e5Tong","e5QinFall"]},{"id":"v3_xuan","vol":3,"lines":["BR"],"x":520,"y":110,"title":"漢察舉魏九品科舉","l1":"察舉孝廉→九品→科舉","l2":"破除世族・階層流動","memberIds":["m5Xuan","y07","p5Cha","e5Shi","y09","p5Jiu","e5Shang3","y12","p5Ke"]},{"id":"v3_silk","vol":3,"lines":["BR"],"x":720,"y":110,"title":"漢匈奴與絲路西域","l1":"長城農牧分界・張騫西域","l2":"絲綢西銷・佛教東傳","memberIds":["m5Min","p5Xiong","y06","e5Zhang","e5Silk"]},{"id":"v3_wei","vol":3,"lines":["BR"],"x":920,"y":110,"title":"永嘉南遷與北魏漢化","l1":"晉室南遷江南開發","l2":"孝文帝漢化・三大石窟","memberIds":["y10","p5Yong","y11","p5Bei","p5Fo","y08","e5Ku"]},{"id":"v3_tang","vol":3,"lines":["BR","G"],"x":1145,"y":270,"title":"天可汗與東亞文化圈","l1":"唐太宗胡漢一家・文成和親","l2":"大化革新・造紙術西傳","memberIds":["y13","p5Tian","e5Hu2","y14","e5Tubo","y15","e5Zhi","y16","m5Wen","e5Xuan2","e5Yi","p5Dong","e5Xin","e5Ri"]},{"id":"v3_song","vol":3,"lines":["G"],"x":120,"y":270,"title":"遼宋金對峙與澶淵","l1":"重文輕武・澶淵對等歲幣","l2":"靖康之禍・南宋偏安","memberIds":["m6Liao","y17","y18","y19","y20","p6Qidan","e6Yan","p6Bei","e6Chan","p6Jin","e6Jing","p6Nan"]},{"id":"v3_yuan","vol":3,"lines":["G"],"x":320,"y":270,"title":"蒙古西征與元四等人","l1":"成吉思汗三次西征","l2":"忽必烈統一・四等種族","memberIds":["m6Yuan","y21","y22","y23","p6Meng","e6Xi","p6YuanD","e6Zhong"]},{"id":"v3_song2","vol":3,"lines":["G"],"x":520,"y":270,"title":"宋元商業與理學","l1":"破坊市夜市・交子市舶司","l2":"朱熹理學・三大發明西傳","memberIds":["m6Eco","p6Nong","p6Shi","e6Fang","e6Qing2","e6Zhi2","p6Li","p6San"]},{"id":"v3_ming","vol":3,"lines":["G"],"x":720,"y":270,"title":"明清建立與清兵入關","l1":"朱元璋建明・成祖遷北京","l2":"李自成破京・1644清入關","memberIds":["m6Ming","y24","y27","y28","p6MingJ","e6Qian","e6Liu","p6Qing"]},{"id":"v3_silver","vol":3,"lines":["G"],"x":920,"y":270,"title":"朝貢海禁與白銀網","l1":"鄭和下西洋・美洲白銀","l2":"景德鎮瓷・明清海禁","memberIds":["m6Trade","y25","p6Chao","e6Zheng","p6Hai","p6Yin","e6Zhen"]},{"id":"v3_west","vol":3,"lines":["O"],"x":200,"y":430,"title":"利瑪竇與禮儀之爭","l1":"西學東漸譯幾何原本","l2":"禮儀之爭→1723雍正禁教","memberIds":["m6West","y26","y29","p6Li2","e6Ji","e6Hot","e6Rite","e6Suo"]},{"id":"v3_guang","vol":3,"lines":["O"],"x":580,"y":430,"title":"廣州一口與黑船事件","l1":"乾隆公行一口通商","l2":"1853美國黑船叩關日本","memberIds":["y30","p7Guang","y33","p7Hei"]},{"id":"v3_city","vol":3,"lines":["O"],"x":960,"y":430,"title":"晚清都市與婦女覺醒","l1":"上海租界・萬國公報","l2":"反纏足・興辦女學","memberIds":["m7Soc","p7City","e7Media","p7Woman"]},{"id":"v3_opium","vol":3,"lines":["BL"],"x":140,"y":590,"title":"鴉片戰爭與南京條約","l1":"1840林則徐→1842南京","l2":"割香港五口・四大特權","memberIds":["m7Chong","y31","y32","p7Opium","e7Nan","e7Priv"]},{"id":"v3_yingfa","vol":3,"lines":["BL"],"x":380,"y":590,"title":"英法聯軍與天津條約","l1":"1857英法聯軍・火燒圓明園","l2":"天津北京條約・公使駐京","memberIds":["y34","p7Ying"]},{"id":"v3_jiawu","vol":3,"lines":["BL"],"x":620,"y":590,"title":"清法甲午與瓜分風潮","l1":"1884清法・1894甲午","l2":"馬關割臺澎・勢力範圍","memberIds":["y37","y38","p7Jia","e7Ma","e7Gua"]},{"id":"v3_ba","vol":3,"lines":["BL"],"x":860,"y":590,"title":"義和團與八國聯軍","l1":"1900扶清滅洋攻北京","l2":"1901辛丑和約・外人駐兵","memberIds":["y40","y41","p7Ba","e7Xin"]},{"id":"v3_rie","vol":3,"lines":["BL"],"x":1060,"y":590,"title":"日俄戰爭與東北","l1":"1904日俄爭中國東北","l2":"立憲勝專制刺激立憲","memberIds":["y42","p7RiE"]},{"id":"v3_ziqiang","vol":3,"lines":["R"],"x":140,"y":750,"title":"自強運動（器物）","l1":"1861師夷長技・總理衙門","l2":"北洋艦隊甲午覆沒","memberIds":["m7Reform","y35","p7Ziqiang","e7Zong","e7Bei"]},{"id":"v3_meiji","vol":3,"lines":["R"],"x":380,"y":750,"title":"日本明治維新（制度）","l1":"1868全面西化・制度改革","l2":"亞洲首個近代化強國","memberIds":["y36","p7Meiji"]},{"id":"v3_wuxu","vol":3,"lines":["R"],"x":620,"y":750,"title":"戊戌變法（百日維新）","l1":"1898制度改革百日維新","l2":"創設京師大學堂","memberIds":["y39","p7Wu","e7Jing"]},{"id":"v3_geng","vol":3,"lines":["R"],"x":860,"y":750,"title":"庚子新政與立憲","l1":"慈禧廢科舉・編練新軍","l2":"預備立憲→皇族內閣失望","memberIds":["p7Geng","y43","p7Lixian"]},{"id":"v3_xinhai","vol":3,"lines":["BL","R"],"x":1145,"y":750,"title":"辛亥革命（1911）","l1":"保路運動→武昌起事","l2":"皇族內閣失民心・推翻清廷","memberIds":["y44"]},{"id":"v4_found","vol":4,"lines":["BL"],"x":140,"y":110,"title":"中華民國建立","l1":"1905同盟會→1911武昌","l2":"1912孫中山・臨時約法","memberIds":["m8Found","y42a","y45","p8Xin","e8Found","e8Lin"]},{"id":"v4_yuan","vol":4,"lines":["BL"],"x":380,"y":110,"title":"袁世凱與洪憲帝制","l1":"宋教仁遇刺→二次革命","l2":"二十一條・洪憲稱帝失敗","memberIds":["m8Yuan","y46","y47","y48","p8Yuan","e8Song","e8Er","e8Er2","e8Hong"]},{"id":"v4_jun","vol":4,"lines":["BL"],"x":620,"y":110,"title":"軍閥割據與南北分裂","l1":"1917護法・廣州政府","l2":"軍閥混戰民生疾苦","memberIds":["y49","p8Jun"]},{"id":"v4_xinwen","vol":4,"lines":["BL"],"x":860,"y":110,"title":"新文化運動","l1":"新青年民主科學・北大","l2":"胡適白話文・魯迅狂人日記","memberIds":["m8New","p8Xinwen","e8Chen","e8Cai","e8Hu","e8Lu"]},{"id":"v4_wusi","vol":4,"lines":["BL","G"],"x":1145,"y":270,"title":"五四運動與社會變遷","l1":"1919巴黎和會山東權益","l2":"1921中共成立・婦女解放","memberIds":["y50","y51","p8Wusi","e8Paris","p8Woman"]},{"id":"v4_bei","vol":4,"lines":["G"],"x":130,"y":270,"title":"聯俄容共與北伐統一","l1":"黃埔軍校・1927清黨","l2":"1928張學良歸順統一","memberIds":["m9Bei","y51a","p9Pre","e9Huang","y52","y53","y54","p9Bei","e9Qing","e9Ning","e9Zhang","e9San"]},{"id":"v4_ten","vol":4,"lines":["G"],"x":350,"y":270,"title":"十年建設與九一八","l1":"法幣與剿共長征","l2":"1931九一八・滿洲國","memberIds":["p9Ten","e9Fa","e9Jiao","y55","y56","p9Jiu","e9Man"]},{"id":"v4_xian","vol":4,"lines":["G"],"x":560,"y":270,"title":"西安事變（1936）","l1":"停止剿共・中共轉危為安","l2":"促成第二次國共合作","memberIds":["y57","p9Xian"]},{"id":"v4_qi","vol":4,"lines":["G"],"x":760,"y":270,"title":"七七事變與持久抗戰","l1":"1937淞滬會戰・南京大屠殺","l2":"遷都重慶持久抗戰","memberIds":["m9War","y58","p9Qi","e9Song","e9Nan","e9Chong"]},{"id":"v4_win","vol":4,"lines":["G"],"x":960,"y":270,"title":"珍珠港與抗戰勝利","l1":"1943平等新約・開羅雅爾達","l2":"1945原子彈日本投降","memberIds":["y59","y59a","y60","p9Zhen","e9Ping","e9Kai","e9Ya","e9Yuan"]},{"id":"v4_civil","vol":4,"lines":["P"],"x":160,"y":430,"title":"國共內戰與行憲遷臺","l1":"1946內戰馬歇爾失敗","l2":"1947行憲・1949遷臺","memberIds":["y61","y62","p10Civil","e9Mar","e10Con","e9Xian2"]},{"id":"v4_prc","vol":4,"lines":["P"],"x":440,"y":430,"title":"中共建政與三大改造","l1":"1949中華人民共和國","l2":"土改・消滅私營・思想改造","memberIds":["m10Prc","y63","p10Found"]},{"id":"v4_leap","vol":4,"lines":["P"],"x":720,"y":430,"title":"大躍進運動（1958）","l1":"超英趕美・人民公社","l2":"土法煉鋼→大饑荒慘敗","memberIds":["y65","p10Leap"]},{"id":"v4_cr","vol":4,"lines":["P"],"x":1000,"y":430,"title":"文化大革命（1966-76）","l1":"紅衛兵・破四舊批鬥","l2":"十年浩劫・四人幫","memberIds":["y67","p10Cr","e10Red","e10Gang"]},{"id":"v4_deng","vol":4,"lines":["R"],"x":160,"y":590,"title":"改革開放與經濟特區","l1":"1978鄧小平・經濟向右","l2":"深圳珠海汕頭廈門海南","memberIds":["m10Open","y69","p10Deng","e10Sez"]},{"id":"v4_tian","vol":4,"lines":["R"],"x":440,"y":590,"title":"六四天安門與中蘇","l1":"1989政治保守鎮壓","l2":"戈巴契夫訪中回溫","memberIds":["y71","p10Tian","e10Gor"]},{"id":"v4_back","vol":4,"lines":["R"],"x":720,"y":590,"title":"港澳回歸與入WTO","l1":"1997香港・1999澳門","l2":"特別行政區・加入WTO","memberIds":["y72","e10Back"]},{"id":"v4_now","vol":4,"lines":["R"],"x":1000,"y":590,"title":"當代挑戰與兩岸三階段","l1":"江胡習時代挑戰","l2":"兩岸武力→政治→交流","memberIds":["p10Now","p10Cross"]},{"id":"v4_cold","vol":4,"lines":["O"],"x":160,"y":750,"title":"韓戰與亞太圍堵","l1":"1950抗美援朝・救日本經濟","l2":"美日安保・中美共同防禦","memberIds":["m10Cold","y64","p10War","e10Seato2"]},{"id":"v4_viet","vol":4,"lines":["O"],"x":440,"y":750,"title":"越戰與中美蘇三角","l1":"1961越戰・1969珍寶島","l2":"1972尼克森・1979中美建交","memberIds":["y66","p10Viet","y68","e10Zhen","y68a","y70","p10Tri","e10Nixon"]},{"id":"v4_seato","vol":4,"lines":["O"],"x":720,"y":750,"title":"東南亞公約組織","l1":"1955軍事反共組織","l2":"1977冷戰局勢變化解散","memberIds":["p10Seato"]},{"id":"v4_asean","vol":4,"lines":["O","R"],"x":1145,"y":750,"title":"東南亞國協（ASEAN）","l1":"1967反共起家→十國整合","l2":"區域自由貿易組織","memberIds":["m10Org","p10Asean"]}];
+const STATION_TIPS = {"v3_feng":["體制演變：「西周血緣封建 → 戰國百家爭鳴 → 秦始皇郡縣集權 → 漢武帝獨尊儒術！」"],"v3_qin":["體制演變：「西周血緣封建 → 戰國百家爭鳴 → 秦始皇郡縣集權 → 漢武帝獨尊儒術！」"],"v3_xuan":["選才順序：「世襲 → 漢察舉 → 魏晉九品(世族) → 隋唐科舉(考試破門第)！」"],"v3_silk":["民族融合：「魏晉五胡內遷(北魏孝文漢化) → 唐太宗天可汗(胡漢一家)！」"],"v3_wei":["民族融合：「魏晉五胡內遷(北魏孝文漢化) → 唐太宗天可汗(胡漢一家)！」"],"v3_tang":["民族融合：「魏晉五胡內遷(北魏孝文漢化) → 唐太宗天可汗(胡漢一家)！」","唐朝文化圈：「遣唐使學唐律漢字儒佛 → 日本大化革新、新羅唐化！」"],"v3_song":["宋代局勢：「重文輕武(防武將) → 外患遼夏金(澶淵之盟給歲幣換和平)！」"],"v3_yuan":["元朝特徵：「橫跨歐亞(驛站發達)＋ 四等人制(蒙古色目漢南人)！」"],"v3_song2":["宋代商業：「破坊市宵禁＋夜市＋交子紙幣＋市舶司海貿；四大發明西傳！」"],"v3_ming":["明清集權：「明太祖廢宰相；清雍正設軍機處＋文字獄；乾隆疆域極盛！」"],"v3_silver":["白銀經濟：「美洲白銀流入換絲茶瓷器 → 晉商徽商興起、清一口通商(廣州十三行)！」"],"v3_west":["中西交流中斷：「利瑪竇譯《幾何原本》 → 禮儀之爭(祭祖) → 康熙禁教！」"],"v3_guang":["白銀經濟：「美洲白銀流入換絲茶瓷器 → 晉商徽商興起、清一口通商(廣州十三行)！」"],"v3_city":["近代都市：「上海租界＋《申報》＋商務印書館 → 西化生活與新媒體！」","女性解放：「反纏足(天足會) ＋ 辦女學 ＋ 進工廠 → 走向社會公共領域！」"],"v3_opium":["晚清屈辱與自救：「鴉片南京五口 → 英法北京燒圓明園 → 自強運動(只學船砲器物)！」"],"v3_yingfa":["晚清屈辱與自救：「鴉片南京五口 → 英法北京燒圓明園 → 自強運動(只學船砲器物)！」"],"v3_jiawu":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_ba":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_rie":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_ziqiang":["晚清屈辱與自救：「鴉片南京五口 → 英法北京燒圓明園 → 自強運動(只學船砲器物)！」"],"v3_meiji":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_wuxu":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_geng":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_xinhai":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v4_found":["民初建國：「1911武昌→1912民國建國→袁世凱稱帝失敗！」"],"v4_yuan":["民初建國：「1911武昌→1912民國建國→袁世凱稱帝失敗！」"],"v4_jun":["北洋時期：「軍閥混戰民生苦 → 1919巴黎和會山東問題引爆五四！」"],"v4_xinwen":["新文化：「《新青年》陳獨秀(德先生民主＋賽先生科學)＋胡適白話文！」"],"v4_wusi":["五四運動：「1919外爭主權內除國賊 → 學生罷課商罷市工罷工 → 拒簽和約！」","社會轉變：「自由戀愛、剪短髮、讀大學 → 女性走出傳統禮教！」"],"v4_bei":["十年建設：「1928東北易幟統一 → 關稅自主＋法幣＋交通建設！」"],"v4_ten":["內憂外患：「1931九一八失東北 → 紅軍長征 → 1936西安事變停止剿共！」"],"v4_xian":["內憂外患：「1931九一八失東北 → 紅軍長征 → 1936西安事變停止剿共！」"],"v4_qi":["八年抗戰：「1937七七→遷重慶持久戰→1941珍珠港變二戰同盟→1945勝利廢不平等！」"],"v4_win":["八年抗戰：「1937七七→遷重慶持久戰→1941珍珠港變二戰同盟→1945勝利廢不平等！」"],"v4_civil":["國共內戰：「通膨失民心 vs 共產土改獲農民 → 1949國民政府遷臺！」"],"v4_prc":["建國初期：「1949建國→韓戰→1958大躍進(人民公社/土法煉鋼)慘敗！」"],"v4_leap":["建國初期：「1949建國→韓戰→1958大躍進(人民公社/土法煉鋼)慘敗！」"],"v4_cr":["1966～76 文革：「紅衛兵＋破四舊＋批鬥 → 十年浩劫經濟文化倒退！」"],"v4_deng":["1978 改革開放：「經濟向右(特區外資市場)，政治向左(一黨專政/1989六四)！」"],"v4_tian":["1978 改革開放：「經濟向右(特區外資市場)，政治向左(一黨專政/1989六四)！」"],"v4_back":["1978 改革開放：「經濟向右(特區外資市場)，政治向左(一黨專政/1989六四)！」"],"v4_now":["1978 改革開放：「經濟向右(特區外資市場)，政治向左(一黨專政/1989六四)！」"],"v4_cold":["東亞冷戰：「韓戰救日本經濟(分南北韓)；越戰美撤退越南統一！」"],"v4_viet":["東亞冷戰：「韓戰救日本經濟(分南北韓)；越戰美撤退越南統一！」"],"v4_seato":["1967 東協：「冷戰防共起家 → 冷戰後變十國重要區域自由貿易組織！」"],"v4_asean":["1967 東協：「冷戰防共起家 → 冷戰後變十國重要區域自由貿易組織！」"]};
+
+const nodeMap = new Map(N.map(n => [n.id, n]));
+Object.entries(TBL_MAP).forEach(([t, ids]) => {
+  ids.forEach(id => {
+    const n = nodeMap.get(id);
+    if (n) n.tbl = t;
+  });
+});
+
+const stationMap = new Map(STATIONS.map(s => [s.id, s]));
+const nodeToStations = new Map();
+for (const st of STATIONS) {
+  for (const nid of st.memberIds) {
+    if (!nodeToStations.has(nid)) nodeToStations.set(nid, []);
+    nodeToStations.get(nid).push(st);
+  }
+}
+
+const normS = s => (s || "").toLowerCase().replace(/臺/g, "台");
+const HL_WORDS = { hl: new Set(), hb: new Set() };
+{
+  const splitWords = t => normS(t)
+    .split(/[\s（）()、，,．。・／/→➡↔；;：:「」『』★＝=＋+—–\-～~｜|]+/)
+    .filter(w => w.length >= 2 && !/^\d+(年|世紀)?$/.test(w));
+  const dv = document.createElement("div");
+  Object.values(TABLES).forEach(T => {
+    dv.innerHTML = T.html;
+    dv.querySelectorAll(".hl").forEach(s => splitWords(s.textContent).forEach(w => { if (w.length >= 3) HL_WORDS.hl.add(w); }));
+    dv.querySelectorAll(".hb").forEach(s => splitWords(s.textContent).forEach(w => { if (w.length >= 3) HL_WORDS.hb.add(w); }));
+  });
+}
+N.forEach(n => {
+  const hay = normS(n.label);
+  if ([...HL_WORDS.hl].some(w => hay.includes(w))) n.hlk = "hl";
+  else if ([...HL_WORDS.hb].some(w => hay.includes(w))) n.hlk = "hb";
+});
+
+const KIND_META = {
+  theme: { label: "主題", color: "#9333ea" },
+  point: { label: "重點", color: "#ea580c" },
+  time:  { label: "年代", color: "#64748b" },
+  ex:    { label: "實例", color: "#2563eb" }
+};
+
+let currentVol = 3;
+let currentLine = "";
+let kwHighlight = false;
+let maskNotes = false;
+let zoomScale = 1;
+
+const svg = document.getElementById("metroSvg");
+const svgStage = document.getElementById("svgStage");
+const svgViewport = document.getElementById("svgViewport");
+const lineSelect = document.getElementById("lineSelect");
+const stationSelect = document.getElementById("stationSelect");
+const lineLegend = document.getElementById("lineLegend");
+const statusText = document.getElementById("statusText");
+
+function buildTrackPath(pts) {
+  if (pts.length < 2) return "";
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length; i++) {
+    const p0 = pts[i - 1], p1 = pts[i];
+    const dy = p1.y - p0.y;
+    if (Math.abs(dy) < 2) {
+      d += ` L ${p1.x} ${p1.y}`;
+    } else if (Math.abs(p1.x - p0.x) < 5) {
+      const edgeX = p0.x + 102;
+      const r = 24, sy = dy > 0 ? 1 : -1;
+      d += ` L ${edgeX - r} ${p0.y} Q ${edgeX} ${p0.y} ${edgeX} ${p0.y + sy * r} L ${edgeX} ${p1.y - sy * r} Q ${edgeX} ${p1.y} ${edgeX - r} ${p1.y} L ${p1.x} ${p1.y}`;
+    } else {
+      const bendX = Math.max(p0.x + 20, p1.x - 70);
+      d += ` L ${bendX - 18} ${p0.y} Q ${bendX} ${p0.y} ${bendX + 12} ${p0.y + (dy > 0 ? 18 : -18)} L ${p1.x} ${p1.y}`;
+    }
+  }
+  return d;
+}
+
+function stationMeta(st) {
+  const members = st.memberIds.map(id => nodeMap.get(id)).filter(Boolean);
+  const hasTbl = members.some(m => m.tbl && TABLES[m.tbl]);
+  const hasHl = members.some(m => m.hlk === "hl" || m.hlk === "hb");
+  return { members, hasTbl, hasHl };
+}
+
+function renderMap() {
+  const lines = METRO_LINES[currentVol];
+  const volStations = STATIONS.filter(s => s.vol === currentVol);
+  const lineColorMap = Object.fromEntries(lines.map(l => [l.id, l.color]));
+
+  document.getElementById("cardTitle").textContent = currentVol === 3
+    ? "中國與東亞史捷運圖｜第三冊：商周～晚清"
+    : "中國與東亞史捷運圖｜第四冊：民國～當代東亞";
+  document.getElementById("scopeBadge").textContent = currentVol === 3
+    ? "商周至隋唐・宋元明清・晚清變局"
+    : "民國建立與民初・北伐抗日與國共・中共與當代東亞";
+  document.getElementById("coverageBadge").textContent = `資料完整度：${nodeToStations.size}/${N.length} 節點`;
+
+  lineLegend.innerHTML = lines.map(l => {
+    const activeCls = currentLine === l.id ? " active" : (currentLine ? " dim" : "");
+    return `<button type="button" class="line-pill${activeCls}" data-line="${l.id}">
+      <span class="line-code" style="background:${l.color}">${l.id}</span>
+      <span>${l.name}</span>
+    </button>`;
+  }).join("");
+  lineLegend.querySelectorAll(".line-pill").forEach(btn => {
+    btn.onclick = () => {
+      currentLine = currentLine === btn.dataset.line ? "" : btn.dataset.line;
+      syncSelectors();
+      renderMap();
+    };
+  });
+
+  const visibleStations = currentLine
+    ? volStations.filter(s => s.lines.includes(currentLine))
+    : volStations;
+  const lineTitle = currentLine ? lines.find(l => l.id === currentLine)?.name : "全線";
+  statusText.innerHTML = `<b>${lineTitle}</b> · ${visibleStations.length} 站 · 點站名看重點整理與比較表`;
+
+  let svgHtml = `<rect x="0" y="0" width="1280" height="850" fill="#ffffff"/>`;
+
+  lines.forEach(l => {
+    svgHtml += `<text x="18" y="${l.y + 4}" font-size="11.5" font-weight="800" fill="${l.color}" opacity="0.8">${l.id}</text>`;
+  });
+
+  lines.forEach(l => {
+    const pts = volStations.filter(s => s.lines.includes(l.id)).sort((a, b) => a.x - b.x);
+    const dim = currentLine && currentLine !== l.id ? " dim" : "";
+    const d = buildTrackPath(pts);
+    if (d) {
+      svgHtml += `<path class="track-path${dim}" d="${d}" stroke="${l.color}" opacity="0.88"/>`;
+    }
+  });
+
+  volStations.forEach(st => {
+    const active = !currentLine || st.lines.includes(currentLine);
+    const dim = active ? "" : " dim";
+    const isXfer = st.lines.length > 1;
+    const primaryColor = lineColorMap[st.lines[0]] || "#102337";
+    const { hasTbl, hasHl } = stationMeta(st);
+
+    let ringSvg = "";
+    if (isXfer) {
+      ringSvg = `
+        <rect class="st-ring" x="-16" y="-9" width="32" height="18" rx="9" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+        <circle cx="-7" cy="0" r="4.5" fill="${lineColorMap[st.lines[0]]}"/>
+        <circle cx="7" cy="0" r="4.5" fill="${lineColorMap[st.lines[1]]}"/>
+      `;
+    } else {
+      const hlStroke = (kwHighlight && hasHl) ? "#dc2626" : primaryColor;
+      const hlFill = (kwHighlight && hasHl) ? "#fef2f2" : "#ffffff";
+      ringSvg = `<circle class="st-ring" cx="0" cy="0" r="9.5" fill="${hlFill}" stroke="${hlStroke}" stroke-width="4"/>`;
+    }
+
+    const badgeText = (kwHighlight && hasHl ? "★" : "") + (hasTbl ? "▦" : "");
+    const badgeSvg = badgeText
+      ? `<text x="16" y="-11" font-size="11" font-weight="700" fill="#dc2626">${badgeText}</text>`
+      : "";
+
+    svgHtml += `
+      <g class="station-g${dim}" data-id="${st.id}" transform="translate(${st.x},${st.y})" tabindex="0" role="button" aria-label="${st.title}">
+        ${ringSvg}
+        ${badgeSvg}
+        <text class="st-title" x="0" y="-19">${st.title}</text>
+        <text class="st-sub" x="0" y="29">${st.l1}</text>
+        <text class="st-sub" x="0" y="46">${st.l2}</text>
+      </g>
+    `;
+  });
+
+  svg.innerHTML = svgHtml;
+  svg.classList.toggle("mask-notes", maskNotes);
+
+  svg.querySelectorAll(".station-g").forEach(g => {
+    g.onclick = () => openStation(g.dataset.id);
+    g.onkeydown = e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openStation(g.dataset.id);
+      }
+    };
+  });
+}
+
+function syncSelectors() {
+  const lines = METRO_LINES[currentVol];
+  lineSelect.innerHTML = '<option value="">全部路線</option>' +
+    lines.map(l => `<option value="${l.id}"${currentLine === l.id ? " selected" : ""}>${l.id} ${l.name}</option>`).join("");
+
+  const volStations = STATIONS.filter(s => s.vol === currentVol && (!currentLine || s.lines.includes(currentLine)));
+  stationSelect.innerHTML = '<option value="">選站導覽（' + volStations.length + ' 站）</option>' +
+    volStations.map(s => `<option value="${s.id}">${s.title}</option>`).join("");
+}
+
+function applyZoom(scale) {
+  zoomScale = Math.max(0.75, Math.min(2.2, scale));
+  svgStage.style.width = (zoomScale * 100) + "%";
+  document.getElementById("zFit").classList.toggle("active", Math.abs(zoomScale - 1) < 0.05);
+  document.getElementById("zRead").classList.toggle("active", Math.abs(zoomScale - 1.45) < 0.05);
+}
+document.getElementById("zOut").onclick = () => applyZoom(zoomScale - 0.2);
+document.getElementById("zIn").onclick = () => applyZoom(zoomScale + 0.2);
+document.getElementById("zFit").onclick = () => { applyZoom(1); svgViewport.scrollTo({ left: 0, top: 0, behavior: "smooth" }); };
+document.getElementById("zRead").onclick = () => applyZoom(1.45);
+
+function enableLightDismissFallback(dialog) {
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", e => { pressedOutside = outside(e); });
+    dialog.addEventListener("pointerup", e => { if (pressedOutside && outside(e)) dialog.close(); });
+  }
+}
+
+const stationDialog = document.getElementById("stationDialog");
+const tblMenuDialog = document.getElementById("tblMenuDialog");
+const tblDialog = document.getElementById("tblDialog");
+const diagDialog = document.getElementById("diagDialog");
+[stationDialog, tblMenuDialog, tblDialog, diagDialog].forEach(enableLightDismissFallback);
+
+document.getElementById("sdClose").onclick = () => stationDialog.close();
+document.getElementById("tmClose").onclick = () => tblMenuDialog.close();
+document.getElementById("tdClose").onclick = () => tblDialog.close();
+document.getElementById("ddClose").onclick = () => diagDialog.close();
+
+function buildStationDiagramSvg(st, members) {
+  const picks = members.slice(0, 4);
+  const cols = picks.length || 1;
+  const W = 720, H = 248;
+  const KIND_STYLE = {
+    theme: { stroke: "#a78bfa", fill: "#2e1065", badge: "#c4b5fd", name: "主題" },
+    time:  { stroke: "#38bdf8", fill: "#0c2d48", badge: "#7dd3fc", name: "年代" },
+    point: { stroke: "#fbbf24", fill: "#451a03", badge: "#fde68a", name: "重點" },
+    ex:    { stroke: "#34d399", fill: "#064e3b", badge: "#6ee7b7", name: "實例" }
+  };
+  const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const trunc = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+  const wrapCircleLabel = s => {
+    const t = String(s || "").trim();
+    if (t.length <= 6) return [t];
+    const sp = t.indexOf(" ");
+    if (sp > 0 && sp <= 6) return [t.slice(0, sp), trunc(t.slice(sp + 1), 7)];
+    return [t.slice(0, 6), trunc(t.slice(6), 6)];
+  };
+
+  let nodesSvg = "";
+  const stepX = W / cols;
+  picks.forEach((m, i) => {
+    const cx = stepX * (i + 0.5);
+    const cy = 112;
+    const p = KIND_STYLE[m.kind] || KIND_STYLE.point;
+    const isExam = m.hlk === "hl" || m.hlk === "hb";
+    const lines = wrapCircleLabel(m.label);
+    const labelSvg = lines.length === 1
+      ? `<text x="${cx}" y="${cy + 10}" text-anchor="middle" font-size="13" font-weight="800" fill="#f8fafc">${esc(lines[0])}</text>`
+      : `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#f8fafc">${esc(lines[0])}</text>
+         <text x="${cx}" y="${cy + 20}" text-anchor="middle" font-size="12" font-weight="800" fill="#f8fafc">${esc(lines[1])}</text>`;
+    if (i < cols - 1) {
+      const nx = stepX * (i + 1.5);
+      nodesSvg += `<line x1="${cx + 56}" y1="${cy}" x2="${nx - 56}" y2="${cy}" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 5"/>`;
+      nodesSvg += `<polygon points="${nx - 54},${cy} ${nx - 62},${cy - 5} ${nx - 62},${cy + 5}" fill="#34d399"/>`;
+    }
+    nodesSvg += `
+      <circle cx="${cx}" cy="${cy}" r="56" fill="${p.fill}" opacity="0.5"/>
+      <circle cx="${cx}" cy="${cy}" r="46" fill="#0f243d" stroke="${p.stroke}" stroke-width="3.5"/>
+      <text x="${cx}" y="${cy - 16}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${p.badge}">${isExam ? "★ " : ""}${esc(p.name)}</text>
+      ${labelSvg}
+      <text x="${cx}" y="${cy + 66}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#cbd5e1">${esc(trunc(m.sub || "", 14))}</text>
+    `;
+  });
+
+  const legendSvg = `
+    <g transform="translate(18, 22)" font-size="11.5" font-weight="700">
+      <circle cx="6" cy="-4" r="5" fill="#a78bfa"/><text x="16" y="0" fill="#c4b5fd">主題</text>
+      <circle cx="66" cy="-4" r="5" fill="#38bdf8"/><text x="76" y="0" fill="#7dd3fc">年代</text>
+      <circle cx="126" cy="-4" r="5" fill="#fbbf24"/><text x="136" y="0" fill="#fde68a">重點</text>
+      <circle cx="186" cy="-4" r="5" fill="#34d399"/><text x="196" y="0" fill="#6ee7b7">實例</text>
+      <text x="242" y="0" fill="#fda4af">★＝比較表必考</text>
+    </g>
+  `;
+
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bgGlow" cx="50%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#0f243d" stop-opacity="1"/>
+      </radialGradient>
+    </defs>
+    <rect width="${W}" height="${H}" rx="12" fill="url(#bgGlow)"/>
+    <circle cx="660" cy="48" r="2.5" fill="#34d399" opacity="0.4"/>
+    <circle cx="190" cy="170" r="1.8" fill="#a78bfa" opacity="0.4"/>
+    <circle cx="540" cy="32" r="2" fill="#fbbf24" opacity="0.35"/>
+    ${legendSvg}
+    ${nodesSvg}
+    <rect x="0" y="${H - 42}" width="${W}" height="42" fill="#163252"/>
+    <text x="${W / 2}" y="${H - 16}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#e2e8f0">${esc(st.l1)} ｜ ${esc(st.l2)}</text>
+  </svg>`;
+}
+
+function fmtNote(raw) {
+  if (!raw) return "";
+  const fmtSentences = txt => {
+    const parts = txt.trim()
+      .replace(/。(?=[^s」』）)])/g, "。\n")
+      .split(/\n+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    return parts.map(p => {
+      const m = p.match(/^([一-龥A-Za-z0-9]{1,8}[：＝])([sS]*)$/);
+      return m ? `<p><span class="note-lbl">${m[1]}</span>${m[2]}</p>` : `<p>${p}</p>`;
+    }).join("");
+  };
+  const parts = raw.split(/(?=[①-⑳])/).filter(Boolean);
+  if (parts.length <= 1 && !/^[①-⑳]/.test(raw)) {
+    return fmtSentences(raw);
+  }
+  const lead = !/^[①-⑳]/.test(parts[0]) ? parts.shift() : "";
+  let out = lead && lead.trim() ? fmtSentences(lead) : "";
+  if (parts.length) {
+    out += '<ol class="note-list">' + parts.map(p => {
+      const m = p.match(/^([①-⑳])s*([sS]*)$/);
+      return m ? `<li><span class="note-num">${m[1]}</span><span>${m[2].trim()}</span></li>` : `<li><span>${p.trim()}</span></li>`;
+    }).join("") + '</ol>';
+  }
+  return out;
+}
+
+function openStation(stationId, focusNodeId) {
+  const st = stationMap.get(stationId);
+  if (!st) return;
+
+  if (st.vol !== currentVol) {
+    currentVol = st.vol;
+    currentLine = "";
+    document.querySelectorAll(".vol-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.vol) === currentVol));
+    syncSelectors();
+    renderMap();
+  }
+
+  const lines = METRO_LINES[st.vol];
+  const lineBadges = st.lines.map(lid => {
+    const l = lines.find(x => x.id === lid);
+    return l ? `<span class="line-code" style="background:${l.color}">${l.id} ${l.name}</span>` : "";
+  }).join(" ");
+
+  document.getElementById("sdCrumb").innerHTML = `${st.vol === 3 ? "第三冊（商周～晚清）" : "第四冊（民國～當代）"} · ${lineBadges}`;
+  document.getElementById("sdTitle").textContent = st.title;
+
+  const members = st.memberIds.map(id => nodeMap.get(id)).filter(Boolean);
+  const memberHtml = members.map(n => {
+    const km = KIND_META[n.kind] || KIND_META.point;
+    const hlCls = n.hlk === "hl" ? " is-hl" : (n.hlk === "hb" ? " is-hb" : "");
+    const focusBorder = focusNodeId === n.id ? ' style="box-shadow:0 0 0 2.5px #2563eb"' : "";
+    const nodeRels = [];
+    for (const [u, v, relLabel] of E) {
+      if (u === n.id && nodeMap.has(v)) nodeRels.push({ dir: "→", target: nodeMap.get(v), label: relLabel });
+      else if (v === n.id && nodeMap.has(u)) nodeRels.push({ dir: "←", target: nodeMap.get(u), label: relLabel });
+    }
+    const relsHtml = nodeRels.length ? `<div class="m-rels">${nodeRels.map(r => {
+      const targetSt = (nodeToStations.get(r.target.id) || [])[0];
+      const titleTip = r.label ? `（${r.label}）` : "";
+      return `<button type="button" class="m-rel-chip" data-st="${targetSt ? targetSt.id : ""}" data-nid="${r.target.id}" title="${targetSt ? "前往：" + targetSt.title : ""}">${r.dir} ${r.target.label}${titleTip}</button>`;
+    }).join("")}</div>` : "";
+    return `
+      <div class="m-card${hlCls}"${focusBorder}>
+        <div class="m-top">
+          <span class="m-kind" style="background:${km.color}">${km.label}</span>
+          <span class="m-label">${n.label}</span>
+        </div>
+        ${n.sub ? `<div class="m-sub">${n.sub}</div>` : ""}
+        ${n.note ? `<div class="m-note">${fmtNote(n.note)}</div>` : ""}
+        ${relsHtml}
+      </div>
+    `;
+  }).join("");
+
+  const relatedStations = new Map();
+  const memberSet = new Set(st.memberIds);
+  for (const [u, v, relLabel] of E) {
+    let targetId = null;
+    if (memberSet.has(u) && !memberSet.has(v)) targetId = v;
+    else if (memberSet.has(v) && !memberSet.has(u)) targetId = u;
+    if (targetId && nodeToStations.has(targetId)) {
+      for (const targetSt of nodeToStations.get(targetId)) {
+        if (targetSt.id !== st.id && !relatedStations.has(targetSt.id)) {
+          relatedStations.set(targetSt.id, { st: targetSt, label: relLabel || "關聯" });
+        }
+      }
+    }
+  }
+  const xferHtml = [...relatedStations.values()].map(({ st: ts, label }) => `
+    <button type="button" class="xfer-btn" data-st="${ts.id}">
+      <span>🚇 ${ts.title}</span>
+      <span style="font-size:11px;color:var(--muted)">${label}</span>
+    </button>
+  `).join("");
+
+  const tblKeys = [...new Set(members.map(m => m.tbl).filter(k => k && TABLES[k]))];
+  const tblHtml = tblKeys.map(k => {
+    const T = TABLES[k];
+    return `
+      <div class="tbl-preview-card">
+        <div class="tbl-preview-head">
+          <strong>▦ ${T.title}</strong>
+          <button type="button" class="tbl-open-btn" data-tbl="${k}">放大互動篩選</button>
+        </div>
+        <div class="tbl-wrap">${T.html}</div>
+      </div>
+    `;
+  }).join("");
+
+  const tips = STATION_TIPS[st.id] || [];
+  const tipHtml = tips.length ? `
+    <div class="mnemonic-box">
+      <div class="mn-title">🧠 記憶口訣（來自《國中社會全冊刷題王》）</div>
+      ${tips.map(t => `<div class="mn-item">${t}</div>`).join("")}
+    </div>
+  ` : "";
+
+  const diagSvg = buildStationDiagramSvg(st, members);
+  document.getElementById("sdBody").innerHTML = `
+    <div class="diag-card">
+      <div class="diag-head">
+        <strong>🎨 ${st.title}：核心脈絡圖解</strong>
+        <button type="button" class="diag-zoom-btn" id="btnDiagZoom">放大圖解</button>
+      </div>
+      <div class="diag-stage">${diagSvg}</div>
+    </div>
+    ${tipHtml}
+    <div>
+      <div class="sec-title">📌 本站收錄考點（共 ${members.length} 筆原始節點）</div>
+      <div class="member-grid">${memberHtml}</div>
+    </div>
+    ${xferHtml ? `<div><div class="sec-title">🔀 轉乘與關聯車站</div><div class="xfer-list">${xferHtml}</div></div>` : ""}
+    ${tblHtml ? `<div><div class="sec-title">▦ 相關比較表（${tblKeys.length} 張）</div>${tblHtml}</div>` : ""}
+  `;
+
+  document.getElementById("btnDiagZoom").onclick = () => {
+    document.getElementById("ddTitle").textContent = st.title + "：核心脈絡圖解";
+    document.getElementById("ddBody").innerHTML = diagSvg;
+    diagDialog.showModal();
+  };
+
+  document.getElementById("sdBody").querySelectorAll(".xfer-btn, .m-rel-chip").forEach(btn => {
+    btn.onclick = () => { if (btn.dataset.st) openStation(btn.dataset.st, btn.dataset.nid); };
+  });
+  document.getElementById("sdBody").querySelectorAll(".tbl-open-btn").forEach(btn => {
+    btn.onclick = () => openTableModal(btn.dataset.tbl);
+  });
+
+  if (!stationDialog.open) stationDialog.showModal();
+}
+
+const OVL_REGIMES = [
+  ["商周",["商","西周","東周"]],["秦漢",["秦","漢"]],["魏晉隋唐",["魏晉","北魏","隋","唐"]],
+  ["宋元",["宋","遼","金","元"]],["明清",["明","清"]],["晚清",["鴉片","自強","戊戌","辛亥"]],
+  ["民初北伐",["民國","袁世凱","五四","北伐"]],["抗戰國共",["抗戰","國共","中共"]]
+];
+
+function openTableMenu() {
+  document.getElementById("tmBody").innerHTML = TBL_GROUPS.map(([groupName, keys]) => {
+    const items = keys.filter(k => TABLES[k]).map(k =>
+      `<button type="button" class="tm-item" data-tbl="${k}">▦ ${TABLES[k].title}</button>`
+    ).join("");
+    return `<div class="tm-group"><div class="tm-group-title">${groupName}</div><div class="tm-grid">${items}</div></div>`;
+  }).join("");
+  document.getElementById("tmBody").querySelectorAll(".tm-item").forEach(btn => {
+    btn.onclick = () => {
+      tblMenuDialog.close();
+      openTableModal(btn.dataset.tbl);
+    };
+  });
+  tblMenuDialog.showModal();
+}
+
+function openTableModal(tblKey) {
+  const T = TABLES[tblKey];
+  if (!T) return;
+  document.getElementById("tdTitle").textContent = "▦ " + T.title;
+
+  const regs = OVL_REGIMES.filter(([, ks]) => ks.some(k => T.html.includes(k)));
+  const dv = document.createElement("div");
+  dv.innerHTML = T.html;
+  const JUNK1 = new Set(["多","少","例","人","年","大","小","前","後","中","的","有","無"]);
+  const freq = new Map();
+  dv.querySelectorAll(".hl,.hb").forEach(s => {
+    s.textContent.split(/[\s（）()、，,．。・／/→➡↔；;：:「」『』★＝=＋+—–\-～~｜|]+/).forEach(w => {
+      if (!w || w.length > 7 || /^\d+(年|世紀)?$/.test(w)) return;
+      if (w.length === 1 && JUNK1.has(w)) return;
+      freq.set(w, (freq.get(w) || 0) + 1);
+    });
+  });
+  const kws = [...freq.entries()]
+    .filter(([w]) => !regs.some(([n2, ks]) => n2 === w || ks.includes(w)))
+    .filter(([w]) => w.length > 1)
+    .sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)
+    .slice(0, 12).map(([w]) => w);
+
+  const chipDefs = [
+    ...regs.map(([n2, ks]) => ({ l: n2, ks })),
+    ...kws.map(w => ({ l: w, ks: [w] }))
+  ];
+  const chipsHtml = chipDefs.length
+    ? `<div class="o-chips">${chipDefs.map(c => `<span class="o-chip" data-r="${c.l}">${c.l}</span>`).join("")}<span class="o-chip" data-r="">全部顯示</span></div>`
+    : "";
+
+  const tdBody = document.getElementById("tdBody");
+  tdBody.innerHTML = `${chipsHtml}<div class="tbl-wrap">${T.html}</div>`;
+
+  const tb2 = tdBody.querySelector("table");
+  const keysOf = l => (chipDefs.find(c => c.l === l) || { ks: [l] }).ks;
+  const active = new Set();
+  const apply = () => {
+    const keys = [...active].flatMap(keysOf);
+    [...tb2.rows].forEach((row, i) => {
+      [...row.cells].forEach(cell => cell.classList.remove("k-hit"));
+      if (i === 0 || row.cells.length === 1 || row.querySelector(".grp")) { row.style.opacity = ""; return; }
+      if (!keys.length) { row.style.opacity = ""; return; }
+      const hit = keys.some(k => row.textContent.includes(k));
+      row.style.opacity = hit ? "" : "0.22";
+      if (hit) [...row.cells].forEach(cell => { if (keys.some(k => cell.textContent.includes(k))) cell.classList.add("k-hit"); });
+    });
+    tdBody.querySelectorAll(".o-chip").forEach(c => c.classList.toggle("on", active.has(c.dataset.r)));
+  };
+  tdBody.querySelectorAll(".o-chip").forEach(c => {
+    c.onclick = () => {
+      const r = c.dataset.r;
+      if (!r) active.clear();
+      else active.has(r) ? active.delete(r) : active.add(r);
+      apply();
+    };
+  });
+
+  tblDialog.showModal();
+}
+
+const searchInput = document.getElementById("searchInput");
+const searchClear = document.getElementById("searchClear");
+const searchResults = document.getElementById("searchResults");
+
+function runSearch(q) {
+  const tokens = normS(q).split(/[\s\-+]+/).filter(Boolean);
+  searchClear.classList.toggle("show", q.trim().length > 0);
+  if (!tokens.length) {
+    searchResults.classList.remove("show");
+    searchResults.innerHTML = "";
+    return;
+  }
+  const hits = N.filter(n => {
+    const hay = normS(n.label + " " + (n.sub || "") + " " + (n.note || ""));
+    return tokens.every(t => hay.includes(t));
+  }).slice(0, 18);
+
+  if (!hits.length) {
+    searchResults.innerHTML = '<div class="sr-item"><span class="sr-sub">找不到符合的考點</span></div>';
+  } else {
+    searchResults.innerHTML = hits.map(n => {
+      const st = (nodeToStations.get(n.id) || [])[0];
+      return `<div class="sr-item" data-st="${st ? st.id : ""}" data-nid="${n.id}">
+        <div class="sr-top"><span>${n.label}</span><span style="font-size:11px;color:var(--blue);margin-left:auto">🚇 ${st ? st.title : ""}</span></div>
+        <div class="sr-sub">${n.sub || ""}</div>
+      </div>`;
+    }).join("");
+  }
+  searchResults.classList.add("show");
+  searchResults.querySelectorAll(".sr-item[data-st]").forEach(el => {
+    el.onclick = () => {
+      if (el.dataset.st) openStation(el.dataset.st, el.dataset.nid);
+      searchResults.classList.remove("show");
+    };
+  });
+}
+
+searchInput.addEventListener("input", e => runSearch(e.target.value));
+searchInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    const first = searchResults.querySelector(".sr-item[data-st]");
+    if (first && first.dataset.st) {
+      openStation(first.dataset.st, first.dataset.nid);
+      searchResults.classList.remove("show");
+    }
+  }
+});
+searchClear.onclick = () => { searchInput.value = ""; runSearch(""); searchInput.focus(); };
+document.addEventListener("click", e => {
+  if (!e.target.closest(".search-wrap")) searchResults.classList.remove("show");
+});
+
+document.querySelectorAll(".vol-btn").forEach(btn => {
+  btn.onclick = () => {
+    currentVol = Number(btn.dataset.vol);
+    currentLine = "";
+    document.querySelectorAll(".vol-btn").forEach(b => b.classList.toggle("active", b === btn));
+    syncSelectors();
+    renderMap();
+  };
+});
+lineSelect.onchange = () => { currentLine = lineSelect.value; syncSelectors(); renderMap(); };
+stationSelect.onchange = () => { if (stationSelect.value) openStation(stationSelect.value); stationSelect.value = ""; };
+document.getElementById("btnTables").onclick = openTableMenu;
+document.getElementById("btnKw").onclick = function() {
+  kwHighlight = !kwHighlight;
+  this.classList.toggle("on", kwHighlight);
+  renderMap();
+};
+document.getElementById("btnMask").onclick = function() {
+  maskNotes = !maskNotes;
+  this.classList.toggle("on", maskNotes);
+  this.textContent = maskNotes ? "顯示註解" : "遮住註解";
+  renderMap();
+};
+document.getElementById("btnRandom").onclick = () => {
+  const pool = STATIONS.filter(s => s.vol === currentVol && (!currentLine || s.lines.includes(currentLine)));
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  if (pick) openStation(pick.id);
+};
+
+document.getElementById("tblCount").textContent = Object.keys(TABLES).length;
+syncSelectors();
+renderMap();
+</script>
+</body>
+</html>

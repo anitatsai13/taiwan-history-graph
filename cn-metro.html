@@ -211,9 +211,33 @@ dialog#tblDialog{width:min(1160px, 96vw)}
 
 .dlg-body{padding:24px 28px; overflow-y:auto; flex:1 1 auto; display:flex; flex-direction:column; gap:20px; font-size:16px; font-weight:500}
 .sum-box{
-  background:#f1f5f9; border-left:4px solid var(--navy); padding:14px 16px; border-radius:0 10px 10px 0;
-  font-size:16px; line-height:1.75; font-weight:500;
+  background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid #2563eb; padding:14px 18px; border-radius:12px;
+  font-size:16px; line-height:1.75; font-weight:500; color:#1e293b; flex:none;
 }
+.sum-box .sum-head{font-size:15px; font-weight:800; color:#1d4ed8; margin-bottom:4px; display:flex; align-items:center; gap:6px}
+.details-box{
+  border:1px solid #cbd5e1; border-radius:12px; background:#f8fafc; overflow:hidden; flex:none;
+}
+.details-box summary{
+  padding:12px 16px; font-size:15.5px; font-weight:800; color:#0f172a; cursor:pointer;
+  user-select:none; list-style:none; display:flex; align-items:center; justify-content:space-between;
+}
+.details-box summary::-webkit-details-marker{display:none}
+.details-box summary::after{content:"＋ 展開細節"; font-size:13px; font-weight:700; color:#2563eb}
+.details-box[open] summary{border-bottom:1px solid #e2e8f0; background:#f1f5f9}
+.details-box[open] summary::after{content:"－ 收合"}
+.details-box .details-inner{padding:14px 16px; background:#ffffff}
+.dlg-foot{
+  padding:14px 24px; background:#f8fafc; border-top:1px solid var(--hairline);
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex:none;
+}
+.nav-step-btn{
+  border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; padding:8px 16px; border-radius:10px;
+  font-size:14.5px; font-weight:700; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:6px;
+}
+.nav-step-btn:hover:not(:disabled){background:#e0f2fe; border-color:#38bdf8; color:#0369a1}
+.nav-step-btn:disabled{opacity:.38; cursor:not-allowed}
+.nav-step-pos{font-size:13.5px; font-weight:700; color:#64748b}
 .mnemonic-box{
   background:#fefce8; border:1px solid #fde047; border-left:4px solid #eab308;
   border-radius:12px; padding:14px 18px; display:flex; flex-direction:column; gap:6px; flex:none;
@@ -243,7 +267,9 @@ dialog#diagDialog svg{width:100%; height:auto; display:block}
 .m-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
 .m-kind{font-size:12px; font-weight:700; padding:2px 9px; border-radius:9999px; color:#fff}
 .m-label{font-size:17px; font-weight:800}
-.m-sub{font-size:14px; font-weight:600; color:var(--muted)}
+.m-sub{font-size:13.5px; font-weight:600; color:var(--muted); display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:2px}
+.m-era{background:#e0f2fe; color:#0369a1; font-size:12px; font-weight:700; padding:1px 8px; border-radius:6px; white-space:nowrap}
+.m-topic{background:#f1f5f9; color:#334155; font-size:12px; font-weight:700; padding:1px 8px; border-radius:6px}
 .m-note{font-size:15.5px; font-weight:500; line-height:1.75; color:#1e293b; margin-top:4px; display:flex; flex-direction:column; gap:6px}
 .m-note p{margin:0}
 .m-note .note-list{margin:2px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px}
@@ -302,6 +328,88 @@ dialog#diagDialog svg{width:100%; height:auto; display:block}
 }
 .o-chip.on{background:var(--navy); color:#fff; border-color:var(--navy); font-weight:700}
 .k-hit{background:#fef08a !important}
+
+/* ===== Side AI Tutor Drawer ===== */
+.ai-fab{
+  position:fixed; right:22px; bottom:22px; z-index:45;
+  background:linear-gradient(135deg,#102337,#1d4ed8); color:#fff;
+  border:none; border-radius:9999px; padding:12px 20px; font-size:15px; font-weight:800;
+  font-family:inherit; cursor:pointer; display:inline-flex; align-items:center; gap:8px;
+  box-shadow:0 10px 28px rgba(16,35,55,.32); transition:transform .15s;
+}
+.ai-fab:hover{transform:translateY(-2px)}
+.dlg-ai-btn{
+  border:1px solid rgba(255,255,255,.28); background:rgba(52,211,153,.2); color:#6ee7b7;
+  padding:6px 13px; border-radius:9999px; font-size:13.5px; font-weight:700; cursor:pointer;
+  font-family:inherit; display:inline-flex; align-items:center; gap:5px; margin-left:auto; margin-right:8px;
+}
+.dlg-ai-btn:hover{background:rgba(52,211,153,.34); color:#fff}
+
+#aiDrawer{
+  position:fixed; top:64px; right:16px; bottom:16px; left:auto; margin:0;
+  width:min(400px, calc(100vw - 24px)); height:auto; max-height:none;
+  border:1px solid #cbd5e1; border-radius:18px; background:#fff; color:var(--ink);
+  box-shadow:0 20px 50px rgba(15,23,42,.28); padding:0; overflow:hidden;
+  display:none; flex-direction:column; z-index:100;
+}
+dialog#aiDrawer[open]{display:flex}
+dialog#aiDrawer::backdrop{background:rgba(15,23,42,.22); backdrop-filter:none}
+.ai-head{
+  padding:14px 18px; background:var(--navy); color:#fff;
+  display:flex; align-items:center; justify-content:space-between; gap:8px; flex:none;
+}
+.ai-head-title{display:flex; flex-direction:column; gap:2px}
+.ai-head-title strong{font-size:16px; font-weight:800}
+.ai-head-title span{font-size:12px; color:#93c5fd}
+.ai-head-actions{display:flex; align-items:center; gap:6px}
+.ai-key-btn{
+  border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.1); color:#fff;
+  padding:4px 9px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; font-family:inherit;
+}
+.ai-key-btn:hover{background:rgba(255,255,255,.2)}
+.ai-key-bar{
+  padding:10px 14px; background:#fefce8; border-bottom:1px solid #fde047;
+  display:none; flex-direction:column; gap:6px; flex:none;
+}
+.ai-key-bar.show{display:flex}
+.ai-key-row{display:flex; gap:6px}
+.ai-key-row input{
+  flex:1; padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-size:13px; font-family:inherit;
+}
+.ai-key-row button{
+  border:none; background:var(--navy); color:#fff; padding:6px 12px; border-radius:8px;
+  font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit;
+}
+.ai-quick{
+  padding:8px 14px; background:#f8fafc; border-bottom:1px solid #e2e8f0;
+  display:flex; flex-wrap:wrap; gap:6px; flex:none;
+}
+.ai-qchip{
+  border:1px solid #cbd5e1; background:#fff; color:#1e293b; padding:4px 10px; border-radius:9999px;
+  font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit;
+}
+.ai-qchip:hover{background:#e0f2fe; border-color:#38bdf8; color:#0369a1}
+.ai-msgs{
+  flex:1 1 auto; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:10px; background:#f8fafc;
+}
+.ai-msg{
+  max-width:90%; padding:10px 13px; border-radius:14px; font-size:14.5px; line-height:1.65; word-break:break-word;
+}
+.ai-msg.user{align-self:flex-end; background:#2563eb; color:#fff; border-bottom-right-radius:4px}
+.ai-msg.ai{align-self:flex-start; background:#fff; color:#1e293b; border:1px solid #e2e8f0; border-bottom-left-radius:4px}
+.ai-form{
+  padding:10px 12px; border-top:1px solid #e2e8f0; background:#fff; display:flex; gap:8px; flex:none;
+}
+.ai-form input{
+  flex:1; padding:9px 12px; border-radius:10px; border:1px solid #cbd5e1; font-size:14.5px; font-family:inherit; outline:none;
+}
+.ai-form input:focus{border-color:#2563eb}
+.ai-form button{
+  border:none; background:var(--navy); color:#fff; padding:9px 16px; border-radius:10px;
+  font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;
+}
+.ai-form button:disabled{opacity:.5; cursor:wait}
+
 </style>
 </head>
 <body>
@@ -388,9 +496,10 @@ dialog#diagDialog svg{width:100%; height:auto; display:block}
       <div class="dlg-crumb" id="sdCrumb"></div>
       <h1 id="sdTitle"></h1>
     </div>
-    <button type="button" class="dlg-close" id="sdClose" aria-label="關閉視窗">✕</button>
+    <button type="button" class="dlg-ai-btn" id="sdAiBtn">🤖 問這站 AI</button><button type="button" class="dlg-close" id="sdClose" aria-label="關閉視窗">✕</button>
   </div>
   <div class="dlg-body" id="sdBody"></div>
+  <div class="dlg-foot" id="sdFoot"></div>
 </dialog>
 
 <dialog id="tblMenuDialog" closedby="any" aria-labelledby="tmTitle">
@@ -424,6 +533,41 @@ dialog#diagDialog svg{width:100%; height:auto; display:block}
     <button type="button" class="dlg-close" id="ddClose" aria-label="關閉視窗">✕</button>
   </div>
   <div class="dlg-body" id="ddBody"></div>
+</dialog>
+
+
+<button type="button" id="aiFab" class="ai-fab" aria-label="開啟 AI 家教">🤖 問 AI 家教</button>
+
+<dialog id="aiDrawer" closedby="any" aria-label="AI 歷史家教">
+  <div class="ai-head">
+    <div class="ai-head-title">
+      <strong>🤖 AI 歷史小家教</strong>
+      <span id="aiCtxLabel">📍 隨時提問・1～6 冊歷史</span>
+    </div>
+    <div class="ai-head-actions">
+      <button type="button" id="aiKeyBtn" class="ai-key-btn">🔑 API Key</button>
+      <button type="button" id="aiCloseBtn" class="dlg-close" style="width:28px;height:28px;font-size:15px" aria-label="關閉 AI 家教">✕</button>
+    </div>
+  </div>
+  <div class="ai-key-bar" id="aiKeyBar">
+    <div style="font-size:12px;color:#854d0e;font-weight:700">輸入 Gemini API Key（與《全冊刷題王》共用，僅存於本機瀏覽器）：</div>
+    <div class="ai-key-row">
+      <input type="password" id="aiKeyInput" placeholder="AIza...">
+      <button type="button" id="aiKeySave">儲存</button>
+    </div>
+  </div>
+  <div class="ai-quick" id="aiQuick">
+    <button type="button" class="ai-qchip" data-q="用國中生聽得懂的故事講一次這站的重點與來龍去脈！">📖 講故事給我聽</button>
+    <button type="button" class="ai-qchip" data-q="這站有哪些段考最常考的陷阱或比較？">⚠️ 必考重點與陷阱</button>
+    <button type="button" class="ai-qchip" data-q="請針對這站出 1 題單選題考我（先別給答案，等我回答）！">✏️ 出 1 題考我</button>
+  </div>
+  <div class="ai-msgs" id="aiMsgs">
+    <div class="ai-msg ai">嗨！我是你的歷史小家教 👋<br>不管看到哪一站，只要有看不懂的名詞或因果關係，都可以直接點上方快捷按鈕或打字問我！</div>
+  </div>
+  <form class="ai-form" id="aiForm">
+    <input type="text" id="aiInput" placeholder="有問題隨時問（例：為什麼會有這件事？）" autocomplete="off">
+    <button type="submit" id="aiSend">發問</button>
+  </form>
 </dialog>
 
 <script>
@@ -1588,9 +1732,12 @@ const TBL_GROUPS = [
 ];
 
 const METRO_LINES = {"3":[{"id":"BR","name":"商周秦漢隋唐線","color":"#8d5b4c","y":110},{"id":"G","name":"宋元明清商貿線","color":"#16a34a","y":270},{"id":"O","name":"東西交流與社會線","color":"#e67e22","y":430},{"id":"BL","name":"晚清外患與條約線","color":"#2563eb","y":590},{"id":"R","name":"晚清救國運動線","color":"#dc2626","y":750}],"4":[{"id":"BL","name":"民初建國與新思潮線","color":"#2563eb","y":110},{"id":"G","name":"北伐十年與抗戰線","color":"#16a34a","y":270},{"id":"P","name":"國共內戰與中共早期線","color":"#9333ea","y":430},{"id":"R","name":"改革開放與當代中國線","color":"#dc2626","y":590},{"id":"O","name":"冷戰東亞與國際組織線","color":"#e67e22","y":750}]};
-const STATIONS = [{"id":"v3_feng","vol":3,"lines":["BR"],"x":120,"y":110,"title":"商周封建制度","l1":"西周分封・宗法禮樂","l2":"血緣嫡長子・階級嚴明","memberIds":["y01","y02","m5Feng","p5Shang","p5Zhou","e5Zong","e5Li","e5Class"]},{"id":"v3_qin","vol":3,"lines":["BR"],"x":320,"y":110,"title":"東周變法與秦集權","l1":"商鞅法治・秦廢封建郡縣","l2":"統一文字貨幣度量衡","memberIds":["y03","y04","p5East","e5Shang2","e5Hu","e5Bu","e5Si","y05","p5Qin","e5Huang","e5Jun","e5Tong","e5QinFall"]},{"id":"v3_xuan","vol":3,"lines":["BR"],"x":520,"y":110,"title":"漢察舉魏九品科舉","l1":"察舉孝廉→九品→科舉","l2":"破除世族・階層流動","memberIds":["m5Xuan","y07","p5Cha","e5Shi","y09","p5Jiu","e5Shang3","y12","p5Ke"]},{"id":"v3_silk","vol":3,"lines":["BR"],"x":720,"y":110,"title":"漢匈奴與絲路西域","l1":"長城農牧分界・張騫西域","l2":"絲綢西銷・佛教東傳","memberIds":["m5Min","p5Xiong","y06","e5Zhang","e5Silk"]},{"id":"v3_wei","vol":3,"lines":["BR"],"x":920,"y":110,"title":"永嘉南遷與北魏漢化","l1":"晉室南遷江南開發","l2":"孝文帝漢化・三大石窟","memberIds":["y10","p5Yong","y11","p5Bei","p5Fo","y08","e5Ku"]},{"id":"v3_tang","vol":3,"lines":["BR","G"],"x":1145,"y":270,"title":"天可汗與東亞文化圈","l1":"唐太宗胡漢一家・文成和親","l2":"大化革新・造紙術西傳","memberIds":["y13","p5Tian","e5Hu2","y14","e5Tubo","y15","e5Zhi","y16","m5Wen","e5Xuan2","e5Yi","p5Dong","e5Xin","e5Ri"]},{"id":"v3_song","vol":3,"lines":["G"],"x":120,"y":270,"title":"遼宋金對峙與澶淵","l1":"重文輕武・澶淵對等歲幣","l2":"靖康之禍・南宋偏安","memberIds":["m6Liao","y17","y18","y19","y20","p6Qidan","e6Yan","p6Bei","e6Chan","p6Jin","e6Jing","p6Nan"]},{"id":"v3_yuan","vol":3,"lines":["G"],"x":320,"y":270,"title":"蒙古西征與元四等人","l1":"成吉思汗三次西征","l2":"忽必烈統一・四等種族","memberIds":["m6Yuan","y21","y22","y23","p6Meng","e6Xi","p6YuanD","e6Zhong"]},{"id":"v3_song2","vol":3,"lines":["G"],"x":520,"y":270,"title":"宋元商業與理學","l1":"破坊市夜市・交子市舶司","l2":"朱熹理學・三大發明西傳","memberIds":["m6Eco","p6Nong","p6Shi","e6Fang","e6Qing2","e6Zhi2","p6Li","p6San"]},{"id":"v3_ming","vol":3,"lines":["G"],"x":720,"y":270,"title":"明清建立與清兵入關","l1":"朱元璋建明・成祖遷北京","l2":"李自成破京・1644清入關","memberIds":["m6Ming","y24","y27","y28","p6MingJ","e6Qian","e6Liu","p6Qing"]},{"id":"v3_silver","vol":3,"lines":["G"],"x":920,"y":270,"title":"朝貢海禁與白銀網","l1":"鄭和下西洋・美洲白銀","l2":"景德鎮瓷・明清海禁","memberIds":["m6Trade","y25","p6Chao","e6Zheng","p6Hai","p6Yin","e6Zhen"]},{"id":"v3_west","vol":3,"lines":["O"],"x":200,"y":430,"title":"利瑪竇與禮儀之爭","l1":"西學東漸譯幾何原本","l2":"禮儀之爭→1723雍正禁教","memberIds":["m6West","y26","y29","p6Li2","e6Ji","e6Hot","e6Rite","e6Suo"]},{"id":"v3_guang","vol":3,"lines":["O"],"x":580,"y":430,"title":"廣州一口與黑船事件","l1":"乾隆公行一口通商","l2":"1853美國黑船叩關日本","memberIds":["y30","p7Guang","y33","p7Hei"]},{"id":"v3_city","vol":3,"lines":["O"],"x":960,"y":430,"title":"晚清都市與婦女覺醒","l1":"上海租界・萬國公報","l2":"反纏足・興辦女學","memberIds":["m7Soc","p7City","e7Media","p7Woman"]},{"id":"v3_opium","vol":3,"lines":["BL"],"x":140,"y":590,"title":"鴉片戰爭與南京條約","l1":"1840林則徐→1842南京","l2":"割香港五口・四大特權","memberIds":["m7Chong","y31","y32","p7Opium","e7Nan","e7Priv"]},{"id":"v3_yingfa","vol":3,"lines":["BL"],"x":380,"y":590,"title":"英法聯軍與天津條約","l1":"1857英法聯軍・火燒圓明園","l2":"天津北京條約・公使駐京","memberIds":["y34","p7Ying"]},{"id":"v3_jiawu","vol":3,"lines":["BL"],"x":620,"y":590,"title":"清法甲午與瓜分風潮","l1":"1884清法・1894甲午","l2":"馬關割臺澎・勢力範圍","memberIds":["y37","y38","p7Jia","e7Ma","e7Gua"]},{"id":"v3_ba","vol":3,"lines":["BL"],"x":860,"y":590,"title":"義和團與八國聯軍","l1":"1900扶清滅洋攻北京","l2":"1901辛丑和約・外人駐兵","memberIds":["y40","y41","p7Ba","e7Xin"]},{"id":"v3_rie","vol":3,"lines":["BL"],"x":1060,"y":590,"title":"日俄戰爭與東北","l1":"1904日俄爭中國東北","l2":"立憲勝專制刺激立憲","memberIds":["y42","p7RiE"]},{"id":"v3_ziqiang","vol":3,"lines":["R"],"x":140,"y":750,"title":"自強運動（器物）","l1":"1861師夷長技・總理衙門","l2":"北洋艦隊甲午覆沒","memberIds":["m7Reform","y35","p7Ziqiang","e7Zong","e7Bei"]},{"id":"v3_meiji","vol":3,"lines":["R"],"x":380,"y":750,"title":"日本明治維新（制度）","l1":"1868全面西化・制度改革","l2":"亞洲首個近代化強國","memberIds":["y36","p7Meiji"]},{"id":"v3_wuxu","vol":3,"lines":["R"],"x":620,"y":750,"title":"戊戌變法（百日維新）","l1":"1898制度改革百日維新","l2":"創設京師大學堂","memberIds":["y39","p7Wu","e7Jing"]},{"id":"v3_geng","vol":3,"lines":["R"],"x":860,"y":750,"title":"庚子新政與立憲","l1":"慈禧廢科舉・編練新軍","l2":"預備立憲→皇族內閣失望","memberIds":["p7Geng","y43","p7Lixian"]},{"id":"v3_xinhai","vol":3,"lines":["BL","R"],"x":1145,"y":750,"title":"辛亥革命（1911）","l1":"保路運動→武昌起事","l2":"皇族內閣失民心・推翻清廷","memberIds":["y44"]},{"id":"v4_found","vol":4,"lines":["BL"],"x":140,"y":110,"title":"中華民國建立","l1":"1905同盟會→1911武昌","l2":"1912孫中山・臨時約法","memberIds":["m8Found","y42a","y45","p8Xin","e8Found","e8Lin"]},{"id":"v4_yuan","vol":4,"lines":["BL"],"x":380,"y":110,"title":"袁世凱與洪憲帝制","l1":"宋教仁遇刺→二次革命","l2":"二十一條・洪憲稱帝失敗","memberIds":["m8Yuan","y46","y47","y48","p8Yuan","e8Song","e8Er","e8Er2","e8Hong"]},{"id":"v4_jun","vol":4,"lines":["BL"],"x":620,"y":110,"title":"軍閥割據與南北分裂","l1":"1917護法・廣州政府","l2":"軍閥混戰民生疾苦","memberIds":["y49","p8Jun"]},{"id":"v4_xinwen","vol":4,"lines":["BL"],"x":860,"y":110,"title":"新文化運動","l1":"新青年民主科學・北大","l2":"胡適白話文・魯迅狂人日記","memberIds":["m8New","p8Xinwen","e8Chen","e8Cai","e8Hu","e8Lu"]},{"id":"v4_wusi","vol":4,"lines":["BL","G"],"x":1145,"y":270,"title":"五四運動與社會變遷","l1":"1919巴黎和會山東權益","l2":"1921中共成立・婦女解放","memberIds":["y50","y51","p8Wusi","e8Paris","p8Woman"]},{"id":"v4_bei","vol":4,"lines":["G"],"x":130,"y":270,"title":"聯俄容共與北伐統一","l1":"黃埔軍校・1927清黨","l2":"1928張學良歸順統一","memberIds":["m9Bei","y51a","p9Pre","e9Huang","y52","y53","y54","p9Bei","e9Qing","e9Ning","e9Zhang","e9San"]},{"id":"v4_ten","vol":4,"lines":["G"],"x":350,"y":270,"title":"十年建設與九一八","l1":"法幣與剿共長征","l2":"1931九一八・滿洲國","memberIds":["p9Ten","e9Fa","e9Jiao","y55","y56","p9Jiu","e9Man"]},{"id":"v4_xian","vol":4,"lines":["G"],"x":560,"y":270,"title":"西安事變（1936）","l1":"停止剿共・中共轉危為安","l2":"促成第二次國共合作","memberIds":["y57","p9Xian"]},{"id":"v4_qi","vol":4,"lines":["G"],"x":760,"y":270,"title":"七七事變與持久抗戰","l1":"1937淞滬會戰・南京大屠殺","l2":"遷都重慶持久抗戰","memberIds":["m9War","y58","p9Qi","e9Song","e9Nan","e9Chong"]},{"id":"v4_win","vol":4,"lines":["G"],"x":960,"y":270,"title":"珍珠港與抗戰勝利","l1":"1943平等新約・開羅雅爾達","l2":"1945原子彈日本投降","memberIds":["y59","y59a","y60","p9Zhen","e9Ping","e9Kai","e9Ya","e9Yuan"]},{"id":"v4_civil","vol":4,"lines":["P"],"x":160,"y":430,"title":"國共內戰與行憲遷臺","l1":"1946內戰馬歇爾失敗","l2":"1947行憲・1949遷臺","memberIds":["y61","y62","p10Civil","e9Mar","e10Con","e9Xian2"]},{"id":"v4_prc","vol":4,"lines":["P"],"x":440,"y":430,"title":"中共建政與三大改造","l1":"1949中華人民共和國","l2":"土改・消滅私營・思想改造","memberIds":["m10Prc","y63","p10Found"]},{"id":"v4_leap","vol":4,"lines":["P"],"x":720,"y":430,"title":"大躍進運動（1958）","l1":"超英趕美・人民公社","l2":"土法煉鋼→大饑荒慘敗","memberIds":["y65","p10Leap"]},{"id":"v4_cr","vol":4,"lines":["P"],"x":1000,"y":430,"title":"文化大革命（1966-76）","l1":"紅衛兵・破四舊批鬥","l2":"十年浩劫・四人幫","memberIds":["y67","p10Cr","e10Red","e10Gang"]},{"id":"v4_deng","vol":4,"lines":["R"],"x":160,"y":590,"title":"改革開放與經濟特區","l1":"1978鄧小平・經濟向右","l2":"深圳珠海汕頭廈門海南","memberIds":["m10Open","y69","p10Deng","e10Sez"]},{"id":"v4_tian","vol":4,"lines":["R"],"x":440,"y":590,"title":"六四天安門與中蘇","l1":"1989政治保守鎮壓","l2":"戈巴契夫訪中回溫","memberIds":["y71","p10Tian","e10Gor"]},{"id":"v4_back","vol":4,"lines":["R"],"x":720,"y":590,"title":"港澳回歸與入WTO","l1":"1997香港・1999澳門","l2":"特別行政區・加入WTO","memberIds":["y72","e10Back"]},{"id":"v4_now","vol":4,"lines":["R"],"x":1000,"y":590,"title":"當代挑戰與兩岸三階段","l1":"江胡習時代挑戰","l2":"兩岸武力→政治→交流","memberIds":["p10Now","p10Cross"]},{"id":"v4_cold","vol":4,"lines":["O"],"x":160,"y":750,"title":"韓戰與亞太圍堵","l1":"1950抗美援朝・救日本經濟","l2":"美日安保・中美共同防禦","memberIds":["m10Cold","y64","p10War","e10Seato2"]},{"id":"v4_viet","vol":4,"lines":["O"],"x":440,"y":750,"title":"越戰與中美蘇三角","l1":"1961越戰・1969珍寶島","l2":"1972尼克森・1979中美建交","memberIds":["y66","p10Viet","y68","e10Zhen","y68a","y70","p10Tri","e10Nixon"]},{"id":"v4_seato","vol":4,"lines":["O"],"x":720,"y":750,"title":"東南亞公約組織","l1":"1955軍事反共組織","l2":"1977冷戰局勢變化解散","memberIds":["p10Seato"]},{"id":"v4_asean","vol":4,"lines":["O","R"],"x":1145,"y":750,"title":"東南亞國協（ASEAN）","l1":"1967反共起家→十國整合","l2":"區域自由貿易組織","memberIds":["m10Org","p10Asean"]}];
+const STATIONS = [{"id":"v3_feng","vol":3,"lines":["BR"],"x":120,"y":110,"title":"商周封建制度","l1":"西周分封・宗法禮樂","l2":"血緣嫡長子・階級嚴明","memberIds":["y01","y02","m5Feng","p5Shang","p5Zhou","e5Zong","e5Li","e5Class"]},{"id":"v3_qin","vol":3,"lines":["BR"],"x":320,"y":110,"title":"東周變法與秦集權","l1":"商鞅法治・秦廢封建郡縣","l2":"統一文字貨幣度量衡","memberIds":["y03","y04","p5East","e5Shang2","e5Hu","e5Bu","e5Si","y05","p5Qin","e5Huang","e5Jun","e5Tong","e5QinFall"]},{"id":"v3_xuan","vol":3,"lines":["BR"],"x":520,"y":110,"title":"漢察舉魏九品科舉","l1":"察舉孝廉→九品→科舉","l2":"破除世族・階層流動","memberIds":["m5Xuan","y07","p5Cha","e5Shi","y09","p5Jiu","e5Shang3","y12","p5Ke"]},{"id":"v3_silk","vol":3,"lines":["BR"],"x":720,"y":110,"title":"漢匈奴與絲路西域","l1":"長城農牧分界・張騫西域","l2":"絲綢西銷・佛教東傳","memberIds":["m5Min","p5Xiong","y06","e5Zhang","e5Silk"]},{"id":"v3_wei","vol":3,"lines":["BR"],"x":920,"y":110,"title":"永嘉南遷與北魏漢化","l1":"晉室南遷江南開發","l2":"孝文帝漢化・三大石窟","memberIds":["y10","p5Yong","y11","p5Bei","p5Fo","y08","e5Ku"]},{"id":"v3_tang","vol":3,"lines":["BR","G"],"x":1145,"y":270,"title":"天可汗與東亞文化圈","l1":"唐太宗胡漢一家・文成和親","l2":"大化革新・造紙術西傳","memberIds":["y13","p5Tian","e5Hu2","y14","e5Tubo","y15","e5Zhi","y16","m5Wen","e5Xuan2","e5Yi","p5Dong","e5Xin","e5Ri"]},{"id":"v3_song","vol":3,"lines":["G"],"x":920,"y":270,"title":"遼宋金對峙與澶淵","l1":"重文輕武・澶淵對等歲幣","l2":"靖康之禍・南宋偏安","memberIds":["m6Liao","y17","y18","y19","y20","p6Qidan","e6Yan","p6Bei","e6Chan","p6Jin","e6Jing","p6Nan"]},{"id":"v3_song2","vol":3,"lines":["G"],"x":720,"y":270,"title":"宋元商業與理學","l1":"破坊市夜市・交子市舶司","l2":"朱熹理學・三大發明西傳","memberIds":["m6Eco","p6Nong","p6Shi","e6Fang","e6Qing2","e6Zhi2","p6Li","p6San"]},{"id":"v3_yuan","vol":3,"lines":["G"],"x":520,"y":270,"title":"蒙古西征與元四等人","l1":"成吉思汗三次西征","l2":"忽必烈統一・四等種族","memberIds":["m6Yuan","y21","y22","y23","p6Meng","e6Xi","p6YuanD","e6Zhong"]},{"id":"v3_ming","vol":3,"lines":["G"],"x":320,"y":270,"title":"明清建立與清兵入關","l1":"朱元璋建明・成祖遷北京","l2":"李自成破京・1644清入關","memberIds":["m6Ming","y24","y27","y28","p6MingJ","e6Qian","e6Liu","p6Qing"]},{"id":"v3_silver","vol":3,"lines":["G","O"],"x":145,"y":270,"title":"朝貢海禁與白銀網","l1":"鄭和下西洋・美洲白銀","l2":"景德鎮瓷・明清海禁","memberIds":["m6Trade","y25","p6Chao","e6Zheng","p6Hai","p6Yin","e6Zhen"]},{"id":"v3_west","vol":3,"lines":["O"],"x":145,"y":430,"title":"利瑪竇與禮儀之爭","l1":"西學東漸譯幾何原本","l2":"禮儀之爭→1723雍正禁教","memberIds":["m6West","y26","y29","p6Li2","e6Ji","e6Hot","e6Rite","e6Suo"]},{"id":"v3_guang","vol":3,"lines":["O"],"x":580,"y":430,"title":"廣州一口與黑船事件","l1":"乾隆公行一口通商","l2":"1853美國黑船叩關日本","memberIds":["y30","p7Guang","y33","p7Hei"]},{"id":"v3_city","vol":3,"lines":["O"],"x":960,"y":430,"title":"晚清都市與婦女覺醒","l1":"上海租界・萬國公報","l2":"反纏足・興辦女學","memberIds":["m7Soc","p7City","e7Media","p7Woman"]},{"id":"v3_opium","vol":3,"lines":["BL"],"x":140,"y":590,"title":"鴉片戰爭與南京條約","l1":"1840林則徐→1842南京","l2":"割香港五口・四大特權","memberIds":["m7Chong","y31","y32","p7Opium","e7Nan","e7Priv"]},{"id":"v3_yingfa","vol":3,"lines":["BL"],"x":380,"y":590,"title":"英法聯軍與天津條約","l1":"1857英法聯軍・火燒圓明園","l2":"天津北京條約・公使駐京","memberIds":["y34","p7Ying"]},{"id":"v3_jiawu","vol":3,"lines":["BL"],"x":620,"y":590,"title":"清法甲午與瓜分風潮","l1":"1884清法・1894甲午","l2":"馬關割臺澎・勢力範圍","memberIds":["y37","y38","p7Jia","e7Ma","e7Gua"]},{"id":"v3_ba","vol":3,"lines":["BL"],"x":860,"y":590,"title":"義和團與八國聯軍","l1":"1900扶清滅洋攻北京","l2":"1901辛丑和約・外人駐兵","memberIds":["y40","y41","p7Ba","e7Xin"]},{"id":"v3_rie","vol":3,"lines":["BL"],"x":1060,"y":590,"title":"日俄戰爭與東北","l1":"1904日俄爭中國東北","l2":"立憲勝專制刺激立憲","memberIds":["y42","p7RiE"]},{"id":"v3_ziqiang","vol":3,"lines":["R"],"x":140,"y":750,"title":"自強運動（器物）","l1":"1861師夷長技・總理衙門","l2":"北洋艦隊甲午覆沒","memberIds":["m7Reform","y35","p7Ziqiang","e7Zong","e7Bei"]},{"id":"v3_meiji","vol":3,"lines":["R"],"x":380,"y":750,"title":"日本明治維新（制度）","l1":"1868全面西化・制度改革","l2":"亞洲首個近代化強國","memberIds":["y36","p7Meiji"]},{"id":"v3_wuxu","vol":3,"lines":["R"],"x":620,"y":750,"title":"戊戌變法（百日維新）","l1":"1898制度改革百日維新","l2":"創設京師大學堂","memberIds":["y39","p7Wu","e7Jing"]},{"id":"v3_geng","vol":3,"lines":["R"],"x":860,"y":750,"title":"庚子新政與立憲","l1":"慈禧廢科舉・編練新軍","l2":"預備立憲→皇族內閣失望","memberIds":["p7Geng","y43","p7Lixian"]},{"id":"v3_xinhai","vol":3,"lines":["BL","R"],"x":1145,"y":750,"title":"辛亥革命（1911）","l1":"保路運動→武昌起事","l2":"皇族內閣失民心・推翻清廷","memberIds":["y44"]},{"id":"v4_found","vol":4,"lines":["BL"],"x":140,"y":110,"title":"中華民國建立","l1":"1905同盟會→1911武昌","l2":"1912孫中山・臨時約法","memberIds":["m8Found","y42a","y45","p8Xin","e8Found","e8Lin"]},{"id":"v4_yuan","vol":4,"lines":["BL"],"x":380,"y":110,"title":"袁世凱與洪憲帝制","l1":"宋教仁遇刺→二次革命","l2":"二十一條・洪憲稱帝失敗","memberIds":["m8Yuan","y46","y47","y48","p8Yuan","e8Song","e8Er","e8Er2","e8Hong"]},{"id":"v4_jun","vol":4,"lines":["BL"],"x":620,"y":110,"title":"軍閥割據與南北分裂","l1":"1917護法・廣州政府","l2":"軍閥混戰民生疾苦","memberIds":["y49","p8Jun"]},{"id":"v4_xinwen","vol":4,"lines":["BL"],"x":860,"y":110,"title":"新文化運動","l1":"新青年民主科學・北大","l2":"胡適白話文・魯迅狂人日記","memberIds":["m8New","p8Xinwen","e8Chen","e8Cai","e8Hu","e8Lu"]},{"id":"v4_wusi","vol":4,"lines":["BL","G"],"x":1145,"y":270,"title":"五四運動與社會變遷","l1":"1919巴黎和會山東權益","l2":"1921中共成立・婦女解放","memberIds":["y50","y51","p8Wusi","e8Paris","p8Woman"]},{"id":"v4_bei","vol":4,"lines":["G"],"x":950,"y":270,"title":"聯俄容共與北伐統一","l1":"黃埔軍校・1927清黨","l2":"1928張學良歸順統一","memberIds":["m9Bei","y51a","p9Pre","e9Huang","y52","y53","y54","p9Bei","e9Qing","e9Ning","e9Zhang","e9San"]},{"id":"v4_ten","vol":4,"lines":["G"],"x":750,"y":270,"title":"十年建設與九一八","l1":"法幣與剿共長征","l2":"1931九一八・滿洲國","memberIds":["p9Ten","e9Fa","e9Jiao","y55","y56","p9Jiu","e9Man"]},{"id":"v4_xian","vol":4,"lines":["G"],"x":550,"y":270,"title":"西安事變（1936）","l1":"停止剿共・中共轉危為安","l2":"促成第二次國共合作","memberIds":["y57","p9Xian"]},{"id":"v4_qi","vol":4,"lines":["G"],"x":350,"y":270,"title":"七七事變與持久抗戰","l1":"1937淞滬會戰・南京大屠殺","l2":"遷都重慶持久抗戰","memberIds":["m9War","y58","p9Qi","e9Song","e9Nan","e9Chong"]},{"id":"v4_win","vol":4,"lines":["G","P"],"x":145,"y":270,"title":"珍珠港與抗戰勝利","l1":"1943平等新約・開羅雅爾達","l2":"1945原子彈日本投降","memberIds":["y59","y59a","y60","p9Zhen","e9Ping","e9Kai","e9Ya","e9Yuan"]},{"id":"v4_civil","vol":4,"lines":["P"],"x":145,"y":430,"title":"國共內戰與行憲遷臺","l1":"1946內戰馬歇爾失敗","l2":"1947行憲・1949遷臺","memberIds":["y61","y62","p10Civil","e9Mar","e10Con","e9Xian2"]},{"id":"v4_prc","vol":4,"lines":["P"],"x":430,"y":430,"title":"中共建政與三大改造","l1":"1949中華人民共和國","l2":"土改・消滅私營・思想改造","memberIds":["m10Prc","y63","p10Found"]},{"id":"v4_leap","vol":4,"lines":["P"],"x":715,"y":430,"title":"大躍進運動（1958）","l1":"超英趕美・人民公社","l2":"土法煉鋼→大饑荒慘敗","memberIds":["y65","p10Leap"]},{"id":"v4_cr","vol":4,"lines":["P","R"],"x":1000,"y":430,"title":"文化大革命（1966-76）","l1":"紅衛兵・破四舊批鬥","l2":"十年浩劫・四人幫","memberIds":["y67","p10Cr","e10Red","e10Gang"]},{"id":"v4_deng","vol":4,"lines":["R"],"x":1000,"y":590,"title":"改革開放與經濟特區","l1":"1978鄧小平・經濟向右","l2":"深圳珠海汕頭廈門海南","memberIds":["m10Open","y69","p10Deng","e10Sez"]},{"id":"v4_tian","vol":4,"lines":["R"],"x":715,"y":590,"title":"六四天安門與中蘇","l1":"1989政治保守鎮壓","l2":"戈巴契夫訪中回溫","memberIds":["y71","p10Tian","e10Gor"]},{"id":"v4_back","vol":4,"lines":["R"],"x":430,"y":590,"title":"港澳回歸與入WTO","l1":"1997香港・1999澳門","l2":"特別行政區・加入WTO","memberIds":["y72","e10Back"]},{"id":"v4_now","vol":4,"lines":["R"],"x":145,"y":590,"title":"當代挑戰與兩岸三階段","l1":"江胡習時代挑戰","l2":"兩岸武力→政治→交流","memberIds":["p10Now","p10Cross"]},{"id":"v4_cold","vol":4,"lines":["O"],"x":145,"y":750,"title":"韓戰與亞太圍堵","l1":"1950抗美援朝・救日本經濟","l2":"美日安保・中美共同防禦","memberIds":["m10Cold","y64","p10War","e10Seato2"]},{"id":"v4_viet","vol":4,"lines":["O"],"x":450,"y":750,"title":"越戰與中美蘇三角","l1":"1961越戰・1969珍寶島","l2":"1972尼克森・1979中美建交","memberIds":["y66","p10Viet","y68","e10Zhen","y68a","y70","p10Tri","e10Nixon"]},{"id":"v4_seato","vol":4,"lines":["O"],"x":760,"y":750,"title":"東南亞公約組織","l1":"1955軍事反共組織","l2":"1977冷戰局勢變化解散","memberIds":["p10Seato"]},{"id":"v4_asean","vol":4,"lines":["O"],"x":1120,"y":750,"title":"東南亞國協（ASEAN）","l1":"1967反共起家→十國整合","l2":"區域自由貿易組織","memberIds":["m10Org","p10Asean"]}];
 const STATION_TIPS = {"v3_feng":["體制演變：「西周血緣封建 → 戰國百家爭鳴 → 秦始皇郡縣集權 → 漢武帝獨尊儒術！」"],"v3_qin":["體制演變：「西周血緣封建 → 戰國百家爭鳴 → 秦始皇郡縣集權 → 漢武帝獨尊儒術！」"],"v3_xuan":["選才順序：「世襲 → 漢察舉 → 魏晉九品(世族) → 隋唐科舉(考試破門第)！」"],"v3_silk":["民族融合：「魏晉五胡內遷(北魏孝文漢化) → 唐太宗天可汗(胡漢一家)！」"],"v3_wei":["民族融合：「魏晉五胡內遷(北魏孝文漢化) → 唐太宗天可汗(胡漢一家)！」"],"v3_tang":["民族融合：「魏晉五胡內遷(北魏孝文漢化) → 唐太宗天可汗(胡漢一家)！」","唐朝文化圈：「遣唐使學唐律漢字儒佛 → 日本大化革新、新羅唐化！」"],"v3_song":["宋代局勢：「重文輕武(防武將) → 外患遼夏金(澶淵之盟給歲幣換和平)！」"],"v3_yuan":["元朝特徵：「橫跨歐亞(驛站發達)＋ 四等人制(蒙古色目漢南人)！」"],"v3_song2":["宋代商業：「破坊市宵禁＋夜市＋交子紙幣＋市舶司海貿；四大發明西傳！」"],"v3_ming":["明清集權：「明太祖廢宰相；清雍正設軍機處＋文字獄；乾隆疆域極盛！」"],"v3_silver":["白銀經濟：「美洲白銀流入換絲茶瓷器 → 晉商徽商興起、清一口通商(廣州十三行)！」"],"v3_west":["中西交流中斷：「利瑪竇譯《幾何原本》 → 禮儀之爭(祭祖) → 康熙禁教！」"],"v3_guang":["白銀經濟：「美洲白銀流入換絲茶瓷器 → 晉商徽商興起、清一口通商(廣州十三行)！」"],"v3_city":["近代都市：「上海租界＋《申報》＋商務印書館 → 西化生活與新媒體！」","女性解放：「反纏足(天足會) ＋ 辦女學 ＋ 進工廠 → 走向社會公共領域！」"],"v3_opium":["晚清屈辱與自救：「鴉片南京五口 → 英法北京燒圓明園 → 自強運動(只學船砲器物)！」"],"v3_yingfa":["晚清屈辱與自救：「鴉片南京五口 → 英法北京燒圓明園 → 自強運動(只學船砲器物)！」"],"v3_jiawu":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_ba":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_rie":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_ziqiang":["晚清屈辱與自救：「鴉片南京五口 → 英法北京燒圓明園 → 自強運動(只學船砲器物)！」"],"v3_meiji":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_wuxu":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_geng":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v3_xinhai":["改革三層：「自強(器物失敗於甲午) → 戊戌(制度百日失敗) → 庚子新政廢科舉 → 辛亥革命！」"],"v4_found":["民初建國：「1911武昌→1912民國建國→袁世凱稱帝失敗！」"],"v4_yuan":["民初建國：「1911武昌→1912民國建國→袁世凱稱帝失敗！」"],"v4_jun":["北洋時期：「軍閥混戰民生苦 → 1919巴黎和會山東問題引爆五四！」"],"v4_xinwen":["新文化：「《新青年》陳獨秀(德先生民主＋賽先生科學)＋胡適白話文！」"],"v4_wusi":["五四運動：「1919外爭主權內除國賊 → 學生罷課商罷市工罷工 → 拒簽和約！」","社會轉變：「自由戀愛、剪短髮、讀大學 → 女性走出傳統禮教！」"],"v4_bei":["十年建設：「1928東北易幟統一 → 關稅自主＋法幣＋交通建設！」"],"v4_ten":["內憂外患：「1931九一八失東北 → 紅軍長征 → 1936西安事變停止剿共！」"],"v4_xian":["內憂外患：「1931九一八失東北 → 紅軍長征 → 1936西安事變停止剿共！」"],"v4_qi":["八年抗戰：「1937七七→遷重慶持久戰→1941珍珠港變二戰同盟→1945勝利廢不平等！」"],"v4_win":["八年抗戰：「1937七七→遷重慶持久戰→1941珍珠港變二戰同盟→1945勝利廢不平等！」"],"v4_civil":["國共內戰：「通膨失民心 vs 共產土改獲農民 → 1949國民政府遷臺！」"],"v4_prc":["建國初期：「1949建國→韓戰→1958大躍進(人民公社/土法煉鋼)慘敗！」"],"v4_leap":["建國初期：「1949建國→韓戰→1958大躍進(人民公社/土法煉鋼)慘敗！」"],"v4_cr":["1966～76 文革：「紅衛兵＋破四舊＋批鬥 → 十年浩劫經濟文化倒退！」"],"v4_deng":["1978 改革開放：「經濟向右(特區外資市場)，政治向左(一黨專政/1989六四)！」"],"v4_tian":["1978 改革開放：「經濟向右(特區外資市場)，政治向左(一黨專政/1989六四)！」"],"v4_back":["1978 改革開放：「經濟向右(特區外資市場)，政治向左(一黨專政/1989六四)！」"],"v4_now":["1978 改革開放：「經濟向右(特區外資市場)，政治向左(一黨專政/1989六四)！」"],"v4_cold":["東亞冷戰：「韓戰救日本經濟(分南北韓)；越戰美撤退越南統一！」"],"v4_viet":["東亞冷戰：「韓戰救日本經濟(分南北韓)；越戰美撤退越南統一！」"],"v4_seato":["1967 東協：「冷戰防共起家 → 冷戰後變十國重要區域自由貿易組織！」"],"v4_asean":["1967 東協：「冷戰防共起家 → 冷戰後變十國重要區域自由貿易組織！」"]};
 
+N.forEach(n => {
+  n.label = n.label.replace(/^前(\d+)(世紀)?(?=\s|$)/, (_, d, c) => "西元前" + d + (c || "年"));
+});
 const nodeMap = new Map(N.map(n => [n.id, n]));
 Object.entries(TBL_MAP).forEach(([t, ids]) => {
   ids.forEach(id => {
@@ -1657,9 +1804,12 @@ function buildTrackPath(pts) {
     if (Math.abs(dy) < 2) {
       d += ` L ${p1.x} ${p1.y}`;
     } else if (Math.abs(p1.x - p0.x) < 5) {
-      const edgeX = p0.x + 102;
+      // S-curve vertical drop on left or right edge, routing cleanly outside text labels
+      const isLeftSide = p0.x < 300;
+      const edgeX = isLeftSide ? Math.max(24, p0.x - 102) : p0.x + 102;
       const r = 24, sy = dy > 0 ? 1 : -1;
-      d += ` L ${edgeX - r} ${p0.y} Q ${edgeX} ${p0.y} ${edgeX} ${p0.y + sy * r} L ${edgeX} ${p1.y - sy * r} Q ${edgeX} ${p1.y} ${edgeX - r} ${p1.y} L ${p1.x} ${p1.y}`;
+      const rx = isLeftSide ? -r : r;
+      d += ` L ${edgeX - rx} ${p0.y} Q ${edgeX} ${p0.y} ${edgeX} ${p0.y + sy * r} L ${edgeX} ${p1.y - sy * r} Q ${edgeX} ${p1.y} ${edgeX - rx} ${p1.y} L ${p1.x} ${p1.y}`;
     } else {
       const bendX = Math.max(p0.x + 20, p1.x - 70);
       d += ` L ${bendX - 18} ${p0.y} Q ${bendX} ${p0.y} ${bendX + 12} ${p0.y + (dy > 0 ? 18 : -18)} L ${p1.x} ${p1.y}`;
@@ -1716,12 +1866,18 @@ function renderMap() {
   });
 
   lines.forEach(l => {
-    const pts = volStations.filter(s => s.lines.includes(l.id)).sort((a, b) => a.x - b.x);
+    const pts = volStations.filter(s => s.lines.includes(l.id));
     const dim = currentLine && currentLine !== l.id ? " dim" : "";
     const d = buildTrackPath(pts);
     if (d) {
       svgHtml += `<path class="track-path${dim}" d="${d}" stroke="${l.color}" opacity="0.88"/>`;
     }
+  });
+
+  const firstOfLine = new Set();
+  lines.forEach(l => {
+    const first = volStations.find(s => s.lines.includes(l.id));
+    if (first) firstOfLine.add(first.id);
   });
 
   volStations.forEach(st => {
@@ -1744,6 +1900,9 @@ function renderMap() {
       ringSvg = `<circle class="st-ring" cx="0" cy="0" r="9.5" fill="${hlFill}" stroke="${hlStroke}" stroke-width="4"/>`;
     }
 
+    const startBadge = firstOfLine.has(st.id)
+      ? `<g transform="translate(-38,0)"><rect x="-15" y="-8.5" width="30" height="17" rx="8.5" fill="#10b981"/><text x="0" y="3.5" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">起點</text></g>`
+      : "";
     const badgeText = (kwHighlight && hasHl ? "★" : "") + (hasTbl ? "▦" : "");
     const badgeSvg = badgeText
       ? `<text x="16" y="-11" font-size="11" font-weight="700" fill="#dc2626">${badgeText}</text>`
@@ -1752,6 +1911,7 @@ function renderMap() {
     svgHtml += `
       <g class="station-g${dim}" data-id="${st.id}" transform="translate(${st.x},${st.y})" tabindex="0" role="button" aria-label="${st.title}">
         ${ringSvg}
+        ${startBadge}
         ${badgeSvg}
         <text class="st-title" x="0" y="-19">${st.title}</text>
         <text class="st-sub" x="0" y="29">${st.l1}</text>
@@ -1818,8 +1978,27 @@ document.getElementById("tmClose").onclick = () => tblMenuDialog.close();
 document.getElementById("tdClose").onclick = () => tblDialog.close();
 document.getElementById("ddClose").onclick = () => diagDialog.close();
 
+function pickDiagramMembers(members) {
+  const chosen = [];
+  const used = new Set();
+  const pickOne = pred => {
+    const found = members.find(m => !used.has(m.id) && pred(m));
+    if (found) { chosen.push(found); used.add(found.id); }
+  };
+  pickOne(m => m.kind === "theme");
+  pickOne(m => m.kind === "time");
+  pickOne(m => m.kind === "point" && (m.hlk === "hl" || m.hlk === "hb"));
+  pickOne(m => m.kind === "point");
+  pickOne(m => m.kind === "ex");
+  for (const m of members) {
+    if (chosen.length >= 4) break;
+    if (!used.has(m.id)) { chosen.push(m); used.add(m.id); }
+  }
+  return chosen.slice(0, 4);
+}
+
 function buildStationDiagramSvg(st, members) {
-  const picks = members.slice(0, 4);
+  const picks = pickDiagramMembers(members);
   const cols = picks.length || 1;
   const W = 720, H = 248;
   const KIND_STYLE = {
@@ -1920,6 +2099,13 @@ function fmtNote(raw) {
   return out;
 }
 
+const ERA_LABEL = {
+  shang:"商朝", zhou:"西周", ezhou:"東周（春秋戰國）", qin:"秦朝", han:"漢朝",
+  wei:"魏晉南北朝", suitang:"隋唐", song:"宋遼金", yuan:"元朝", ming:"明朝",
+  qing:"清初盛世", qlate:"晚清", roc1:"民初", roc2:"北伐・十年建設",
+  roc3:"抗戰時期", civil:"國共內戰", prc1:"中共早期", prc2:"改革開放～當代"
+};
+
 function openStation(stationId, focusNodeId) {
   const st = stationMap.get(stationId);
   if (!st) return;
@@ -1942,7 +2128,7 @@ function openStation(stationId, focusNodeId) {
   document.getElementById("sdTitle").textContent = st.title;
 
   const members = st.memberIds.map(id => nodeMap.get(id)).filter(Boolean);
-  const memberHtml = members.map(n => {
+  const renderMemberCard = n => {
     const km = KIND_META[n.kind] || KIND_META.point;
     const hlCls = n.hlk === "hl" ? " is-hl" : (n.hlk === "hb" ? " is-hb" : "");
     const focusBorder = focusNodeId === n.id ? ' style="box-shadow:0 0 0 2.5px #2563eb"' : "";
@@ -1956,18 +2142,36 @@ function openStation(stationId, focusNodeId) {
       const titleTip = r.label ? `（${r.label}）` : "";
       return `<button type="button" class="m-rel-chip" data-st="${targetSt ? targetSt.id : ""}" data-nid="${r.target.id}" title="${targetSt ? "前往：" + targetSt.title : ""}">${r.dir} ${r.target.label}${titleTip}</button>`;
     }).join("")}</div>` : "";
+    const eraName = n.era && ERA_LABEL[n.era] ? ERA_LABEL[n.era] : "";
+    const showEra = eraName && (n.kind === "ex" || !n.label.includes(eraName.slice(0, 2)));
+    const primaryRel = n.kind === "ex" ? (nodeRels.find(r => r.dir === "←") || nodeRels[0]) : null;
+    const topicText = primaryRel ? (primaryRel.target.label + (primaryRel.label ? "・" + primaryRel.label : "")) : "";
+    const subParts = [];
+    if (showEra) subParts.push(`<span class="m-era">🗓 ${eraName}</span>`);
+    if (topicText) subParts.push(`<span class="m-topic">🔗 ${topicText}</span>`);
+    if (n.sub) subParts.push(`<span>${n.sub}</span>`);
     return `
       <div class="m-card${hlCls}"${focusBorder}>
         <div class="m-top">
           <span class="m-kind" style="background:${km.color}">${km.label}</span>
           <span class="m-label">${n.label}</span>
         </div>
-        ${n.sub ? `<div class="m-sub">${n.sub}</div>` : ""}
+        ${subParts.length ? `<div class="m-sub">${subParts.join("")}</div>` : ""}
         ${n.note ? `<div class="m-note">${fmtNote(n.note)}</div>` : ""}
         ${relsHtml}
       </div>
     `;
-  }).join("");
+  };
+  const coreMembers = members.filter(m => m.kind !== "ex");
+  const exMembers = members.filter(m => m.kind === "ex");
+  const coreHtml = (coreMembers.length ? coreMembers : members).map(renderMemberCard).join("");
+  const exHtml = exMembers.length ? exMembers.map(renderMemberCard).join("") : "";
+  const focusInEx = focusNodeId && exMembers.some(m => m.id === focusNodeId);
+
+  const storyNode = members.find(m => m.kind === "theme") || coreMembers[0] || members[0];
+  const storyLead = storyNode && storyNode.note
+    ? storyNode.note.split(/。(?=[^s」』）)])/)[0] + "。"
+    : (st.l1 + "，" + st.l2 + "。");
 
   const relatedStations = new Map();
   const memberSet = new Set(st.memberIds);
@@ -2014,6 +2218,10 @@ function openStation(stationId, focusNodeId) {
 
   const diagSvg = buildStationDiagramSvg(st, members);
   document.getElementById("sdBody").innerHTML = `
+    <div class="sum-box">
+      <div class="sum-head">💡 先看來龍去脈</div>
+      <div>${storyLead}</div>
+    </div>
     <div class="diag-card">
       <div class="diag-head">
         <strong>🎨 ${st.title}：核心脈絡圖解</strong>
@@ -2023,12 +2231,31 @@ function openStation(stationId, focusNodeId) {
     </div>
     ${tipHtml}
     <div>
-      <div class="sec-title">📌 本站收錄考點（共 ${members.length} 筆原始節點）</div>
-      <div class="member-grid">${memberHtml}</div>
+      <div class="sec-title">📚 第一段・核心必背（${(coreMembers.length ? coreMembers : members).length} 筆）</div>
+      <div class="member-grid">${coreHtml}</div>
     </div>
+    ${exHtml ? `
+      <details class="details-box"${focusInEx ? " open" : ""}>
+        <summary>🔍 第二段・深入補充：人物・地點・實例（${exMembers.length} 筆）</summary>
+        <div class="details-inner"><div class="member-grid">${exHtml}</div></div>
+      </details>
+    ` : ""}
     ${xferHtml ? `<div><div class="sec-title">🔀 轉乘與關聯車站</div><div class="xfer-list">${xferHtml}</div></div>` : ""}
     ${tblHtml ? `<div><div class="sec-title">▦ 相關比較表（${tblKeys.length} 張）</div>${tblHtml}</div>` : ""}
   `;
+
+  const volList = STATIONS.filter(s => s.vol === st.vol);
+  const idx = volList.findIndex(s => s.id === st.id);
+  const prevSt = idx > 0 ? volList[idx - 1] : null;
+  const nextSt = idx >= 0 && idx < volList.length - 1 ? volList[idx + 1] : null;
+  const sdFoot = document.getElementById("sdFoot");
+  sdFoot.innerHTML = `
+    <button type="button" class="nav-step-btn" id="btnPrevSt"${prevSt ? "" : " disabled"}>⬅ 上一站${prevSt ? "：" + prevSt.title : ""}</button>
+    <span class="nav-step-pos">第 ${idx + 1} / ${volList.length} 站</span>
+    <button type="button" class="nav-step-btn" id="btnNextSt"${nextSt ? "" : " disabled"}>${nextSt ? nextSt.title + "：" : ""}下一站 ➡</button>
+  `;
+  if (prevSt) document.getElementById("btnPrevSt").onclick = () => { openStation(prevSt.id); document.getElementById("sdBody").scrollTop = 0; };
+  if (nextSt) document.getElementById("btnNextSt").onclick = () => { openStation(nextSt.id); document.getElementById("sdBody").scrollTop = 0; };
 
   document.getElementById("btnDiagZoom").onclick = () => {
     document.getElementById("ddTitle").textContent = st.title + "：核心脈絡圖解";
@@ -2043,6 +2270,7 @@ function openStation(stationId, focusNodeId) {
     btn.onclick = () => openTableModal(btn.dataset.tbl);
   });
 
+  updateAiContext(st);
   if (!stationDialog.open) stationDialog.showModal();
 }
 
@@ -2213,6 +2441,126 @@ document.getElementById("btnRandom").onclick = () => {
 document.getElementById("tblCount").textContent = Object.keys(TABLES).length;
 syncSelectors();
 renderMap();
+
+/* ===== Side AI Tutor ===== */
+const AI_KEY_STORAGE = "shuati_gemini_api_key";
+const aiDrawer = document.getElementById("aiDrawer");
+enableLightDismissFallback(aiDrawer);
+const aiMsgs = document.getElementById("aiMsgs");
+const aiInput = document.getElementById("aiInput");
+const aiSend = document.getElementById("aiSend");
+const aiKeyBar = document.getElementById("aiKeyBar");
+const aiKeyInput = document.getElementById("aiKeyInput");
+const aiCtxLabel = document.getElementById("aiCtxLabel");
+let activeStationId = null;
+const aiHistory = [];
+
+function getGeminiKey() {
+  try { return (localStorage.getItem(AI_KEY_STORAGE) || "").trim(); } catch (_) { return ""; }
+}
+function openAiDrawer() {
+  if (!aiDrawer.open) aiDrawer.showModal();
+  aiInput.focus();
+}
+function closeAiDrawer() {
+  if (aiDrawer.open) aiDrawer.close();
+}
+function updateAiContext(st) {
+  activeStationId = st ? st.id : null;
+  aiCtxLabel.textContent = st ? ("📍 目前學習：" + st.title) : "📍 隨時提問・點任一站可帶入脈絡";
+}
+function appendAiMsg(role, text) {
+  const div = document.createElement("div");
+  div.className = "ai-msg " + role;
+  if (role === "ai") {
+    const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    div.innerHTML = esc(text).split("**").map((s, i) => i % 2 ? "<b>" + s + "</b>" : s).join("").split(String.fromCharCode(10)).join("<br>");
+  } else {
+    div.textContent = text;
+  }
+  aiMsgs.appendChild(div);
+  aiMsgs.scrollTop = aiMsgs.scrollHeight;
+  return div;
+}
+
+document.getElementById("aiFab").onclick = openAiDrawer;
+document.getElementById("aiCloseBtn").onclick = closeAiDrawer;
+document.getElementById("aiKeyBtn").onclick = () => {
+  aiKeyInput.value = getGeminiKey();
+  aiKeyBar.classList.toggle("show");
+};
+document.getElementById("aiKeySave").onclick = () => {
+  try { localStorage.setItem(AI_KEY_STORAGE, aiKeyInput.value.trim()); } catch (_) {}
+  aiKeyBar.classList.remove("show");
+  appendAiMsg("ai", getGeminiKey() ? "✅ 已儲存 Gemini API Key！現在可以開始發問囉。" : "已清除 API Key。");
+};
+
+function buildStationContextText() {
+  if (!activeStationId || !stationMap.has(activeStationId)) {
+    return "學生目前正在瀏覽歷史捷運圖總覽（尚未指定單一站點）。";
+  }
+  const st = stationMap.get(activeStationId);
+  let extra = st.l1 + " / " + st.l2;
+  if (typeof nodeMap !== "undefined" && st.memberIds) {
+    extra += "" + String.fromCharCode(10) + "" + st.memberIds.map(id => nodeMap.get(id)).filter(Boolean).map(n => n.label + "：" + (n.note || n.sub || "")).join("" + String.fromCharCode(10) + "").slice(0, 1800);
+  } else if (typeof CHUNKS !== "undefined" && st.chunks) {
+    extra += "" + String.fromCharCode(10) + "" + st.chunks.map(k => (CHUNKS[k] || "").replace(/<[^>]+>/g, " ")).join(" ").slice(0, 1800);
+  }
+  return "目前學習車站：《" + st.title + "》" + String.fromCharCode(10) + "重點：" + extra;
+}
+
+async function sendAiQuestion(qText) {
+  const key = getGeminiKey();
+  appendAiMsg("user", qText);
+  if (!key) {
+    aiKeyBar.classList.add("show");
+    appendAiMsg("ai", "請先在上方黃色欄貼上你的 Gemini API Key（若已在《全冊刷題王》設定過會自動共用），儲存後就能立即回答你！");
+    return;
+  }
+  aiSend.disabled = true;
+  const waitEl = appendAiMsg("ai", "老師思考中…");
+  const sys = "你是一位親切、很懂台灣國中生的歷史王牌家教老師。用繁體中文（台灣國中課本用語），先講清楚來龍去脈，再用 2～3 小段回答（約 120～220 字），重點可用 **粗體**，不要用 # 或 ---。";
+  const ctx = buildStationContextText();
+  const recent = aiHistory.slice(-4).map(m => (m.role === "user" ? "學生：" : "老師：") + m.text).join("" + String.fromCharCode(10) + "");
+  const prompt = sys + "" + String.fromCharCode(10) + "" + String.fromCharCode(10) + "【目前學習內容】" + String.fromCharCode(10) + "" + ctx + (recent ? "" + String.fromCharCode(10) + "" + String.fromCharCode(10) + "【剛才對話】" + String.fromCharCode(10) + "" + recent : "") + "" + String.fromCharCode(10) + "" + String.fromCharCode(10) + "學生提問：" + qText;
+
+  try {
+    let res = null;
+    for (const m of ["gemini-2.5-flash", "gemini-flash-latest"]) {
+      res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent?key=" + encodeURIComponent(key), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      if (res.status !== 404) break;
+    }
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "老師暫時沒有回應，請再試一次。";
+    waitEl.remove();
+    appendAiMsg("ai", reply);
+    aiHistory.push({ role: "user", text: qText }, { role: "ai", text: reply });
+  } catch (err) {
+    waitEl.textContent = "⚠️ AI 連線失敗：" + err.message + "（請確認 API Key 是否正確）";
+  } finally {
+    aiSend.disabled = false;
+  }
+}
+
+document.getElementById("aiForm").onsubmit = e => {
+  e.preventDefault();
+  const q = aiInput.value.trim();
+  if (!q) return;
+  aiInput.value = "";
+  sendAiQuestion(q);
+};
+document.querySelectorAll(".ai-qchip").forEach(btn => {
+  btn.onclick = () => sendAiQuestion(btn.dataset.q);
+});
+
+document.getElementById("sdAiBtn").onclick = openAiDrawer;
 </script>
+
+
 </body>
 </html>

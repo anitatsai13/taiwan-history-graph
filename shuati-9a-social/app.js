@@ -601,10 +601,10 @@
     card.innerHTML = `
       <div class="acct-title">👤 會員登入：登入後，錯題與紀錄會存到雲端，換裝置也看得到（與英文學習網同一組帳號）</div>
       <form class="acct-form" id="acct-login-form">
-        <label class="visually-hidden" for="aem">姓名／座號 或 Email</label>
-        <input id="aem" name="username" type="text" placeholder="姓名／座號 或 Email" autocomplete="username" spellcheck="false" autocapitalize="off" autocorrect="off" required>
-        <label class="visually-hidden" for="apw">密碼（至少 6 碼）</label>
-        <input id="apw" name="password" type="password" placeholder="密碼（至少 6 碼）" autocomplete="current-password" required>
+        <label class="visually-hidden" for="aem">Account or e-mail</label>
+        <input id="aem" name="username" type="text" placeholder="Account or e-mail" autocomplete="username" spellcheck="false" autocapitalize="off" autocorrect="off" required>
+        <label class="visually-hidden" for="apw">password</label>
+        <input id="apw" name="password" type="password" placeholder="password" autocomplete="current-password" required>
         <div class="acct-btns">
           <button type="submit" class="btn-primary btn-sm">登入</button>
           <button type="button" class="btn-outline btn-sm" id="acct-reg-btn">註冊新帳號</button>

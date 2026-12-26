@@ -990,6 +990,7 @@
       const ok = chRight[ch.id] || 0;
       const pct = ch.total ? Math.round((d / ch.total) * 100) : 0;
       const accTxt = d ? `答對率 ${Math.round((ok / d) * 100)}%` : "尚未作答";
+      const capCount = (ch.sources && ch.sources.cap) || 0;
 
       const card = document.createElement("article");
       card.className = "ch-card";
@@ -999,6 +1000,7 @@
           <span style="font-size:0.78rem;color:var(--muted)">${bDef.badge}・${def.badge}</span>
         </div>
         <div class="ch-title">${ch.icon} ${ch.title}</div>
+        ${capCount ? `<div class="ch-cap-row"><button type="button" class="ch-cap${capCount >= 10 ? " hot" : ""}" title="點擊只刷本章歷屆會考題">會考 ${capCount} 題</button></div>` : ""}
         <div class="subsec-wrap"></div>
         <div class="bar"><i style="width:${pct}%"></i></div>
         <div class="ch-foot">
@@ -1006,6 +1008,12 @@
           <button type="button" class="btn-primary btn-sm">刷本章 →</button>
         </div>
       `;
+      const capBtn = card.querySelector(".ch-cap");
+      if (capBtn) {
+        capBtn.addEventListener("click", () =>
+          startFilteredQuiz({ chIds: [ch.id], forceSource: "cap", titlePrefix: `${ch.code}｜${ch.title}（歷屆會考）` })
+        );
+      }
       const subWrap = card.querySelector(".subsec-wrap");
       for (const s of ch.subSections || []) {
         const sb = document.createElement("button");

@@ -209,6 +209,22 @@ button:active { transform: scale(0.98); }
   font-size: 0.76rem; font-weight: 800;
 }
 .ch-title { font-size: 1.05rem; font-weight: 800; }
+.ch-cap-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ch-cap {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: inherit; font-size: 0.78rem; font-weight: 800;
+  padding: 3px 11px; border-radius: 999px; cursor: pointer;
+  background: var(--panel); border: 1.5px solid var(--line); color: var(--ink);
+  transition: border-color .15s, transform .1s;
+}
+.ch-cap:hover { border-color: var(--brand); transform: translateY(-1px); }
+.ch-cap.hot {
+  background: var(--gold-soft); border-color: #eab308; color: #facc15;
+}
+:root:has(meta[name="color-scheme"][content="light"]) .ch-cap.hot { color: #a16207; }
+@media (prefers-color-scheme: light) {
+  :root:has(meta[name="color-scheme"][content="light dark"]) .ch-cap.hot { color: #a16207; }
+}
 .subsec-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
 .subsec-btn {
   background: var(--panel); border: 1px solid var(--line);

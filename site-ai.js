@@ -87,6 +87,7 @@
 .sa-b ul,.sa-b ol{margin:.2em 0 .5em;padding-left:1.4em}
 .sa-b code{background:rgba(127,127,127,.18);padding:0 4px;border-radius:4px}
 .sa-b h4{margin:.3em 0 .2em;font-size:1em}
+.sa-hl{background:#fef08a;color:#1e293b;padding:1px 4px;border-radius:4px;font-weight:700}
 .sa-dots::after{content:"…";animation:sa-d 1s steps(3,end) infinite}
 @keyframes sa-d{0%{content:"．"}33%{content:"．．"}66%{content:"．．．"}}
 .sa-quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}
@@ -223,7 +224,7 @@
     t = String(t).replace(/\$\$?([^$]+)\$\$?/g, "$1").replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)").replace(/\\(times|cdot)/g, "×").replace(/\\div/g, "÷").replace(/\\sqrt\{([^{}]+)\}/g, "√($1)").replace(/\\(left|right)/g, "");
     const lines = esc(t).split(/\n/);
     let html = "", list = null;
-    const inl = (s) => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>");
+    const inl = (s) => s.replace(/==([^=]+)==/g, '<mark class="sa-hl">$1</mark>').replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>");
     const close = () => { if (list) { html += `</${list}>`; list = null; } };
     for (const raw of lines) {
       const l = raw.trim();
@@ -277,9 +278,9 @@
     const o = (c.opts || []).filter((x) => x != null && x !== "");
     return `你是一位幽默親切、很懂台灣國中學生的${SUBJECT}家教老師，正在一對一指導學生。
 請用繁體中文（台灣國中教材用語）回答，口吻像老師面對面講解，條理清楚、分步驟，約 150～300 字；學生追問時針對問題回答。
-不要使用 LaTeX 或 $ 符號；分數寫成 a/b，次方用 ² ³，根號用 √。重點可用 **粗體**。
+不要使用 LaTeX 或 $ 符號；分數寫成 a/b，次方用 ² ³，根號用 √。講解時請結合下方【補充／學習重點】與本 App 對應單元的核心觀念，所有必考重點、App 學習重點、關鍵文法／公式規則與解題核心請一律用 ==重點== 標示（例如 ==助動詞＋原形動詞==），一般強調可用 **粗體**。
 若學生要求類似題，現場出一題同觀念的題目，先不公布答案，等學生回答再批改。
-${c.note ? "【補充】" + c.note + "\n" : ""}【題目】
+${c.note ? "【補充／學習重點】" + c.note + "\n" : ""}【題目】
 ${c.q || "（無）"}
 ${o.length ? "【選項】\n" + o.join("\n") + "\n" : ""}${c.ans ? "【正確答案】" + c.ans + "\n" : ""}${c.mine ? "【學生的作答】" + c.mine + "\n" : ""}${c.exp ? "【課本解析（參考）】\n" + c.exp + "\n" : ""}${imgParts.length ? "（題目附圖已一併附上）" : ""}`;
   }

@@ -41,6 +41,11 @@
   .deck-ft{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.8rem;color:var(--muted)}
   .deck-nav{font:inherit;font-size:.78rem;font-weight:700;padding:4px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
   .deck-nav:disabled{opacity:.4;cursor:default}
+  .deck-dots{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .deck-dot{width:8px;height:8px;border-radius:999px;background:var(--line);border:none;padding:0;cursor:pointer;transition:all .18s}
+  .deck-dot.active{width:22px;background:var(--brand)}
+  .deck-slide.active .deck-item{display:none}
+  .deck-slide.active .deck-item.card-on{display:block}
   .hl{background:#fef08a;color:#1e293b;padding:1px 4px;border-radius:4px;font-weight:700}
 </style>
 <style>
@@ -1021,7 +1026,7 @@ function unitDeckHtml(u){
   }).join('')+'</div>';
   const tabs=slides.map((s,i)=>'<button type="button" class="deck-tab'+(i===0?' active':'')+'" data-di="'+i+'">'+s.title+'</button>').join('');
   const bodies=slides.map((s,i)=>'<div class="deck-slide'+(i===0?' active':'')+'" data-ds="'+i+'"><ul class="deck-list">'+(s.items.length?s.items.map(it=>'<li class="deck-item"><span class="deck-tp">'+esc(it.t)+'</span>'+fmtL(it.lines)+'</li>').join(''):'<li class="deck-item">本頁無額外項目</li>')+'</ul></div>').join('');
-  return '<section class="deck" data-cur="0"><div class="deck-hd"><div class="deck-title">📑 '+esc(typeof u.n==="number"?"第 "+u.n+" 單元":u.n)+' 重點濃縮簡報</div><div class="deck-tabs">'+tabs+'</div></div>'+bodies+'<div class="deck-ft"><button type="button" class="deck-nav" data-go="-1" disabled>◀ 上一頁</button><span class="deck-pg">第 1 / 3 頁</span><button type="button" class="deck-nav" data-go="1">下一頁 ▶</button></div></section>';
+  return '<section class="deck" data-cur="0"><div class="deck-hd"><div class="deck-title">📑 '+esc(typeof u.n==="number"?"第 "+u.n+" 單元":u.n)+' 重點濃縮簡報</div><div class="deck-tabs">'+tabs+'</div></div>'+bodies+'<div class="deck-ft"><button type="button" class="deck-nav" data-go="-1" disabled>← 上一張</button><div class="deck-dots"></div><button type="button" class="deck-nav" data-go="1" style="background:var(--brand);color:#fff;border-color:var(--brand)">下一張 →</button></div></section>';
 }
 document.addEventListener('click',e=>{
   const tb=e.target.closest('.deck-tab'),nv=e.target.closest('.deck-nav');
@@ -1082,6 +1087,7 @@ function buildLearn(){
   });
 }
 buildLearn();
+document.querySelectorAll(".deck").forEach(dk=>{const s=dk.querySelector(".deck-slide.active");const cs=s?[...s.querySelectorAll(".deck-item")]:[];if(cs[0])cs[0].classList.add("card-on");const d=dk.querySelector(".deck-dots");if(d)d.innerHTML=cs.map((_,i)=>'<span class="deck-dot'+(i===0?' active':'')+'"></span>').join("");});
 
 /* ===== 單元與分頁 ===== */
 function renderUnits(){

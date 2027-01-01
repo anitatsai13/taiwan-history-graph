@@ -8,6 +8,7 @@
 <title>國中地理全冊筆記｜Gemini 重繪地圖＋重點解說</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="site-ai.js"></script>
 <style>
 :root{
   --bg:#0f172a; --card:#1e293b; --panel:#162032; --ink:#f1f5f9;
@@ -204,7 +205,7 @@ body.edit-mode .map-box img{cursor:default}
         <p>29 頁手寫筆記逐頁校對 × 13 張重繪地理圖表 × 地圖重點解說</p>
       </div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div id="topbar-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <button id="toggle-edit-btn" type="button" class="edit-toggle-btn">✏️ 手動編輯排版</button>
       <a class="back-btn" href="shuati-9a-social/">🎯 前往刷題王</a>
       <a class="back-btn" href="index.html">← 回社會科首頁</a>
@@ -666,6 +667,8 @@ body.edit-mode .map-box img{cursor:default}
       clone.hidden = false;
       const tools = clone.querySelector('.card-edit-tools');
       if (tools) tools.remove();
+      const askBtn = clone.querySelector('.sa-ask');
+      if (askBtn) askBtn.remove();
       return clone.outerHTML;
     });
     if (wasEdit) setEditableState(true);
@@ -725,6 +728,14 @@ body.edit-mode .map-box img{cursor:default}
       tools.appendChild(btn);
     });
     head.appendChild(tools);
+    if (window.SiteAI && !head.querySelector('.sa-ask')) {
+      const askBtn = SiteAI.askButton(() => ({
+        q: (card.querySelector('.unit-title')?.textContent || '').trim(),
+        note: SiteAI.htmlToText(card.innerHTML),
+        imgs: SiteAI.imgsOf(card.innerHTML)
+      }));
+      head.appendChild(askBtn);
+    }
   }
 
   function restoreState(){
@@ -740,6 +751,9 @@ body.edit-mode .map-box img{cursor:default}
 
   restoreState();
   getCards().forEach(attachCardTools);
+  if (window.SiteAI) {
+    SiteAI.init({ subject: '國中地理', mount: '#topbar-actions' });
+  }
 
   tabs.forEach(btn => {
     btn.addEventListener('click', () => {

@@ -1,8 +1,9 @@
-const CACHE_NAME = "taiwan-history-graph-v6";
+const CACHE_NAME = "taiwan-history-graph-v7";
 const PRECACHE = [
   "./",
   "./index.html",
   "./geo-notes.html",
+  "./site-ai.js",
   "./manifest.webmanifest",
   "./icons/app-192.png",
   "./icons/app-512.png",

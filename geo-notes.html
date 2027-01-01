@@ -144,6 +144,53 @@ table.cmp th{background:#172554; color:#e0f2fe; font-weight:600}
   border:1px solid var(--line); background:var(--card); color:#fff; font-size:20px; cursor:pointer;
 }
 .empty-msg{text-align:center; color:var(--muted); padding:32px; display:none}
+
+/* Manual Layout & Edit Mode */
+.edit-toggle-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:7px 13px; border-radius:10px; border:1px solid rgba(251,191,36,.45);
+  background:rgba(251,191,36,.14); color:#fde68a; font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+}
+.edit-toggle-btn.active{background:var(--amber); color:#0f172a; border-color:var(--amber)}
+.edit-bar{
+  display:none; position:sticky; top:66px; z-index:25;
+  margin-bottom:18px; padding:10px 14px; border-radius:14px;
+  background:rgba(30,41,59,.96); backdrop-filter:blur(8px);
+  border:1px solid rgba(251,191,36,.5); box-shadow:0 8px 24px rgba(0,0,0,.35);
+  align-items:center; gap:8px; flex-wrap:wrap;
+}
+body.edit-mode .edit-bar{display:flex}
+.eb-btn{
+  padding:6px 12px; border-radius:8px; border:1px solid var(--line);
+  background:var(--panel); color:var(--ink); font:inherit; font-size:13px; cursor:pointer;
+}
+.eb-btn:hover{border-color:var(--accent); color:var(--accent)}
+.eb-btn.hl-btn{background:rgba(250,204,21,.22); border-color:rgba(250,204,21,.6); color:#fef08a; font-weight:600}
+.eb-btn.danger{border-color:rgba(251,113,133,.5); color:#fecdd3}
+.eb-status{margin-left:auto; font-size:12.5px; color:var(--green)}
+
+.card-edit-tools{
+  display:none; gap:6px; flex-wrap:wrap; align-items:center;
+}
+body.edit-mode .card-edit-tools{display:flex}
+.mini-btn{
+  padding:4px 9px; border-radius:7px; border:1px solid var(--line);
+  background:var(--panel); color:#cbd5e1; font:inherit; font-size:12px; cursor:pointer;
+}
+.mini-btn:hover{border-color:var(--accent); color:var(--accent)}
+.mini-btn.del:hover{border-color:var(--rose); color:var(--rose)}
+
+body.edit-mode [contenteditable="true"]{
+  outline:1.5px dashed rgba(56,189,248,.45); border-radius:6px; padding:2px 4px;
+}
+body.edit-mode [contenteditable="true"]:focus{
+  outline:2px solid var(--amber); background:rgba(15,23,42,.55);
+}
+body.edit-mode .map-box img{cursor:default}
+
+.grid-2.stack{grid-template-columns:1fr}
+.grid-2.flip > :first-child{order:2}
+.grid-2.flip > :last-child{order:1}
 </style>
 </head>
 <body>
@@ -158,6 +205,7 @@ table.cmp th{background:#172554; color:#e0f2fe; font-weight:600}
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="toggle-edit-btn" type="button" class="edit-toggle-btn">✏️ 手動編輯排版</button>
       <a class="back-btn" href="shuati-9a-social/">🎯 前往刷題王</a>
       <a class="back-btn" href="index.html">← 回社會科首頁</a>
     </div>
@@ -179,6 +227,14 @@ table.cmp th{background:#172554; color:#e0f2fe; font-weight:600}
       <button class="tab-btn" data-book="audit">逐頁校對勘誤</button>
     </div>
   </section>
+
+  <div id="edit-bar" class="edit-bar" role="toolbar" aria-label="手動編輯排版工具列">
+    <button id="eb-hl" type="button" class="eb-btn hl-btn">🖍️ 反白螢光筆</button>
+    <button id="eb-unhl" type="button" class="eb-btn">🧹 清除選取螢光</button>
+    <button id="eb-add" type="button" class="eb-btn">➕ 新增筆記單元</button>
+    <button id="eb-reset" type="button" class="eb-btn danger">↩️ 還原預設排版</button>
+    <span id="eb-status" class="eb-status">✓ 編輯將自動儲存於本機</span>
+  </div>
 
   <p id="empty-msg" class="empty-msg">沒有符合搜尋關鍵字的筆記內容。</p>
 
@@ -564,16 +620,25 @@ table.cmp th{background:#172554; color:#e0f2fe; font-weight:600}
 
 <script>
 (function(){
+  const STORAGE_KEY = 'geo_notes_custom_v1';
+  const mainWrap = document.querySelector('main.wrap');
   const tabs = document.querySelectorAll('.tab-btn');
-  const cards = document.querySelectorAll('.unit-card');
   const searchInp = document.getElementById('note-search');
   const emptyMsg = document.getElementById('empty-msg');
+  const editBtn = document.getElementById('toggle-edit-btn');
+  const ebStatus = document.getElementById('eb-status');
+  const defaultMainHTML = Array.from(mainWrap.querySelectorAll('.unit-card')).map(c => c.outerHTML).join('\n');
   let activeBook = 'all';
+  let isEditMode = false;
+
+  function getCards(){
+    return Array.from(mainWrap.querySelectorAll('.unit-card'));
+  }
 
   function applyFilter(){
     const q = (searchInp.value || '').trim().toLowerCase();
     let shown = 0;
-    cards.forEach(card => {
+    getCards().forEach(card => {
       const book = card.getAttribute('data-book');
       const bookMatch = (activeBook === 'all') || (book === activeBook);
       const textMatch = !q || card.textContent.toLowerCase().includes(q);
@@ -583,6 +648,98 @@ table.cmp th{background:#172554; color:#e0f2fe; font-weight:600}
     });
     emptyMsg.style.display = shown === 0 ? 'block' : 'none';
   }
+
+  function setEditableState(on){
+    getCards().forEach(card => {
+      card.querySelectorAll('.unit-title, .notes-box, .map-cap, .map-guide, .errata-box').forEach(el => {
+        if (on) el.setAttribute('contenteditable', 'true');
+        else el.removeAttribute('contenteditable');
+      });
+    });
+  }
+
+  function saveState(){
+    const wasEdit = isEditMode;
+    if (wasEdit) setEditableState(false);
+    const cardsHtml = getCards().map(c => {
+      const clone = c.cloneNode(true);
+      clone.hidden = false;
+      const tools = clone.querySelector('.card-edit-tools');
+      if (tools) tools.remove();
+      return clone.outerHTML;
+    });
+    if (wasEdit) setEditableState(true);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cardsHtml));
+      if (ebStatus) ebStatus.textContent = '✓ 已自動儲存（' + new Date().toLocaleTimeString('zh-TW', {hour12:false}) + '）';
+    } catch(e) {}
+  }
+
+  function attachCardTools(card){
+    const head = card.querySelector('.unit-head');
+    if (!head || head.querySelector('.card-edit-tools')) return;
+    const tools = document.createElement('div');
+    tools.className = 'card-edit-tools';
+
+    const hasGrid = !!card.querySelector('.grid-2');
+    const btns = [
+      { label: '⬆️ 上移', cls: 'mini-btn', fn: () => {
+        const prev = card.previousElementSibling;
+        if (prev && prev.classList.contains('unit-card')) {
+          mainWrap.insertBefore(card, prev);
+          saveState();
+        }
+      }},
+      { label: '⬇️ 下移', cls: 'mini-btn', fn: () => {
+        const next = card.nextElementSibling;
+        if (next && next.classList.contains('unit-card')) {
+          mainWrap.insertBefore(next, card);
+          saveState();
+        }
+      }}
+    ];
+    if (hasGrid) {
+      btns.push({ label: '↕️ 上下/左右排版', cls: 'mini-btn', fn: () => {
+        card.querySelectorAll('.grid-2').forEach(g => g.classList.toggle('stack'));
+        saveState();
+      }});
+      btns.push({ label: '🔄 圖文對調', cls: 'mini-btn', fn: () => {
+        card.querySelectorAll('.grid-2').forEach(g => g.classList.toggle('flip'));
+        saveState();
+      }});
+    }
+    btns.push({ label: '🗑️ 刪除此卡', cls: 'mini-btn del', fn: () => {
+      if (confirm('確定要刪除這張筆記卡片嗎？（可隨時按「還原預設排版」復原）')) {
+        card.remove();
+        applyFilter();
+        saveState();
+      }
+    }});
+
+    btns.forEach(b => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = b.cls;
+      btn.textContent = b.label;
+      btn.addEventListener('click', b.fn);
+      tools.appendChild(btn);
+    });
+    head.appendChild(tools);
+  }
+
+  function restoreState(){
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr) || arr.length === 0) return;
+      getCards().forEach(c => c.remove());
+      mainWrap.insertAdjacentHTML('beforeend', arr.join('\n'));
+    } catch(e) {}
+  }
+
+  restoreState();
+  getCards().forEach(attachCardTools);
 
   tabs.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -595,16 +752,98 @@ table.cmp th{background:#172554; color:#e0f2fe; font-weight:600}
 
   searchInp.addEventListener('input', applyFilter);
 
-  // Lightbox for clicking maps
+  editBtn.addEventListener('click', () => {
+    isEditMode = !isEditMode;
+    document.body.classList.toggle('edit-mode', isEditMode);
+    editBtn.classList.toggle('active', isEditMode);
+    editBtn.textContent = isEditMode ? '✅ 完成編輯' : '✏️ 手動編輯排版';
+    setEditableState(isEditMode);
+  });
+
+  mainWrap.addEventListener('input', (e) => {
+    if (isEditMode && e.target.closest('.unit-card')) saveState();
+  });
+
+  // Highlighter buttons
+  document.getElementById('eb-hl').addEventListener('click', () => {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return alert('請先反白選取要畫螢光筆的文字！');
+    const range = sel.getRangeAt(0);
+    const span = document.createElement('span');
+    span.className = 'hl';
+    try {
+      range.surroundContents(span);
+    } catch(e) {
+      const frag = range.extractContents();
+      span.appendChild(frag);
+      range.insertNode(span);
+    }
+    sel.removeAllRanges();
+    saveState();
+  });
+
+  document.getElementById('eb-unhl').addEventListener('click', () => {
+    const sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return;
+    let node = sel.anchorNode;
+    while (node && node !== mainWrap) {
+      if (node.nodeType === 1 && node.classList.contains('hl')) {
+        const parent = node.parentNode;
+        while (node.firstChild) parent.insertBefore(node.firstChild, node);
+        parent.removeChild(node);
+        saveState();
+        return;
+      }
+      node = node.parentNode;
+    }
+    alert('請將游標點在螢光筆標記的文字上，再按「清除選取螢光」。');
+  });
+
+  document.getElementById('eb-add').addEventListener('click', () => {
+    const book = (activeBook === 'all' || activeBook === 'audit') ? 'b1' : activeBook;
+    const html = `
+      <article class="unit-card" data-book="${book}">
+        <div class="unit-head">
+          <h2 class="unit-title">自訂筆記單元 <span class="badge">自訂</span></h2>
+        </div>
+        <div class="notes-box">
+          <h3>核心文字重點</h3>
+          <ul>
+            <li>點此直接輸入或貼上筆記內容，選取文字後可按上方「反白螢光筆」。</li>
+          </ul>
+        </div>
+      </article>`;
+    mainWrap.insertAdjacentHTML('beforeend', html);
+    const added = mainWrap.lastElementChild;
+    attachCardTools(added);
+    setEditableState(isEditMode);
+    applyFilter();
+    saveState();
+    added.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  document.getElementById('eb-reset').addEventListener('click', () => {
+    if (!confirm('確定要清除所有手動修改，還原成預設排版嗎？')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    getCards().forEach(c => c.remove());
+    mainWrap.insertAdjacentHTML('beforeend', defaultMainHTML);
+    getCards().forEach(attachCardTools);
+    setEditableState(isEditMode);
+    applyFilter();
+    if (ebStatus) ebStatus.textContent = '✓ 已還原為預設排版';
+  });
+
+  // Lightbox for clicking maps (disabled in edit mode)
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lb-img');
   const lbClose = document.getElementById('lb-close');
-  document.querySelectorAll('.map-box img').forEach(img => {
-    img.addEventListener('click', () => {
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lb.classList.add('open');
-    });
+  mainWrap.addEventListener('click', (e) => {
+    if (isEditMode) return;
+    const img = e.target.closest('.map-box img');
+    if (!img) return;
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lb.classList.add('open');
   });
   function closeLb(){ lb.classList.remove('open'); lbImg.src = ''; }
   lbClose.addEventListener('click', closeLb);

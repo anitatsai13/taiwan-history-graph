@@ -332,6 +332,14 @@ footer{text-align:center;color:var(--muted);font-size:.75rem;margin-top:34px;let
   .deck-nav{font:inherit;font-size:.78rem;font-weight:700;padding:4px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
   .deck-nav:disabled{opacity:.4;cursor:default}
   .hl{background:#fef08a;color:#1e293b;padding:1px 4px;border-radius:4px;font-weight:700}
+
+  .kp-pager{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0 16px}
+  .kp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .kp-tab{font:inherit;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+  .kp-tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .kp-slide,.kp-pager .kp-card{display:none}
+  .kp-slide.active,.kp-pager .kp-card.active{display:block;animation:fade .18s}
+  .kp-ft{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:.8rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1041,6 +1049,26 @@ document.addEventListener('click',e=>{
   const prev=dk.querySelector('.deck-nav[data-go="-1"]'),next=dk.querySelector('.deck-nav[data-go="1"]');
   if(prev)prev.disabled=cur===0;if(next)next.disabled=cur===2;
 });
+
+document.addEventListener('click',e=>{
+  const kt=e.target.closest('.kp-tab'),kn=e.target.closest('.kp-nav'),kd=e.target.closest('.kp-dot');
+  if(!kt&&!kn&&!kd)return;
+  const pk=(kt||kn||kd).closest('.kp-pager');if(!pk)return;
+  const slides=[...pk.querySelectorAll(':scope > .kp-slide, :scope > .kp-card')];
+  if(!slides.length)return;
+  let cur=+(pk.dataset.kcur||0);
+  if(kt)cur=+kt.dataset.ki;
+  else if(kd)cur=+kd.dataset.ki;
+  else if(kn)cur=Math.max(0,Math.min(slides.length-1,cur+ +kn.dataset.kgo));
+  pk.dataset.kcur=cur;
+  slides.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  pk.querySelectorAll('.kp-tab').forEach((b,i)=>b.classList.toggle('active',i===cur));
+  pk.querySelectorAll('.kp-dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+  const prev=pk.querySelector('.kp-nav[data-kgo="-1"]'),next=pk.querySelector('.kp-nav[data-kgo="1"]');
+  if(prev)prev.disabled=cur===0;if(next)next.disabled=cur===slides.length-1;
+  pk.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
 function unitBlock(u){
   let h='<h2 class="sec"><span class="un">'+esc(typeof u.n==="number"?"\u7b2c "+u.n+" \u55ae\u5143":u.n)+'</span> '+esc(u.t)+'</h2>';
   h+=unitDeckHtml(u);
@@ -1056,11 +1084,16 @@ function unitBlock(u){
        '<td class="ct">'+(p.c?'<span class="done">\u2713 \u5df2\u6536\u9304</span>':'<span class="todo"><b>\u5f85\u88dc</b></span>')+'</td>'+
        '<td class="pg">'+esc(String(p.p))+'</td></tr>').join("")+
      '</table></div>';
-  u.ps.forEach(p=>{
-    if(!p.c) return;
-    h+='<h3 class="sub"><span class="kp">\u91cd\u9ede '+esc(String(p.n))+'</span>'+esc(p.t)+
-       '<span class="pgt">\u8ab2\u672c p.'+esc(String(p.p))+'</span></h3>'+p.c;
-  });
+  const kpDone=u.ps.filter(p=>p.c);
+  if(kpDone.length){
+    h+='<div class="kp-pager" data-kcur="0"><div class="kp-tabs">'+kpDone.map((p,i)=>'<button type="button" class="kp-tab'+(i===0?' active':'')+'" data-ki="'+i+'">重點 '+esc(String(p.n))+'</button>').join('')+'</div>';
+    kpDone.forEach((p,i)=>{
+      h+='<div class="kp-slide'+(i===0?' active':'')+'"><h3 class="sub"><span class="kp">\u91cd\u9ede '+esc(String(p.n))+'</span>'+esc(p.t)+
+         '<span class="pgt">\u8ab2\u672c p.'+esc(String(p.p))+'</span></h3>'+p.c+'</div>';
+    });
+    const kdots=kpDone.map((_,i)=>'<button type="button" class="deck-dot kp-dot'+(i===0?' active':'')+'" data-ki="'+i+'"></button>').join('');
+    h+='<div class="kp-ft"><button type="button" class="deck-nav kp-nav" data-kgo="-1" disabled>← 上一張</button><div class="deck-dots">'+kdots+'</div><button type="button" class="deck-nav kp-nav" data-kgo="1"'+(kpDone.length<=1?' disabled':'')+' style="background:var(--brand);color:#fff;border-color:var(--brand)">下一張 →</button></div></div>';
+  }
   if(u.mem) h+=u.mem;
   return h;
 }

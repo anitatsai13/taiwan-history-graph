@@ -1008,7 +1008,7 @@ function tally(us){
 }
 function unitDeckHtml(u){
   const donePs=u.ps.filter(p=>p.c);
-  if(!donePs.length)return '';
+  if(!donePs.length||u.n==="圖解")return '';
   const tmp=document.createElement('div');
   const keepHl=el=>{
     const c=el.cloneNode(true);

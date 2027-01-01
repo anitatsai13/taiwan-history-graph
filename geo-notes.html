@@ -202,7 +202,7 @@ body.edit-mode .map-box img{cursor:default}
       <span style="font-size:24px" aria-hidden="true">🗺️</span>
       <div>
         <h1>國中地理全冊筆記（圖文對照版）</h1>
-        <p>29 頁手寫筆記逐頁校對 × 13 張重繪地理圖表 × 地圖重點解說</p>
+        <p>29 頁手寫筆記逐頁校對 × 14 張 Gemini 重繪地理圖表 × 地圖重點解說</p>
       </div>
     </div>
     <div id="topbar-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -468,6 +468,10 @@ body.edit-mode .map-box img{cursor:default}
     <div class="unit-head">
       <h2 class="unit-title">B3 世界緯度與氣候類型總表 <span class="badge">第 23 頁</span></h2>
     </div>
+    <div class="map-box" style="margin-bottom:16px">
+      <img src="images/geo-notes/14-world-climate-graphs.jpg" alt="世界主要氣候類型與代表城市溫雨圖">
+      <p class="map-cap"><b>圖解說明：</b>紅線為氣溫（°C）、藍柱為降水量（mm）。注意<b>北半球</b>7 月最高溫呈山峰型，<b>南半球</b>（蒙特港、伯斯、巴西利亞）7 月最低溫呈山谷型！</p>
+    </div>
     <div class="notes-box">
       <p style="margin-top:0;color:#cbd5e1">整理筆記第 23 頁 8 種世界主要氣候與 10 個代表城市氣候圖判讀重點（<b>會考必考陷阱</b>：南半球的<span class="hl">蒙特港</span>與<span class="hl">伯斯</span>為 7 月最冷、1 月最熱！）。</p>
       <table class="cmp">
@@ -493,40 +497,7 @@ body.edit-mode .map-box img{cursor:default}
     </div>
     <div class="grid-2">
       <div class="map-box">
-        <!-- SVG for Pacific Three Island Groups (completing all 13 maps!) -->
-        <svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="太平洋三大島群分布圖">
-          <rect width="640" height="380" fill="#eef6ff"/>
-          <!-- Grid lines -->
-          <line x1="0" y1="185" x2="640" y2="185" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
-          <text x="12" y="178" fill="#dc2626" font-size="13" font-weight="bold">0° 赤道</text>
-          <line x1="360" y1="0" x2="360" y2="380" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
-          <text x="366" y="20" fill="#1d4ed8" font-size="13" font-weight="bold">180° 國際換日線</text>
-          <!-- Continents -->
-          <rect x="10" y="70" width="90" height="90" rx="14" fill="#e2e8f0" stroke="#94a3b8"/>
-          <text x="55" y="120" text-anchor="middle" fill="#334155" font-size="15" font-weight="bold">亞洲 / 臺灣</text>
-          <rect x="50" y="235" width="120" height="95" rx="18" fill="#fde68a" stroke="#d97706"/>
-          <text x="110" y="287" text-anchor="middle" fill="#78350f" font-size="15" font-weight="bold">澳大利亞</text>
-          <rect x="545" y="30" width="85" height="110" rx="14" fill="#e2e8f0" stroke="#94a3b8"/>
-          <text x="587" y="90" text-anchor="middle" fill="#334155" font-size="14" font-weight="bold">北美洲</text>
-          <!-- Micronesia -->
-          <rect x="145" y="55" width="195" height="115" rx="18" fill="rgba(244,63,94,0.12)" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,3"/>
-          <text x="242" y="92" text-anchor="middle" fill="#be123c" font-size="16" font-weight="bold">密克羅尼西亞</text>
-          <text x="242" y="114" text-anchor="middle" fill="#881337" font-size="12">Micro（小島）・多珊瑚礁島</text>
-          <text x="242" y="136" text-anchor="middle" fill="#475569" font-size="12">帛琉、關島、馬里亞納群島</text>
-          <!-- Melanesia -->
-          <rect x="180" y="200" width="165" height="110" rx="18" fill="rgba(16,185,129,0.14)" stroke="#059669" stroke-width="2" stroke-dasharray="5,3"/>
-          <text x="262" y="236" text-anchor="middle" fill="#047857" font-size="16" font-weight="bold">美拉尼西亞</text>
-          <text x="262" y="258" text-anchor="middle" fill="#064e3b" font-size="12">Mela（黑人島）・多大陸島</text>
-          <text x="262" y="280" text-anchor="middle" fill="#475569" font-size="12">巴布亞紐幾內亞、斐濟</text>
-          <!-- Polynesia triangle -->
-          <polygon points="485,48 310,350 610,325" fill="rgba(139,92,246,0.13)" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
-          <text x="475" y="195" text-anchor="middle" fill="#6d28d9" font-size="16" font-weight="bold">玻里尼西亞</text>
-          <text x="475" y="216" text-anchor="middle" fill="#4c1d95" font-size="12">Poly（多島）・火山與珊瑚島</text>
-          <text x="485" y="42" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="bold">▲ 夏威夷群島</text>
-          <text x="305" y="368" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="bold">▲ 紐西蘭（北島/南島）</text>
-          <text x="585" y="346" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="bold">▲ 復活節島</text>
-          <text x="475" y="242" text-anchor="middle" fill="#475569" font-size="12">薩摩亞、吐瓦魯、大溪地</text>
-        </svg>
+        <img src="images/geo-notes/13-pacific-islands.jpg" alt="大洋洲與太平洋三大島群">
         <p class="map-cap"><b>圖解說明：</b>太平洋三大島群依<b>經緯度</b>（0° 赤道與 180° 國際換日線）劃分，玻里尼西亞北至夏威夷、西南至紐西蘭、東南至復活節島形成大三角形。</p>
       </div>
       <div class="map-box">

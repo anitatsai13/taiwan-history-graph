@@ -1,8 +1,9 @@
-const CACHE_NAME = "taiwan-history-graph-v7";
+const CACHE_NAME = "taiwan-history-graph-v9";
 const PRECACHE = [
   "./",
   "./index.html",
   "./geo-notes.html",
+  "./history-notes.html",
   "./site-ai.js",
   "./manifest.webmanifest",
   "./icons/app-192.png",
@@ -20,7 +21,9 @@ const PRECACHE = [
   "./images/geo-notes/09-china-climate.jpg",
   "./images/geo-notes/10-china-provinces.jpg",
   "./images/geo-notes/11-asia-regions.jpg",
-  "./images/geo-notes/12-australia-poles.jpg"
+  "./images/geo-notes/12-australia-poles.jpg",
+  "./images/geo-notes/13-pacific-islands.jpg",
+  "./images/geo-notes/14-world-climate-graphs.jpg"
 ];
 
 self.addEventListener("install", (event) => {

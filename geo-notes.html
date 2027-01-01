@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1d63b8">
+<title>國中地理全冊筆記｜Gemini 重繪地圖＋重點解說</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0f172a; --card:#1e293b; --panel:#162032; --ink:#f1f5f9;
+  --muted:#94a3b8; --line:#334155; --accent:#38bdf8; --blue:#2563eb;
+  --green:#4ade80; --amber:#fbbf24; --rose:#fb7185;
+  --hl-bg:rgba(250, 204, 21, 0.25); --hl-border:rgba(250, 204, 21, 0.6);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:15.5px/1.75 system-ui,-apple-system,"Microsoft JhengHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.topbar{
+  position:sticky; top:0; z-index:30;
+  background:rgba(15,23,42,.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:1040px; margin:0 auto; padding:12px 18px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+.brand{display:flex; align-items:center; gap:10px}
+.brand h1{margin:0; font-size:18px; letter-spacing:-.2px}
+.brand p{margin:0; font-size:12px; color:var(--muted)}
+.back-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:7px 13px; border-radius:10px; border:1px solid var(--line);
+  background:var(--card); color:var(--ink); text-decoration:none; font-size:13px;
+}
+.back-btn:hover{border-color:var(--accent); color:var(--accent)}
+
+.wrap{max-width:1040px; margin:0 auto; padding:20px 18px 72px}
+
+.controls{
+  display:flex; flex-direction:column; gap:12px; margin-bottom:22px;
+  background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px;
+}
+.search-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.search-row input{
+  flex:1; min-width:220px; padding:9px 14px; border-radius:10px;
+  border:1px solid var(--line); background:var(--card); color:var(--ink);
+  font:inherit; font-size:14px; outline:none;
+}
+.search-row input:focus{border-color:var(--accent)}
+.tabs{display:flex; gap:8px; flex-wrap:wrap}
+.tab-btn{
+  padding:6px 13px; border-radius:999px; border:1px solid var(--line);
+  background:var(--card); color:var(--muted); font:inherit; font-size:13px;
+  cursor:pointer; transition:all .12s;
+}
+.tab-btn:hover{color:var(--ink); border-color:var(--muted)}
+.tab-btn.active{background:var(--blue); color:#fff; border-color:var(--blue); font-weight:600}
+
+.unit-card{
+  background:var(--card); border:1px solid var(--line); border-radius:18px;
+  padding:20px 22px; margin-bottom:20px;
+}
+.unit-card[hidden]{display:none}
+.unit-head{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--line); margin-bottom:16px;
+}
+.unit-title{margin:0; font-size:19px; color:#fff; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.badge{
+  font-size:11.5px; font-weight:600; padding:2px 9px; border-radius:999px;
+  background:rgba(56,189,248,.14); color:var(--accent); border:1px solid rgba(56,189,248,.35);
+}
+.badge-warn{
+  background:rgba(251,191,36,.15); color:var(--amber); border-color:rgba(251,191,36,.45);
+}
+
+.grid-2{
+  display:grid; grid-template-columns:1.05fr 1fr; gap:18px; align-items:start;
+}
+@media (max-width:820px){
+  .grid-2{grid-template-columns:1fr}
+}
+
+.map-box{
+  background:var(--panel); border:1px solid var(--line); border-radius:14px;
+  padding:12px;
+}
+.map-box img, .map-box svg{
+  width:100%; height:auto; display:block; border-radius:10px; background:#fff;
+  cursor:zoom-in;
+}
+.map-cap{
+  margin:9px 2px 0; font-size:13px; color:#cbd5e1; line-height:1.6;
+}
+.map-cap b{color:var(--accent)}
+
+.notes-box h3{margin:0 0 8px; font-size:15.5px; color:var(--accent)}
+.notes-box ul{margin:0 0 14px; padding-left:20px}
+.notes-box li{margin-bottom:6px}
+.hl{
+  background:var(--hl-bg); border-bottom:1.5px solid var(--hl-border);
+  padding:0 3px; border-radius:3px; color:#fef08a; font-weight:600;
+}
+
+.map-guide{
+  margin-top:12px; padding:12px 14px; border-radius:12px;
+  background:rgba(37,99,235,.12); border:1px solid rgba(56,189,248,.28);
+  font-size:14px;
+}
+.map-guide-title{font-weight:700; color:var(--accent); margin-bottom:6px; font-size:14px}
+.map-guide ul{margin:0; padding-left:18px}
+.map-guide li{margin-bottom:4px}
+
+.errata-box{
+  margin-top:12px; padding:11px 14px; border-radius:12px;
+  background:rgba(251,113,133,.1); border:1px solid rgba(251,113,133,.35);
+  font-size:13.5px; color:#fecdd3;
+}
+.errata-box b{color:var(--rose)}
+
+table.cmp{
+  width:100%; border-collapse:collapse; margin-top:14px; font-size:13.5px;
+  background:var(--panel); border-radius:12px; overflow:hidden;
+}
+table.cmp th, table.cmp td{
+  padding:9px 11px; border:1px solid var(--line); text-align:left; vertical-align:top;
+}
+table.cmp th{background:#172554; color:#e0f2fe; font-weight:600}
+
+.lightbox{
+  position:fixed; inset:0; z-index:100; background:rgba(2,6,23,.9);
+  display:none; align-items:center; justify-content:center; padding:20px;
+}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw; max-height:92vh; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.lightbox-close{
+  position:fixed; top:16px; right:20px; width:40px; height:40px; border-radius:50%;
+  border:1px solid var(--line); background:var(--card); color:#fff; font-size:20px; cursor:pointer;
+}
+.empty-msg{text-align:center; color:var(--muted); padding:32px; display:none}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span style="font-size:24px" aria-hidden="true">🗺️</span>
+      <div>
+        <h1>國中地理全冊筆記（圖文對照版）</h1>
+        <p>29 頁手寫筆記逐頁校對 × 13 張重繪地理圖表 × 地圖重點解說</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="back-btn" href="shuati-9a-social/">🎯 前往刷題王</a>
+      <a class="back-btn" href="index.html">← 回社會科首頁</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls">
+    <div class="search-row">
+      <input id="note-search" type="search" placeholder="🔍 搜尋關鍵字（例如：黑潮、秦嶺淮河、曾文水庫、人口金字塔、太平洋、食安…）" autocomplete="off">
+    </div>
+    <div class="tabs" role="tablist" aria-label="冊別篩選">
+      <button class="tab-btn active" data-book="all">全部單元（12）</button>
+      <button class="tab-btn" data-book="b1">第一冊 臺灣自然</button>
+      <button class="tab-btn" data-book="b2">第二冊 臺灣人文</button>
+      <button class="tab-btn" data-book="b3">第三冊 中國與大洋洲</button>
+      <button class="tab-btn" data-book="b4">第四冊 東北亞</button>
+      <button class="tab-btn" data-book="b6">第六冊 農業與食安</button>
+      <button class="tab-btn" data-book="audit">逐頁校對勘誤</button>
+    </div>
+  </section>
+
+  <p id="empty-msg" class="empty-msg">沒有符合搜尋關鍵字的筆記內容。</p>
+
+  <!-- 1. B1 L2 -->
+  <article class="unit-card" data-book="b1">
+    <div class="unit-head">
+      <h2 class="unit-title">B1 L2 位置對臺灣的影響 <span class="badge">第 1 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/01-taiwan-climate-zones.jpg" alt="緯度帶與臺灣山脈垂直氣候與植被分帶">
+        <p class="map-cap"><b>圖解說明：</b>左圖標示太陽直射範圍（23.5°N～23.5°S）與高／中／低緯度帶；右圖對照臺灣高山每上升 1000 公尺氣溫下降約 6°C 所形成的五層垂直植被帶。</p>
+      </div>
+      <div class="notes-box">
+        <h3>核心文字重點</h3>
+        <ul>
+          <li><b>經度與時區</b>：臺灣位於 <span class="hl">120°E～122°E</span>（東半球），屬 <span class="hl">GMT+8</span>（與中國大陸無時差）。</li>
+          <li><b>緯度與氣候</b>：北回歸線（<span class="hl">23.5°N</span>）通過嘉義、花蓮，以北為副熱帶、以南為熱帶。</li>
+          <li><b>洋流</b>：<span class="hl">黑潮（暖流）</span>終年流經東部，帶來溫暖海水與迴游魚群；<span class="hl">中國沿岸流（涼流）</span>冬季隨東北季風南下進入臺灣海峽，帶來烏魚群。</li>
+          <li><b>板塊</b>：位於歐亞板塊與菲律賓海板塊交界（環太平洋火山地震帶），多高山、地震與溫泉。</li>
+        </ul>
+        <div class="map-guide">
+          <div class="map-guide-title">📍 搭配地圖怎麼看？</div>
+          <ul>
+            <li>看<b>左圖</b>：記住 <span class="hl">23.5°</span>（熱／溫帶界線）與 <span class="hl">66.5°</span>（溫／寒帶界線），臺灣跨在 23.5°N 上，兼具熱帶與副熱帶特色。</li>
+            <li>看<b>右圖</b>：臺灣雖在低緯度，但因中央山脈海拔高，從平地（0～700m 榕樹椰子）到山頂（3500m+ 玉山圓柏／高山寒原）就像「從熱帶走到寒帶」。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2. B1 L3 & 總整理 -->
+  <article class="unit-card" data-book="b1">
+    <div class="unit-head">
+      <h2 class="unit-title">B1 L3 臺灣的地形、等高線與東西半球 <span class="badge">第 2・8 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/02-contour-hemisphere.jpg" alt="等高線地形圖與地形剖面圖對照、東西半球判斷圖">
+        <p class="map-cap"><b>圖解說明：</b>上圖展示等高線疏密與坡度陡緩的對應關係；下圖以北極俯視角度呈現 0° 本初經線與 180° 國際換日線劃分出的東西半球。</p>
+      </div>
+      <div class="notes-box">
+        <h3>核心文字重點</h3>
+        <ul>
+          <li><b>內／外營力</b>：內營力（板塊擠壓、火山）使地表隆起崎嶇；外營力（風化、侵蝕、搬運、堆積）使地表趨於平緩。</li>
+          <li><b>臺灣地形</b>：山地多平原少，山脈多呈<span class="hl">南北走向</span>（五大地形：山地、丘陵、高原、盆地、平原）。</li>
+          <li><b>環境問題</b>：山坡地過度開發易致土石流；西部沿海超抽地下水易造成<span class="hl">地層下陷與海水倒灌</span>。</li>
+        </ul>
+        <div class="map-guide">
+          <div class="map-guide-title">📍 搭配地圖怎麼看？</div>
+          <ul>
+            <li><b>等高線判讀</b>：對照上圖 A–B 剖面線，左側等高線<span class="hl">越密＝坡度越陡</span>；右側等高線<span class="hl">越疏＝坡度越緩</span>。</li>
+            <li><b>東西半球判斷</b>：看下圖，以 <span class="hl">0° 本初經線</span>與 <span class="hl">180°</span> 為界，0°～180°E 為東半球（臺灣 120°E～122°E 在此），0°～180°W 為西半球。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3. B1 L4 -->
+  <article class="unit-card" data-book="b1">
+    <div class="unit-head">
+      <h2 class="unit-title">B1 L4 臺灣的海域、海岸與離島 <span class="badge">第 3 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/03-taiwan-coasts-islands.jpg" alt="臺灣海岸類型與離島、海域範圍圖">
+        <p class="map-cap"><b>圖解說明：</b>以四色標示臺灣本島四段海岸，並標註周邊火山島、大陸島、珊瑚礁島及領海／經濟海域／公海界線。</p>
+      </div>
+      <div class="notes-box">
+        <h3>核心文字重點</h3>
+        <ul>
+          <li><b>離島三大成因</b>：
+            ① <span class="hl">大陸島（花崗岩）</span>：金門、馬祖；
+            ② <span class="hl">火山島</span>：澎湖群島（玄武岩方山）、龜山島、綠島、蘭嶼、釣魚臺；
+            ③ <span class="hl">珊瑚礁島</span>：小琉球、東沙島、太平島。
+          </li>
+          <li><b>海域範圍</b>：<span class="hl">領海 12 浬</span>（完整主權）→ <span class="hl">經濟海域 200 浬</span>（資源開發權）→ <span class="hl">公海</span>（200 浬以外，自由航行）。</li>
+        </ul>
+        <table class="cmp">
+          <thead><tr><th>區域</th><th>界線</th><th>類型</th><th>特色與利用</th></tr></thead>
+          <tbody>
+            <tr><td>北部</td><td>淡水河口～三貂角</td><td><b>岬灣海岸</b></td><td>港闊水深，利於航運漁港</td></tr>
+            <tr><td>東部</td><td>三貂角～旭海</td><td><b>斷層海岸</b></td><td>懸崖峭壁（清水斷崖），少良港</td></tr>
+            <tr><td>南部</td><td>旭海～楓港</td><td><b>珊瑚礁海岸</b></td><td>熱帶海域，利於潛水觀光</td></tr>
+            <tr><td>西部</td><td>楓港～淡水河口</td><td><b>沙岸</b></td><td>多沙洲潟湖（外傘頂洲），養殖曬鹽</td></tr>
+          </tbody>
+        </table>
+        <div class="errata-box">
+          <b>📌 地圖微調提醒：</b>圖上藍色北部岬灣海岸線在繪製時稍微延伸過「淡水河口」，實際北部與西部海岸的正確分界點就是<b>淡水河口</b>。
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4. B1 L5 -->
+  <article class="unit-card" data-book="b1">
+    <div class="unit-head">
+      <h2 class="unit-title">B1 L5 臺灣的天氣與氣候 <span class="badge">第 4・5 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/04-rainfall-weather.jpg" alt="三種主要降水類型與天氣圖符號">
+        <p class="map-cap"><b>圖解說明：</b>上方比較地形雨、鋒面雨、對流雨的成因；下方整理天氣圖常見符號與北半球高／低氣壓氣流方向。</p>
+      </div>
+      <div class="notes-box">
+        <h3>核心文字重點</h3>
+        <ul>
+          <li><b>三大降水類型</b>：
+            ① <span class="hl">地形雨</span>（迎風坡多雨、背風坡乾燥與焚風）；
+            ② <span class="hl">鋒面雨</span>（5～6 月梅雨為<span class="hl">滯留鋒</span>）；
+            ③ <span class="hl">對流雨</span>（夏季午後雷陣雨，雨勢大時間短）。
+          </li>
+          <li><b>高低氣壓</b>：北半球高氣壓（H）<span class="hl">順時針向外</span>旋出（晴朗乾燥）；低氣壓（L）<span class="hl">逆時針向內</span>旋入（陰雨）。</li>
+          <li><b>雨量分級（24h 累積）</b>：大雨 ≥ 80mm、豪雨 ≥ 200mm、大豪雨 ≥ 350mm、超大豪雨 ≥ 500mm。</li>
+          <li><b>氣候災害</b>：冬季寒害、5～6 月梅雨、夏秋季颱風。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5. B1 L6 (水文 + 河川水庫) -->
+  <article class="unit-card" data-book="b1">
+    <div class="unit-head">
+      <h2 class="unit-title">B1 L6 臺灣的水文、河川與水庫 <span class="badge">第 6・7・15 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/05-watershed-watercycle.jpg" alt="水系、集水區、流域、分水嶺與水循環示意圖">
+        <p class="map-cap"><b>圖解說明：</b>左圖區分「水系、集水區、流域、分水嶺」；右圖呈現水循環五步驟（蒸發/蒸散 → 凝結 → 降水 → 地表逕流/地下滲透）。</p>
+        <div class="errata-box" style="margin-top:8px">
+          <b>📌 地圖微調提醒：</b>左圖「主流」與「支流」兩條指標線在繪製時對調——中央較粗的主幹河道才是<b>主流</b>，兩側匯入的小河為<b>支流</b>。
+        </div>
+      </div>
+      <div class="map-box">
+        <img src="images/geo-notes/06-taiwan-rivers-reservoirs.jpg" alt="臺灣主要河川與水庫分布圖">
+        <p class="map-cap"><b>圖解說明：</b>完整標註全臺東西部主要河川發源地與重要水庫（含澎湖成功水庫）。</p>
+      </div>
+    </div>
+    <div class="notes-box" style="margin-top:14px">
+      <h3>核心文字重點與地圖必考點</h3>
+      <ul>
+        <li><b>水資源現況</b>：年降水量約 2500mm（世界第 14 名多），但因<span class="hl">人口稠密、山高坡陡、河川短促流急、降雨季節分布不均</span>，每人可用水量僅世界第 84 名（少）。</li>
+        <li><b>三大必考河川</b>：<span class="hl">濁水溪</span>（源自合歡山，<b>全臺最長</b>）、<span class="hl">高屏溪</span>（源自玉山，<b>流域面積最廣</b>）、<span class="hl">立霧溪</span>（切穿太魯閣峽谷）、<span class="hl">秀姑巒溪</span>（泛舟聞名）、<span class="hl">二仁溪</span>（曾發生綠牡蠣事件）。</li>
+        <li><b>重要水庫</b>：<span class="hl">曾文水庫</span>（<b>全臺容量最大</b>）、<span class="hl">德基水庫</span>（<b>海拔最高</b>）、<span class="hl">翡翠水庫</span>（大臺北用水）、澎湖<span class="hl">成功水庫</span>。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 6. B2 全冊 -->
+  <article class="unit-card" data-book="b2">
+    <div class="unit-head">
+      <h2 class="unit-title">B2 臺灣的人口、產業、聚落與區域發展 <span class="badge">第 9～14・16 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/07-population-fishery.jpg" alt="人口金字塔八大類型與漁業海域分區圖">
+        <p class="map-cap"><b>圖解說明：</b>上圖整理 8 種人口金字塔判讀（包含雙凹＝鄉村、雙凸＝都市、左凹＝戰爭、左右凸＝羅漢腳）；下圖呈現陸地養殖與沿岸／近海／遠洋漁業海域分區。</p>
+      </div>
+      <div class="notes-box">
+        <h3>核心文字重點</h3>
+        <ul>
+          <li><b>人口成長</b>：自然增加＝出生－死亡（‰）；社會增加＝移入－移出（‰）。臺灣歷程為「<span class="hl">先慢（1920前）→後快（1920~1970）→再變慢（1970後）</span>」。口號演變：50年代五三口號 → 60年代三三二一 → 90年代兩個孩子恰恰好。</li>
+          <li><b>人口結構</b>：高齡化（>7%，民82年）→ <span class="hl">高齡社會（>14%，民107年）</span>→ 超高齡（>20%）。扶養比＝(幼年+老年)÷壯年×100%；性別比＝男÷女×100。少子化（替代水準 2.1，臺灣曾降至 1.06）。</li>
+          <li><b>族群</b>：原住民共 <span class="hl">16 族</span>（花東最多）；新住民（中、越、印尼）；國際移工（印尼、越、菲）。</li>
+          <li><b>農漁與工業</b>：2002 年加入 WTO；工業發展由 40 年代<span class="hl">進口替代</span> → 50 <span class="hl">出口擴張</span> → 60 <span class="hl">重工業</span> → 70 <span class="hl">高科技</span> → 80 <span class="hl">產業升級</span>。對日韓多入超（逆差），對中多出超（順差）。</li>
+          <li><b>交通與區域</b>：國 1 中山、國 3 福爾摩沙、國 5 蔣渭水（帶動宜蘭觀光）；臺灣都市化約 80%（新加坡 100%）；金馬設立<span class="hl">小三通</span>（通商、通郵、通航）。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 7. B3 L1 地形與行政區 -->
+  <article class="unit-card" data-book="b3">
+    <div class="unit-head">
+      <h2 class="unit-title">B3 L1 中國的位置、地形與行政區劃 <span class="badge">第 17・19 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/08-china-topography.jpg" alt="中國四大地形分類圖">
+        <p class="map-cap"><b>圖解說明：</b>依山脈、高原、盆地、平原與丘陵四圖拆解記憶，對應中國「西高東低、三級階梯」的地形大勢。</p>
+      </div>
+      <div class="map-box">
+        <img src="images/geo-notes/10-china-provinces.jpg" alt="中國行政區劃圖">
+        <p class="map-cap"><b>圖解說明：</b>標註 22 省、5 大自治區（淡綠）、4 直轄市（紅點：北京、天津、上海、重慶）與 2 特別行政區（香港、澳門）。</p>
+      </div>
+    </div>
+    <div class="notes-box" style="margin-top:14px">
+      <h3>核心文字重點與地圖對照</h3>
+      <ul>
+        <li><b>位置與時區</b>：73°E～135°E 跨 5 個時區，統一使用 <span class="hl">GMT+8</span>（與臺灣無時差）。</li>
+        <li><b>三級階梯地形</b>：
+          第一階梯最高（<span class="hl">青藏高原</span>世界屋脊、<span class="hl">柴達木盆地</span>聚寶盆）；
+          第二階梯次高（內蒙古高原風蝕、黃土高原水土流失、雲貴高原石灰岩溶蝕、塔里木盆地最大／塔克拉瑪干沙漠、四川盆地「天府之國」）；
+          第三階梯最低（東北、華北、長江中下游三大平原＋遼東、山東、東南丘陵）。
+        </li>
+        <li><b>特別行政區</b>：香港（1997 英→中，轉口貿易）、澳門（1999 葡→中，旅遊博弈）。</li>
+      </ul>
+      <div class="errata-box">
+        <b>📌 地圖微調提醒：</b>地形圖中四川盆地括號出現簡體「国」（應為繁體「天府之國」）；行政區圖中「寧夏回族自治區」底色偏黃（實為自治區應同為淡綠）且「甘肅省」標籤重複出現兩次，檢視地圖時請留意。
+      </div>
+    </div>
+  </article>
+
+  <!-- 8. B3 L1~L4 氣候、人口與經濟 -->
+  <article class="unit-card" data-book="b3">
+    <div class="unit-head">
+      <h2 class="unit-title">B3 L1～L4 中國氣候、人口與經濟發展 <span class="badge">第 18・20～22 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/09-china-climate.jpg" alt="中國氣候分區與重要界線">
+        <p class="map-cap"><b>圖解說明：</b>標註秦嶺—淮河線（1 月均溫 0°C／750mm）、500mm 季風與乾燥界線、250mm 草原與沙漠界線，以及冬夏季風向。</p>
+        <div class="errata-box" style="margin-top:8px">
+          <b>📌 地圖微調提醒：</b>圖中紅色「熱帶季風氣候」色塊稍偏北，實際熱帶季風僅分布於<b>北回歸線以南</b>（雲南南部、兩廣南部沿海與海南島）。
+        </div>
+      </div>
+      <div class="notes-box">
+        <h3>核心文字重點</h3>
+        <ul>
+          <li><b>南稻北麥</b>：以<span class="hl">秦嶺—淮河（1月 0°C、750mm）</span>為界，北方旱田（小麥小米高粱，1～2 穫），南方水田（水稻，2～3 穫）。西半部靠高山融雪發展<span class="hl">綠洲農業</span>（塔里木盆地）與河谷青稞（青藏）。</li>
+          <li><b>牧區特色</b>：內蒙古東側放牧（牛馬）→ 西側游牧（綿羊山羊）；新疆（羊、駱駝「沙漠之舟」）；青藏高原山牧季移（藏綿羊、犛牛「高原之舟」）。</li>
+          <li><b>人口與民族</b>：<span class="hl">黑河—騰衝線</span>東密西疏；1979 一胎化 → 2016 全面二孩；雲貴與橫斷山脈族群最複雜；<span class="hl">鄱陽湖</span>現為中國第一大淡水湖（洞庭湖因圍湖造田退居其後）。</li>
+          <li><b>經濟與全球關聯</b>：1980 五大經濟特區（廈門、深圳、汕頭、珠海、海南）→ 三大經濟圈（環渤海、長三角、珠三角）；「一帶一路」（債務陷阱如斯里蘭卡漢班托塔港）；冬季廢氣隨<span class="hl">東北季風吹往臺灣、西北季風吹往日韓</span>。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 9. B3 世界氣候類型 -->
+  <article class="unit-card" data-book="b3">
+    <div class="unit-head">
+      <h2 class="unit-title">B3 世界緯度與氣候類型總表 <span class="badge">第 23 頁</span></h2>
+    </div>
+    <div class="notes-box">
+      <p style="margin-top:0;color:#cbd5e1">整理筆記第 23 頁 8 種世界主要氣候與 10 個代表城市氣候圖判讀重點（<b>會考必考陷阱</b>：南半球的<span class="hl">蒙特港</span>與<span class="hl">伯斯</span>為 7 月最冷、1 月最熱！）。</p>
+      <table class="cmp">
+        <thead><tr><th>氣候類型</th><th>分布緯度</th><th>成因</th><th>氣候特色</th><th>代表城市</th></tr></thead>
+        <tbody>
+          <tr><td><b>寒帶氣候</b></td><td>66.5°～90°</td><td>極圈內太陽斜射</td><td>終年低溫、降水少、年溫差大</td><td>科捷利內島</td></tr>
+          <tr><td><b>溫帶海洋性</b></td><td>40°～60° 大陸西岸</td><td>終年西風＋暖流</td><td><b>全年有雨，冬暖夏涼</b></td><td>瓦倫西亞島、蒙特港（南半球）</td></tr>
+          <tr><td><b>溫帶地中海型</b></td><td>30°～40° 大陸西岸</td><td>夏副熱帶高壓、冬西風</td><td><b>夏乾冬雨</b>（需灌溉農業）</td><td>里斯本、伯斯（南半球）</td></tr>
+          <tr><td><b>溫帶大陸性</b></td><td>溫帶大陸中東部</td><td>距海稍遠水氣少</td><td>夏雨多、<b>年溫差大</b></td><td>莫斯科</td></tr>
+          <tr><td><b>熱帶雨林</b></td><td>10° 內</td><td>終年太陽直射</td><td><b>終年高溫多雨</b></td><td>新加坡</td></tr>
+          <tr><td><b>熱帶莽原</b></td><td>10°～23.5°</td><td>夏直射、冬副熱帶高壓</td><td><b>夏雨冬乾</b>、年溫差小</td><td>卡諾、巴西利亞（南半球）</td></tr>
+          <tr><td><b>熱帶沙漠</b></td><td>20°～30°</td><td>副熱帶高壓籠罩</td><td>年溫差小、<b>日溫差大</b></td><td>麥加</td></tr>
+          <tr><td><b>溫帶沙漠</b></td><td>30°～50° 內陸</td><td>距海遠、背西風</td><td><b>年溫差大、日溫差也大</b></td><td>阿什哈巴特</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- 10. B3 L5~L6 太平洋、澳洲與兩極 -->
+  <article class="unit-card" data-book="b3">
+    <div class="unit-head">
+      <h2 class="unit-title">B3 L5～L6 太平洋三大島群、澳洲與兩極地區 <span class="badge">第 24～26 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <!-- SVG for Pacific Three Island Groups (completing all 13 maps!) -->
+        <svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="太平洋三大島群分布圖">
+          <rect width="640" height="380" fill="#eef6ff"/>
+          <!-- Grid lines -->
+          <line x1="0" y1="185" x2="640" y2="185" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="12" y="178" fill="#dc2626" font-size="13" font-weight="bold">0° 赤道</text>
+          <line x1="360" y1="0" x2="360" y2="380" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="366" y="20" fill="#1d4ed8" font-size="13" font-weight="bold">180° 國際換日線</text>
+          <!-- Continents -->
+          <rect x="10" y="70" width="90" height="90" rx="14" fill="#e2e8f0" stroke="#94a3b8"/>
+          <text x="55" y="120" text-anchor="middle" fill="#334155" font-size="15" font-weight="bold">亞洲 / 臺灣</text>
+          <rect x="50" y="235" width="120" height="95" rx="18" fill="#fde68a" stroke="#d97706"/>
+          <text x="110" y="287" text-anchor="middle" fill="#78350f" font-size="15" font-weight="bold">澳大利亞</text>
+          <rect x="545" y="30" width="85" height="110" rx="14" fill="#e2e8f0" stroke="#94a3b8"/>
+          <text x="587" y="90" text-anchor="middle" fill="#334155" font-size="14" font-weight="bold">北美洲</text>
+          <!-- Micronesia -->
+          <rect x="145" y="55" width="195" height="115" rx="18" fill="rgba(244,63,94,0.12)" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="242" y="92" text-anchor="middle" fill="#be123c" font-size="16" font-weight="bold">密克羅尼西亞</text>
+          <text x="242" y="114" text-anchor="middle" fill="#881337" font-size="12">Micro（小島）・多珊瑚礁島</text>
+          <text x="242" y="136" text-anchor="middle" fill="#475569" font-size="12">帛琉、關島、馬里亞納群島</text>
+          <!-- Melanesia -->
+          <rect x="180" y="200" width="165" height="110" rx="18" fill="rgba(16,185,129,0.14)" stroke="#059669" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="262" y="236" text-anchor="middle" fill="#047857" font-size="16" font-weight="bold">美拉尼西亞</text>
+          <text x="262" y="258" text-anchor="middle" fill="#064e3b" font-size="12">Mela（黑人島）・多大陸島</text>
+          <text x="262" y="280" text-anchor="middle" fill="#475569" font-size="12">巴布亞紐幾內亞、斐濟</text>
+          <!-- Polynesia triangle -->
+          <polygon points="485,48 310,350 610,325" fill="rgba(139,92,246,0.13)" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="475" y="195" text-anchor="middle" fill="#6d28d9" font-size="16" font-weight="bold">玻里尼西亞</text>
+          <text x="475" y="216" text-anchor="middle" fill="#4c1d95" font-size="12">Poly（多島）・火山與珊瑚島</text>
+          <text x="485" y="42" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="bold">▲ 夏威夷群島</text>
+          <text x="305" y="368" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="bold">▲ 紐西蘭（北島/南島）</text>
+          <text x="585" y="346" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="bold">▲ 復活節島</text>
+          <text x="475" y="242" text-anchor="middle" fill="#475569" font-size="12">薩摩亞、吐瓦魯、大溪地</text>
+        </svg>
+        <p class="map-cap"><b>圖解說明：</b>太平洋三大島群依<b>經緯度</b>（0° 赤道與 180° 國際換日線）劃分，玻里尼西亞北至夏威夷、西南至紐西蘭、東南至復活節島形成大三角形。</p>
+      </div>
+      <div class="map-box">
+        <img src="images/geo-notes/12-australia-poles.jpg" alt="澳洲地形氣候與兩極地區圖">
+        <p class="map-cap"><b>圖解說明：</b>上排對照澳洲三大地形與氣候洋流（東暖西涼）；下排為北極（海洋為中心）與南極（陸地為中心）極地投影圖。</p>
+      </div>
+    </div>
+    <div class="notes-box" style="margin-top:14px">
+      <h3>核心文字重點</h3>
+      <ul>
+        <li><b>南島語族與紐西蘭</b>：南島語族「<span class="hl">出臺灣說</span>」（5000～6000 年前擴散，東至復活節島、西達馬達加斯加）。紐西蘭終年吹西風（西多雨東少雨），北島多火山地熱、南島有冰河（「活的地形教室」），出口乳酪、羊毛與奇異果。</li>
+        <li><b>澳洲</b>：孤立位置演化出袋鼠、無尾熊、鴨嘴獸。地形由西到東為西部高原（艾爾斯岩）→ 中部低地（大自流井盆地）→ 東部大分水嶺（外有大堡礁）。農牧分區：東部酪農、北部放牛、中部放羊與小麥；盛產鐵礦，1960 後轉與亞洲貿易。</li>
+        <li><b>兩極</b>：北極為北冰洋浮冰，住有<span class="hl">因紐特人</span>（油氣與交通捷徑）；南極為南極大陸高原冰棚，無常住居民僅供科學研究。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 11. B4 L1 東北亞 -->
+  <article class="unit-card" data-book="b4">
+    <div class="unit-head">
+      <h2 class="unit-title">B4 L1 東北亞的自然與人文（含亞洲分區圖） <span class="badge">第 19・27 頁</span> <span class="badge badge-warn">含筆記勘誤</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/11-asia-regions.jpg" alt="亞洲地理分區與各國分布圖">
+        <p class="map-cap"><b>圖解說明：</b>亞洲依自然與人文分成七大分區（北亞、東北亞、東亞、中亞、西亞、南亞、東南亞），東北亞包含日本、北韓、南韓。</p>
+      </div>
+      <div class="notes-box">
+        <h3>日本 vs 朝鮮半島比較</h3>
+        <table class="cmp">
+          <thead><tr><th>比較項目</th><th>日本</th><th>朝鮮半島（南／北韓）</th></tr></thead>
+          <tbody>
+            <tr><td><b>地形精華</b></td><td>環太平洋火山地震帶，富士山 3776m；關東、濃尾、近畿平原在<b>本州東南沿海</b></td><td>蓋馬高原最高、太白山脈為脊梁；<b>38°N 停戰線（板門店）</b>；人口集中西南沿海</td></tr>
+            <tr><td><b>氣候與降水</b></td><td>夏雨為主但降水<b>較平均</b>（海洋調節，年溫差較小）</td><td>降水集中夏季、<b>夏雨冬乾</b>（大陸調節明顯，年溫差較大）</td></tr>
+            <tr><td><b>民居特色</b></td><td>輕量木料建材、合掌造斜屋頂</td><td>冬季寒冷設<b>溫突（暖炕）</b>取暖</td></tr>
+          </tbody>
+        </table>
+        <ul style="margin-top:10px">
+          <li><b>季節景觀</b>：日本櫻花 3～5 月<span class="hl">由南向北</span>開；楓葉 10～12 月<span class="hl">由北向南</span>開。</li>
+        </ul>
+        <div class="errata-box">
+          <b>⚠️ 逐頁檢查勘誤（第 27 頁底部）：</b>手寫筆記將朝鮮受中國影響的文化列為「儒學、韓醫、<b>藏傳佛教</b>、建築、漢字」。實際上傳入朝鮮半島的佛教為<b>漢傳佛教（大乘佛教，如禪宗）</b>，而非藏傳佛教（藏傳佛教主要分布於西藏與蒙古）。
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 12. B6 L3~L4 農業與食安 -->
+  <article class="unit-card" data-book="b6">
+    <div class="unit-head">
+      <h2 class="unit-title">B6 L3～L4 臺灣的農業、食品產銷與食安 <span class="badge">第 28・29 頁</span></h2>
+    </div>
+    <div class="notes-box">
+      <ul>
+        <li><b>飲食變遷</b>：早期多當地<span class="hl">原型食物</span>（食物里程短，鹽醃、糖蜜、發酵加工）→ 現代多<span class="hl">加工食品</span>（食物里程長，化學添加物普遍）。</li>
+        <li><b>基因改造（基改）作物</b>：主要生產國為 <span class="hl">美國 > 巴西 > 阿根廷 > 加拿大 > 印度</span>；常見作物為<span class="hl">黃豆、玉米、棉花、油菜</span>。</li>
+        <li><b>農業系統與轉型</b>：投入 → 決策（自然＋人為）→ 生產過程 → 產出 → 市場。傳統自給性（多樣化，蔬菜近農舍畸零地、油料作物在灌溉不便高地）→ 現代商業性（單一化、專業化、企業化）。</li>
+        <li><b>食物產銷與食安對策</b>：
+          ① <b>食安問題</b>：生產階段（未過安全採收期用藥、過量藥劑）；加工運銷（脫水金針過量二氧化硫、水產品工業用鹽泡水）。
+          ② <b>三大對策</b>：<span class="hl">有機農產品</span>（套袋、生物防治、有機肥、友善畜牧不用抗生素）、<span class="hl">地產地消</span>（小農市集）、<span class="hl">產銷履歷</span>（QR Code 溯源）。
+        </li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 13. 逐頁勘誤彙整 -->
+  <article class="unit-card" data-book="audit">
+    <div class="unit-head">
+      <h2 class="unit-title">📋 29 頁手寫筆記逐頁檢查結果與勘誤彙整 <span class="badge badge-warn">全冊校對</span></h2>
+    </div>
+    <div class="notes-box">
+      <p style="margin-top:0">經逐頁核對 29 張手寫筆記與現行國中地理課綱，整體準確率極高（涵蓋第 1～4 及第 6 冊核心考點），僅整理出以下 <b>1 處內容筆誤、1 處法規補充</b>與 <b>4 處重繪地圖細節提醒</b>：</p>
+      <table class="cmp">
+        <thead><tr><th>頁數／圖表</th><th>原筆記或重繪圖內容</th><th>正確核對結果與說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>第 27 頁（B4 L1）</b></td><td>朝鮮文化受中國影響：儒學、韓醫、<b>藏傳佛教</b>…</td><td>⚠️ <b>應更正為「漢傳佛教（大乘佛教）」</b>。藏傳佛教主要分布於青藏與蒙古地區。</td></tr>
+          <tr><td><b>第 10 頁（B2 L2）</b></td><td>國際移工在臺工作累計年限「最多 14 年」</td><td>ℹ️ 當時課本標準為 14 年（社福類），現行「留才久用方案」中階技術人力已可突破年限限制。</td></tr>
+          <tr><td><b>圖 3（臺灣海岸）</b></td><td>北部藍色海岸線稍超出淡水河口</td><td>📍 正確界線：北部岬灣為「淡水河口 ～ 三貂角」，淡水河口以南屬西部沙岸。</td></tr>
+          <tr><td><b>圖 5（水系水循環）</b></td><td>左圖「主流」與「支流」指標線對調</td><td>📍 中央較粗主幹為<b>主流</b>，兩側匯入的小河為<b>支流</b>。</td></tr>
+          <tr><td><b>圖 8／9／10（中國）</b></td><td>「天府之国」簡體字、熱帶季風色塊偏北、寧夏底色偏黃與甘肅重複標籤</td><td>📍 均已於對應單元圖說中標註提醒，閱讀時以文字說明之正確分界（北回歸線、自治區）為準。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+</main>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視地圖">
+  <button id="lb-close" class="lightbox-close" aria-label="關閉放大圖片">✕</button>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<script>
+(function(){
+  const tabs = document.querySelectorAll('.tab-btn');
+  const cards = document.querySelectorAll('.unit-card');
+  const searchInp = document.getElementById('note-search');
+  const emptyMsg = document.getElementById('empty-msg');
+  let activeBook = 'all';
+
+  function applyFilter(){
+    const q = (searchInp.value || '').trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(card => {
+      const book = card.getAttribute('data-book');
+      const bookMatch = (activeBook === 'all') || (book === activeBook);
+      const textMatch = !q || card.textContent.toLowerCase().includes(q);
+      const visible = bookMatch && textMatch;
+      card.hidden = !visible;
+      if (visible) shown++;
+    });
+    emptyMsg.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeBook = btn.getAttribute('data-book');
+      applyFilter();
+    });
+  });
+
+  searchInp.addEventListener('input', applyFilter);
+
+  // Lightbox for clicking maps
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbClose = document.getElementById('lb-close');
+  document.querySelectorAll('.map-box img').forEach(img => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+    });
+  });
+  function closeLb(){ lb.classList.remove('open'); lbImg.src = ''; }
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+})();
+</script>
+</body>
+</html>

@@ -1,12 +1,25 @@
-const CACHE_NAME = "taiwan-history-graph-v3";
+const CACHE_NAME = "taiwan-history-graph-v4";
 const PRECACHE = [
   "./",
   "./index.html",
+  "./geo-notes.html",
   "./manifest.webmanifest",
   "./icons/app-192.png",
   "./icons/app-512.png",
   "./icons/app-maskable-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/apple-touch-icon.png",
+  "./images/geo-notes/01-taiwan-climate-zones.jpg",
+  "./images/geo-notes/02-contour-hemisphere.jpg",
+  "./images/geo-notes/03-taiwan-coasts-islands.jpg",
+  "./images/geo-notes/04-rainfall-weather.jpg",
+  "./images/geo-notes/05-watershed-watercycle.jpg",
+  "./images/geo-notes/06-taiwan-rivers-reservoirs.jpg",
+  "./images/geo-notes/07-population-fishery.jpg",
+  "./images/geo-notes/08-china-topography.jpg",
+  "./images/geo-notes/09-china-climate.jpg",
+  "./images/geo-notes/10-china-provinces.jpg",
+  "./images/geo-notes/11-asia-regions.jpg",
+  "./images/geo-notes/12-australia-poles.jpg"
 ];
 
 self.addEventListener("install", (event) => {

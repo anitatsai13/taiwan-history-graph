@@ -219,7 +219,7 @@ body.edit-mode .map-box img{cursor:default}
       <input id="note-search" type="search" placeholder="🔍 搜尋關鍵字（例如：黑潮、秦嶺淮河、曾文水庫、人口金字塔、太平洋、食安…）" autocomplete="off">
     </div>
     <div class="tabs" role="tablist" aria-label="冊別篩選">
-      <button class="tab-btn active" data-book="all">全部單元（33）</button>
+      <button class="tab-btn active" data-book="all">全部單元（34）</button>
       <button class="tab-btn" data-book="b1">第一冊 臺灣自然</button>
       <button class="tab-btn" data-book="b2">第二冊 臺灣人文</button>
       <button class="tab-btn" data-book="b3">第三冊 中國與大洋洲</button>
@@ -1068,6 +1068,37 @@ body.edit-mode .map-box img{cursor:default}
     </div>
   </article>
 
+  <!-- 28b. B5 總整理：全球氣候變遷與會考必考比較 -->
+  <article class="unit-card" data-book="b5">
+    <div class="unit-head">
+      <h2 class="unit-title">B5 總整理：全球氣候變遷與會考必考比較（運河・峽灣・北極航道） <span class="badge">講義統整</span></h2>
+    </div>
+    <div class="notes-box">
+      <h3>一、兩大運河比較（巴拿馬運河 vs 蘇伊士運河）</h3>
+      <table class="cmp">
+        <thead><tr><th>項目</th><th>巴拿馬運河</th><th>蘇伊士運河</th></tr></thead>
+        <tbody>
+          <tr><td><b>位置</b></td><td>中美洲（南北美洲交界）</td><td>西亞埃及（非亞交界）</td></tr>
+          <tr><td><b>聯通水域</b></td><td>太平洋 ↔ 大西洋</td><td>紅海 ↔ 地中海</td></tr>
+          <tr><td><b>管理國家</b></td><td>巴拿馬</td><td>埃及</td></tr>
+          <tr><td><b>取代航道</b></td><td>麥哲倫海峽</td><td>好望角</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:12px">二、全球四大峽灣分布、夏雨型暖溫帶與北極新航道</h3>
+      <ul>
+        <li><b>四大峽灣海岸（冰河 U 型谷遭海水淹沒）</b>：① 大洋洲紐西蘭南島西南側；② 北歐挪威；③ 南美洲智利南部；④ 北美洲阿拉斯加與加拿大卑詩省沿岸。</li>
+        <li><b>夏雨型暖溫帶氣候五大分布區</b>：中亞／東亞（中國東南沿海）、北美東南部、南美東南部、非洲東南沿海、澳洲東南部（均為夏吹東南信風／季風＋暖流）。</li>
+        <li><b>北極兩大交通航道（全球暖化浮冰融化使航運價值提高）</b>：<span class="hl">東北航道</span>（歐亞北部俄羅斯沿岸，往太平洋省距約 5000 km）vs <span class="hl">西北航道</span>（北美加拿大北部群島，往太平洋省距約 4000 km）。</li>
+        <li><b>世界其他古老地塊</b>：非洲、澳洲、印度德干高原、阿拉伯高原、西伯利亞高原、巴西高原、拉布拉多高原（地質古老堅硬、少地震、礦產豐富）。</li>
+      </ul>
+      <h3>三、全球氣候變遷與碳匯（2050 淨零碳排）</h3>
+      <ul>
+        <li><b>成因與影響</b>：工業發展大量排放溫室氣體（CO₂、甲烷）→ ① <span class="hl">海平面上升</span>（威脅沿海與低平珊瑚礁島國，如吐瓦魯、馬爾地夫）；② <span class="hl">生物衝擊</span>（極端氣候使物種滅絕）；③ <span class="hl">淡水危機</span>（降水空間與時間分布不均）。</li>
+        <li><b>對策與新考點</b>：1997 年《京都議定書》→ 2015 年《<span class="hl">巴黎協定</span>》取代。增加<b>碳匯</b>（森林、草原、溼地、土壤、海洋吸收儲存碳）；南極冰蓋融化減輕地表壓力，可能引發冰下火山活動。</li>
+      </ul>
+    </div>
+  </article>
+
   <!-- 29. B6 L1~L2 臺灣地名與行政區變遷 -->
   <article class="unit-card" data-book="b6">
     <div class="unit-head">
@@ -1190,7 +1221,7 @@ body.edit-mode .map-box img{cursor:default}
 
 <script>
 (function(){
-  const STORAGE_KEY = 'geo_notes_custom_v4';
+  const STORAGE_KEY = 'geo_notes_custom_v5';
   const mainWrap = document.querySelector('main.wrap');
   const tabs = document.querySelectorAll('.tab-btn');
   const searchInp = document.getElementById('note-search');

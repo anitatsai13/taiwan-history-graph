@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f97316">
+<script>try{var _v=localStorage.getItem("nat_color_scheme");document.querySelector('meta[name="color-scheme"]').content=(_v==="light"||_v==="dark")?_v:"light dark";}catch(_e){}</script>
+<script src="site-ai.js"></script>
+<title>地理題庫・重點複習｜翰林橘子《複習講義 地理》</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f8fafc; --card:#ffffff; --panel:#f1f5f9; --ink:#1e293b; --muted:#64748b;
+  --line:#cbd5e1; --brand:#ea580c; --brand2:#2563eb; --ok:#15803d; --bad:#dc2626;
+  --chip:#fff7ed; --hl:#fef08a; --hl-ink:#1e293b;
+}
+:root:has(meta[name="color-scheme"][content="dark"]){
+  color-scheme:dark;
+  --bg:#0f172a; --card:#1e293b; --panel:#162032; --ink:#f1f5f9; --muted:#94a3b8;
+  --line:#334155; --brand:#fb923c; --brand2:#60a5fa; --ok:#4ade80; --bad:#f87171;
+  --chip:#2a1f16; --hl:rgba(250,204,21,.25); --hl-ink:#fef08a;
+}
+@media (prefers-color-scheme: dark){
+  :root:has(meta[name="color-scheme"][content="light dark"]){
+    color-scheme:dark;
+    --bg:#0f172a; --card:#1e293b; --panel:#162032; --ink:#f1f5f9; --muted:#94a3b8;
+    --line:#334155; --brand:#fb923c; --brand2:#60a5fa; --ok:#4ade80; --bad:#f87171;
+    --chip:#2a1f16; --hl:rgba(250,204,21,.25); --hl-ink:#fef08a;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:16px 16px 72px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.back-home{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:.84rem;font-weight:700}
+.back-home:hover{border-color:var(--brand);color:var(--brand)}
+header{text-align:center;margin-bottom:14px}
+header h1{margin:0;font-size:1.5rem;color:var(--brand);letter-spacing:.04em}
+header .sub{margin:4px 0 0;font-size:.86rem;color:var(--muted)}
+
+.units{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.unit-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 16px;font:inherit;font-size:.92rem;font-weight:800;cursor:pointer}
+.unit-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 18px}
+.tab-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 17px;font:inherit;font-size:.9rem;font-weight:800;cursor:pointer}
+.tab-btn.active{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.pane{display:none}.pane.show{display:block}
+
+/* Deck (3-page condensed cards) */
+.deck{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:16px;padding:14px 16px;margin-bottom:18px}
+.deck-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.deck-title{font-weight:900;font-size:1rem;color:var(--brand)}
+.deck-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.deck-tab{font:inherit;font-size:.8rem;font-weight:800;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer}
+.deck-tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.deck-slide{display:none}.deck-slide.active{display:block}
+.deck-card{padding:11px 13px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brand2);line-height:1.75}
+.deck-ft{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}
+.deck-nav{font:inherit;font-size:.8rem;font-weight:800;padding:4px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.deck-nav:disabled{opacity:.4;cursor:default}
+
+/* Study Cards & Tables */
+.sec-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sec-head h2{margin:0;font-size:1.1rem;color:var(--brand)}
+.hl{background:var(--hl);color:var(--hl-ink);padding:0 4px;border-radius:4px;font-weight:800}
+.mem{display:inline-block;min-width:3.4em;text-align:center;border-bottom:2px solid var(--brand);color:transparent;background:var(--chip);border-radius:4px;padding:0 5px;cursor:pointer;font-weight:800;user-select:none;transition:color .12s}
+.mem.show{color:var(--brand)}
+.mem-toggle{font:inherit;font-size:.8rem;font-weight:800;padding:4px 12px;border-radius:999px;border:1px solid var(--brand);background:var(--chip);color:var(--brand);cursor:pointer}
+
+.mtabwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+.mtab{width:100%;min-width:560px;border-collapse:collapse;font-size:.9rem}
+.mtab th,.mtab td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.mtab th{background:var(--chip);color:var(--brand);font-weight:800;white-space:nowrap}
+.fig-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;text-align:center}
+.fig-box img{max-width:100%;max-height:420px;height:auto;border-radius:8px;display:block;margin:0 auto}
+.fig-cap{font-size:.82rem;color:#475569;margin-top:6px}
+
+/* Quiz Controls & Cards */
+.q-controls{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.chip.active{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 14px;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.sm{padding:5px 11px;font-size:.8rem}
+
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.q-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:.8rem}
+.q-tag{padding:2px 9px;border-radius:999px;font-weight:800;background:var(--chip);color:var(--brand);border:1px solid rgba(234,88,12,.3)}
+.q-src{padding:2px 9px;border-radius:999px;font-weight:700;background:var(--panel);color:var(--muted)}
+.q-group-box{background:var(--panel);border-left:4px solid var(--brand2);border-radius:10px;padding:11px 14px;margin-bottom:12px;font-size:.92rem;line-height:1.7}
+.q-stem{font-size:1rem;font-weight:700;margin-bottom:12px;line-height:1.75}
+.q-fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;margin:0 0 12px;text-align:center}
+.q-fig img{max-width:100%;max-height:320px;height:auto;border-radius:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opt-btn{display:flex;align-items:flex-start;gap:8px;text-align:left;padding:10px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:.93rem;cursor:pointer;line-height:1.5}
+.opt-btn:hover:not(:disabled){border-color:var(--brand2)}
+.opt-btn.correct{background:rgba(21,128,61,.15);border-color:var(--ok);color:var(--ok);font-weight:800}
+.opt-btn.wrong{background:rgba(220,38,38,.15);border-color:var(--bad);color:var(--bad);font-weight:800}
+.q-exp{margin-top:12px;padding:11px 14px;border-radius:12px;background:var(--panel);border-left:4px solid var(--ok);font-size:.9rem;line-height:1.7;display:none}
+.q-exp.show{display:block}
+.q-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.stat-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat-box b{display:block;font-size:1.6rem;color:var(--brand)}
+.stat-box span{font-size:.82rem;color:var(--muted)}
+.pbar{height:10px;background:var(--panel);border-radius:999px;overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;background:var(--ok);border-radius:999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="top-links">
+      <a class="back-home" href="index.html">← 回社會科首頁</a>
+      <a class="back-home" href="geo-notes.html">🗺️ 全冊手寫筆記</a>
+      <a class="back-home" href="shuati-9a-social/">🎯 全冊刷題王</a>
+    </div>
+    <div id="topbar-ai" class="top-links"></div>
+  </div>
+
+  <header>
+    <h1>🍊 地理題庫・重點複習</h1>
+    <p class="sub">翰林橘子《複習講義 地理（全）》單元 13 美洲・單元 14 大洋洲／兩極／氣候變遷｜重點濃縮＋自測＋會考題庫</p>
+  </header>
+
+  <div class="units" role="group" aria-label="選擇單元">
+    <button class="unit-btn active" data-unit="all">全部（單元 13～14）</button>
+    <button class="unit-btn" data-unit="u13">單元 13｜美洲</button>
+    <button class="unit-btn" data-unit="u14">單元 14｜大洋洲・兩極・氣候變遷</button>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="notes">📖 重點複習</button>
+    <button class="tab-btn" data-tab="quiz">📝 測驗練習</button>
+    <button class="tab-btn" data-tab="wrong">❌ 錯題本 (<span id="wrong-count">0</span>)</button>
+    <button class="tab-btn" data-tab="prog">📊 學習進度</button>
+  </div>
+
+  <!-- TAB 1: 重點複習 -->
+  <section id="pane-notes" class="pane show">
+    <div class="sec-head" style="border:0;padding:0;margin-bottom:10px">
+      <span style="font-size:.86rem;color:var(--muted)">💡 橘色底線為自測遮罩，點擊單字可顯示答案</span>
+      <button id="toggle-mem-all" class="mem-toggle" type="button">👁 顯示／隱藏全部關鍵字</button>
+    </div>
+
+    <!-- 單元 13 重點 -->
+    <div class="unit-notes" data-unit="u13">
+      <div class="deck" data-deck="u13">
+        <div class="deck-hd">
+          <span class="deck-title">🍊 單元 13 美洲｜3 頁重點濃縮簡報</span>
+          <div class="deck-tabs">
+            <button class="deck-tab active" data-slide="0">1. 位置與區域劃分</button>
+            <button class="deck-tab" data-slide="1">2. 北美洲（地形・農工）</button>
+            <button class="deck-tab" data-slide="2">3. 中南美洲（氣候・經濟）</button>
+          </div>
+        </div>
+        <div class="deck-slide active">
+          <div class="deck-card">
+            <p><b>① 海岸線長度居各洲之冠</b>：面積廣大、未與其他洲接壤、中美洲島嶼多、高緯峽灣發達（阿拉斯加／智利南部）。</p>
+            <p><b>② 兩大劃分法</b>：地理位置分<b>北、中、南美洲</b>；文化特色分 <span class="hl">盎格魯美洲</span>（美加，英法文化／英語為主）與 <span class="hl">拉丁美洲</span>（墨＋中美＋南美，西班牙語為主、巴西為葡萄牙語）。</p>
+          </div>
+        </div>
+        <div class="deck-slide">
+          <div class="deck-card">
+            <p><b>① 地形南北縱走</b>：西<b>洛磯山脈</b>（板塊擠壓多火山地震）→ 中<b>北美大平原</b>（北五大湖冰蝕湖、南密西西比河沖積）→ 東<b>拉布拉多高原＋阿帕拉契山脈</b>（古老地塊礦產多）。</p>
+            <p><b>② 農業與災害</b>：地廣人稀、<span class="hl">商業化・機械化・單一作物專業帶</span>；冬北中部暴風雪、春夏之交中南部龍捲風、夏秋墨灣颶風、西部乾旱野火。</p>
+            <p><b>③ 三大工業帶</b>：五大湖（底特律汽車）、墨灣（石化＋休士頓 NASA）、太平洋（西雅圖波音微軟、洛杉磯好萊塢、舊金山矽谷）。</p>
+          </div>
+        </div>
+        <div class="deck-slide">
+          <div class="deck-card">
+            <p><b>① 地形與兩大運河</b>：安地斯山脈（世界最長）、亞馬孫盆地（地球之肺）、巴西高原（古老地塊）、巴塔哥尼亞高原（溫帶沙漠＝西風背風＋福克蘭寒流）。<span class="hl">巴拿馬運河</span>連通太平洋與大西洋（取代麥哲倫海峽）。</p>
+            <p><b>② 文化與經濟</b>：三大古文明（墨阿茲提克・中美馬雅・安地斯印加）＋拉丁裔＋黑奴＝大量<b>混血後代</b>。殖民式經濟（熱帶栽培＋銀／鐵／銅礦）；近年藉 <span class="hl">USMCA</span> 在美墨邊界設加工區；鄉村推力強導致「<b>假性都市化</b>」。</p>
+          </div>
+        </div>
+        <div class="deck-ft">
+          <button class="deck-nav prev" type="button">← 上一頁</button>
+          <span class="deck-page">第 1 / 3 頁</span>
+          <button class="deck-nav next" type="button">下一頁 →</button>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-head">
+          <h2>單元 13 橘子統整：美洲全圖與核心考點</h2>
+          <button class="btn sm ask-note-btn" type="button">🤖 問 AI 家教</button>
+        </div>
+        <div class="fig-box">
+          <img src="images/geo-notes/20-americas-map.jpg" alt="北美洲農業帶與中南美洲地形圖">
+          <div class="fig-cap">北美洲地形、美國農業專業帶與中南美洲地形、寒暖流對照圖</div>
+        </div>
+        <div class="mtabwrap">
+          <table class="mtab">
+            <thead><tr><th>橘子統整主題</th><th>核心重點（點擊橘線自測）</th></tr></thead>
+            <tbody>
+              <tr><td><b>巴拿馬運河 vs 蘇伊士運河</b></td><td>巴拿馬運河連通 <span class="mem">太平洋與大西洋</span>（取代麥哲倫海峽），由巴拿馬管理；蘇伊士運河連通 <span class="mem">紅海與地中海</span>（取代好望角），由埃及管理。</td></tr>
+              <tr><td><b>自給式 vs 商業性農業</b></td><td>美國玉米／小麥帶屬 <span class="mem">商業性農業</span>：農場面積大、機械化高、單一作物、投入市場外銷為主、單位產值較高。</td></tr>
+              <tr><td><b>中南美洲古文明</b></td><td>墨西哥高原：<span class="mem">阿茲提克</span>；中美洲雨林：<span class="mem">馬雅</span>（金字塔）；安地斯山脈：<span class="mem">印加</span>（馬丘比丘、羊駝牧場）。</td></tr>
+              <tr><td><b>殖民式經濟代表礦產</b></td><td>玻利維亞：<span class="mem">銀</span>；巴西：<span class="mem">鐵</span>；智利：<span class="mem">銅</span>；委內瑞拉（北臨加勒比海）：<span class="mem">石油</span>（OPEC 會員國）。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 單元 14 重點 -->
+    <div class="unit-notes" data-unit="u14">
+      <div class="deck" data-deck="u14">
+        <div class="deck-hd">
+          <span class="deck-title">🍊 單元 14 大洋洲・兩極・氣候變遷｜3 頁重點濃縮簡報</span>
+          <div class="deck-tabs">
+            <button class="deck-tab active" data-slide="0">1. 三大島群與紐西蘭</button>
+            <button class="deck-tab" data-slide="1">2. 澳洲與戰略競合</button>
+            <button class="deck-tab" data-slide="2">3. 兩極・航道・氣候變遷</button>
+          </div>
+        </div>
+        <div class="deck-slide active">
+          <div class="deck-card">
+            <p><b>① 南島語族</b>：「出臺灣說」以太平洋與印度洋為主（北臺灣、南紐西蘭、東復活節島、西馬達加斯加）。</p>
+            <p><b>② 三大島群（依經緯度）</b>：<span class="hl">密克羅尼西亞</span>（赤道北・換日線西，多珊瑚礁島，海水上升威脅如吐瓦魯／帛琉）、<span class="hl">美拉尼西亞</span>（赤道南・換日線西，多大陸島）、<span class="hl">玻里尼西亞</span>（換日線東為主，大三角：夏威夷—紐西蘭—復活節島）。</p>
+            <p><b>③ 紐西蘭</b>：板塊交界（北島火山溫泉地熱、南島冰河「活的地形教室」）；溫帶海洋性＋西風（西側多雨、南島西南側有<span class="hl">峽灣海岸</span>）；毛利人與乳酪羊毛奇異果。</p>
+          </div>
+        </div>
+        <div class="deck-slide">
+          <div class="deck-card">
+            <p><b>① 澳洲三大地形</b>：西高原（艾爾斯岩／乾燥）→ 中低地（大自流井盆地／乾旱）→ 東大分水嶺（背西風／東岸大堡礁與人口精華區）。</p>
+            <p><b>② 氣候與農牧</b>：西澳涼流＋副熱帶高壓成沙漠；西南／東南端為<span class="hl">溫帶地中海型</span>（夏乾冬雨，1 月炎熱乾燥產葡萄酒）；1960 年後出口由羊毛轉向<span class="hl">鐵礦、煤礦、天然氣</span>並與亞洲（APEC／RCEP）貿易密切。</p>
+            <p><b>③ 戰略競合</b>：大洋洲居亞美之間，美中在印太展開島鏈與外交角力。</p>
+          </div>
+        </div>
+        <div class="deck-slide">
+          <div class="deck-card">
+            <p><b>① 兩極差異</b>：北極為北冰洋（海洋比熱大＋北大西洋暖流較溫暖，住<span class="hl">因紐特人</span>）；南極為南極大陸（高原冰棚全球最冷，無常住居民，南美洲距離最近）。</p>
+            <p><b>② 北極新航道</b>：暖化融冰開通 <span class="hl">東北航道</span>（歐亞俄北岸）與 <span class="hl">西北航道</span>（加拿大北岸），縮短北半球航運距離。</p>
+            <p><b>③ 氣候變遷與碳匯</b>：溫室氣體致海平面上升、物種滅絕、淡水危機；《巴黎協定》＋<span class="hl">碳匯</span>（森林、草原、溼地、土壤、海洋吸收儲碳，2050 淨零碳排）。</p>
+          </div>
+        </div>
+        <div class="deck-ft">
+          <button class="deck-nav prev" type="button">← 上一頁</button>
+          <span class="deck-page">第 1 / 3 頁</span>
+          <button class="deck-nav next" type="button">下一頁 →</button>
+        </div>
+      </div>
+
+      <div class="sec-card">
+        <div class="sec-head">
+          <h2>單元 14 橘子統整：大洋洲、兩極與全球氣候變遷</h2>
+          <button class="btn sm ask-note-btn" type="button">🤖 問 AI 家教</button>
+        </div>
+        <div class="fig-box">
+          <img src="images/geo-notes/13-pacific-islands.jpg" alt="大洋洲與太平洋三大島群">
+          <div class="fig-cap">大洋洲與太平洋三大島群（0° 赤道與 180° 國際換日線劃分）</div>
+        </div>
+        <div class="fig-box">
+          <img src="images/geo-notes/12-australia-poles.jpg" alt="澳洲地形氣候與兩極地區圖">
+          <div class="fig-cap">澳洲地形、氣候洋流與南北極極地投影圖</div>
+        </div>
+        <div class="mtabwrap">
+          <table class="mtab">
+            <thead><tr><th>橘子統整主題</th><th>核心重點（點擊橘線自測）</th></tr></thead>
+            <tbody>
+              <tr><td><b>全球四大峽灣海岸</b></td><td>冰河 U 型谷遭海水淹沒：<span class="mem">紐西蘭南島西南側</span>、北歐挪威、智利南部、北美阿拉斯加／卑詩省。</td></tr>
+              <tr><td><b>夏雨型暖溫帶五大分布</b></td><td>中國東南沿海、北美東南部、南美東南部、非洲東南沿海、<span class="mem">澳洲東南部</span>（夏吹東南信風／季風＋暖流）。</td></tr>
+              <tr><td><b>北極 vs 南極溫度差異</b></td><td>北極較暖因海洋比熱大且有 <span class="mem">北大西洋暖流</span>；南極為高原陸地且終年高壓最冷。</td></tr>
+              <tr><td><b>碳匯（2050 淨零）</b></td><td>能吸收儲存碳的倉庫：<span class="mem">森林、草原、溼地、土壤、海洋</span>（復育農地與友善耕作可增加碳匯）。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 測驗練習 -->
+  <section id="pane-quiz" class="pane">
+    <div class="q-controls">
+      <div class="chip-row" id="src-chips">
+        <span style="font-size:.82rem;color:var(--muted);font-weight:700">題源：</span>
+        <button class="chip active" data-src="all">全部題目</button>
+        <button class="chip" data-src="會考隨堂做">會考隨堂做</button>
+        <button class="chip" data-src="基礎題">基礎・精熟題</button>
+        <button class="chip" data-src="跨科素養題組">閱讀素養・跨科題組</button>
+        <button class="chip" data-src="搶先試試看">搶先試試看</button>
+      </div>
+      <div class="chip-row">
+        <button id="btn-order" class="btn sm" type="button">🔀 隨機抽題（未做／錯題先出）</button>
+        <button id="btn-seq" class="btn sm pri" type="button">📋 循序全部作答</button>
+      </div>
+    </div>
+    <div id="quiz-list"></div>
+  </section>
+
+  <!-- TAB 3: 錯題本 -->
+  <section id="pane-wrong" class="pane">
+    <div class="q-controls">
+      <span id="wrong-summary" style="font-weight:700">目前沒有錯題，繼續保持！</span>
+      <button id="clear-wrong-btn" class="btn sm" type="button">🧹 清空錯題本</button>
+    </div>
+    <div id="wrong-list"></div>
+  </section>
+
+  <!-- TAB 4: 學習進度 -->
+  <section id="pane-prog" class="pane">
+    <div class="stat-grid" id="prog-stats"></div>
+    <div class="sec-card">
+      <div class="sec-head">
+        <h2>各單元掌握度</h2>
+        <button id="reset-prog-btn" class="btn sm" type="button">↩️ 重置作答紀錄</button>
+      </div>
+      <div id="prog-bars"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [
+  // ===== 單元 13：美洲 =====
+  {
+    id:"u13_1", unit:"u13", src:"會考隨堂做", tag:"108 會考",
+    q:"阿政繪製某大洲海岸特色的成因分析：面積廣大、未與其他洲接壤、島嶼眾多、峽灣發達 → 海岸線長度居各洲之冠。該大洲最可能是下列何者？",
+    opts:["亞洲","非洲","美洲","歐洲"], ans:2,
+    exp:"美洲未與世界其他大陸相鄰，在中美洲有許多島嶼，且加拿大、美國阿拉斯加及智利南端的高緯區有冰河侵蝕後的峽灣，海岸線總長度居各洲之冠。"
+  },
+  {
+    id:"u13_2", unit:"u13", src:"會考隨堂做", tag:"112 會考",
+    q:"某製造商（原料來自亞洲、主要銷售市場為北美地區）於 2013 年將工廠由中國遷廠至墨西哥（2013 年中國工資已高於墨西哥）。相較於留在中國，該工廠遷廠至墨西哥，其生產成本具有下列何項特徵？",
+    opts:["產品運費較高","關稅成本較高","原料運費較低","勞動成本較低"], ans:3,
+    exp:"題幹資料顯示 2013 年墨西哥的工資（美元／小時）比中國便宜，且鄰近北美市場並享美墨加協定免關稅優惠，故勞動成本較低。"
+  },
+  {
+    id:"u13_3", unit:"u13", src:"會考隨堂做", tag:"110 會考",
+    fig:"images/geo-quiz/u13_plane.png",
+    q:"附圖中的甲地（美國西南部內陸亞利桑那州一帶）為美國退役飛機存放的地點之一，以便後續處置與再利用。根據當地的地理環境特色判斷，選擇該地點存放與下列何者關係最密切？",
+    opts:["位於加州矽谷，維修人力充足","地處北美大平原上，地廣人稀","氣候乾燥少雨，避免零件鏽蝕","鄰近墨西哥灣，利於拆解轉售"], ans:2,
+    exp:"甲地位於美國西南部內陸地區，因背西風，屬於溫帶沙漠氣候，氣候乾燥少雨，可避免飛機零件鏽蝕。"
+  },
+  {
+    id:"u13_4", unit:"u13", src:"會考隨堂做", tag:"113 會考修訂",
+    fig:"images/geo-quiz/u13_congress.png",
+    q:"根據《美國憲法》，眾議院 435 席依各州人口數每 10 年重新分配。觀察 2000、2010、2020 年各州席次變化圖（東北部多橘色減少、南部與西南部多綠色增加），可以推論美國人口在這段期間有何項變動？",
+    opts:["南部州人口成長速度較東北部的州快","美國各州持續呈現人口負成長的狀態","加州因國際移民眾多而人口成長加快","禁止移民的政策主導德州人口的變化"], ans:0,
+    exp:"美國東北部州的人口席次在 2000～2020 年期間多呈現減少，而南部州（如德州等）則維持增加，可知南部州人口成長速度較東北部快。"
+  },
+  {
+    id:"u13_5", unit:"u13", src:"會考隨堂做", tag:"113 會考修訂",
+    fig:"images/geo-quiz/u13_congress.png",
+    q:"承上題，2020 年美國眾議院席次僅有 1 席的州（多位於阿拉斯加與洛磯山脈高緯／山地州），下列何者與這些州人口少的原因「較無關聯」？",
+    opts:["地形崎嶇","工業就業機會少","位居高緯且氣候嚴寒","深受殖民地式經濟影響"], ans:3,
+    exp:"殖民地式經濟的熱帶栽培業主要分布於熱帶地區（如中南美洲），而僅有 1 席的州多位於高緯度或山地高原區，故(D)較無關聯。"
+  },
+  {
+    id:"u13_6", unit:"u13", src:"會考隨堂做", tag:"114 會考",
+    q:"近年來因為通貨膨脹使得甲地房價及物價高漲，且在鄰國乙地 1 天的薪水，在甲地約 1 小時就賺得到，於是一部分甲地人搬至乙地居住，再遠距工作或每天通勤至甲地上班。上述甲地與乙地依序最可能位於何國？",
+    opts:["法國、英國","美國、墨西哥","土耳其、希臘","馬來西亞、新加坡"], ans:1,
+    exp:"甲、乙為鄰近國家且甲所得遠高於乙，因此甲應為美國、乙應為墨西哥。（新加坡所得高於馬來西亞，故(D)順序相反。）"
+  },
+  {
+    id:"u13_7", unit:"u13", src:"會考隨堂做", tag:"112 會考",
+    fig:"images/geo-quiz/u13_darien.png",
+    q:"附圖為貫穿美洲的泛美公路示意圖，北起美國阿拉斯加，南至智利，但巴拿馬到哥倫比亞之間（8°N 附近）的路段至今尚未修建。該路段未修建的原因之一最可能為下列何者？",
+    opts:["年溫差大施工困難","保護熱帶雨林生態","運河阻隔難以跨越","維護因紐特人文化"], ans:1,
+    exp:"未修建路段在巴拿馬運河以南、北緯 8 度附近，屬於熱帶雨林氣候區，因此最可能是為了保護熱帶雨林生態與地形險阻。"
+  },
+  {
+    id:"u13_b1", unit:"u13", src:"基礎題", tag:"時事題",
+    q:"2025 年美國政府建議在聯邦文件中將某海域改稱「美國灣」，但該海域自 16 世紀以來即以源自阿茲提克語「墨西加（Mexica）」的名稱廣為沿用。該海域最可能為何者？",
+    opts:["加勒比海","哈得孫灣","墨西哥灣","德雷克海峽"], ans:2,
+    exp:"墨西哥灣名稱源自中美洲原住民族阿茲提克人稱呼「墨西加」，位於美國東南與墨西哥東側。"
+  },
+  {
+    id:"u13_b2", unit:"u13", src:"基礎題", tag:"北美洲",
+    q:"台積電在美國亞利桑那州鳳凰城設立晶圓廠，當地屬沙漠氣候、環境乾燥，近年被稱為「沙漠中的矽谷」。形成當地沙漠氣候的主因最可能為何者？",
+    opts:["副熱帶高氣壓籠罩","墨西哥灣暖流流經","距海遙遠缺乏水氣","高山阻擋西風帶來的水氣"], ans:3,
+    exp:"亞利桑那州位於美國西南部內陸，因位於洛磯山／海岸山脈西風的背風坡，高山阻擋水氣而形成溫帶沙漠氣候。"
+  },
+  {
+    id:"u13_b3", unit:"u13", src:"基礎題", tag:"北美洲",
+    q:"加拿大安大略省有「加拿大心臟」之稱，首都及最大城市皆位於此，也是主要工業地帶，與內陸航運系統發達有關。該國的工業地帶主要分布於哪一條河川沿岸？",
+    opts:["亞馬孫河","密西西比河","科羅拉多河","聖羅倫斯河"], ans:3,
+    exp:"聖羅倫斯河連接五大湖與大西洋，提供便利水運交通，為加拿大最主要的工業與人口地帶。"
+  },
+  {
+    id:"u13_b4", unit:"u13", src:"基礎題", tag:"素養題",
+    q:"2022 年 12 月北美洲遭遇極地寒流南下侵襲，墨西哥灣地區氣溫比正常水準低將近攝氏 10 度，電網受損嚴重。此波極地寒流最可能影響墨西哥灣地區哪一項工廠設備的運作？",
+    opts:["半導體","飛機製造","汽車裝配","石化工業"], ans:3,
+    exp:"美國墨西哥灣沿岸因石油、天然氣豐富，主要以發展石化工業為主（休士頓另有 NASA 航太）。"
+  },
+  {
+    id:"u13_b5", unit:"u13", src:"基礎題", tag:"素養題",
+    q:"某美國農夫全年使用大型機具、翻土機、播種機、農藥噴霧專用車與收割機單一種植玉米，9～11 月收割售出或儲存。根據上述判斷，下列敘述何者正確？",
+    opts:["此農業經營型態呈現高度集約化","此農業生產目的以投入市場為主","灑農藥及施肥的月份剛好是當地乾季","該農夫居住於臨墨西哥灣的佛羅里達州"], ans:1,
+    exp:"美國玉米帶位於中部平原（溫帶大陸性氣候，夏雨為主），因地廣人稀採粗放機械化、單一作物商業性農業，生產目的以投入市場外銷為主。"
+  },
+  {
+    id:"u13_b6", unit:"u13", src:"基礎題", tag:"素養題",
+    q:"鐵達尼號在北緯 40 度航道撞到由格陵蘭島漂流而來的冰山。文中提及的冰山最可能是順著哪一洋流漂送而來？",
+    opts:["墨西哥灣暖流","阿拉斯加暖流","北大西洋暖流","拉布拉多寒流"], ans:3,
+    exp:"格陵蘭島位於北極圈附近，由北方南下的冷洋流為「拉布拉多寒流」。"
+  },
+  {
+    id:"u13_b11", unit:"u13", src:"基礎題", tag:"中南美洲",
+    q:"距離南極大陸最近的城市「烏斯懷亞」（阿根廷南部，約 55°S）是遊客搭郵輪前往南極的起點。遊客在該城市最可能遇到哪一種天氣狀況？",
+    opts:["颶風來襲","陰雨綿綿","乾燥炎熱","高壓籠罩"], ans:1,
+    exp:"烏斯懷亞位於南美洲智利／阿根廷南端，受終年西風吹拂，屬於全年有雨的溫帶海洋性氣候，故常陰雨綿綿。"
+  },
+  {
+    id:"u13_b15", unit:"u13", src:"基礎題", tag:"素養題",
+    q:"巴西亞馬孫州首府瑪瑙斯在 2023 年籠罩在森林大火有毒煙霧中，巴西政府將大火歸咎於當地傳統農業活動及非法焚林。引發森林大火的傳統農業活動最可能為何者？",
+    opts:["游耕","酪農業","綠洲農業","地中海型農業"], ans:0,
+    exp:"亞馬孫盆地傳統農業型態為「游耕」，透過放火焚燒雨林取得耕地與草木灰，容易引發森林大火。"
+  },
+  {
+    id:"u13_b17", unit:"u13", src:"基礎題", tag:"中南美洲",
+    q:"某國（智利）東部為安地斯山脈、國土狹長，主要都市與人口集中於南緯 32°～37° 的中部地區。該主要都市與人口集中區的氣候應為下列何者？",
+    opts:["熱帶雨林氣候","溫帶海洋性氣候","溫帶地中海型氣候","夏雨型暖溫帶氣候"], ans:2,
+    exp:"智利中部地區緯度在 32°S～37°S 大陸西岸，屬於夏乾冬雨的溫帶地中海型氣候（北部 27°S 內為熱帶沙漠，南部 43°S 以南為溫帶海洋性）。"
+  },
+  {
+    id:"u13_ex3", unit:"u13", src:"基礎題", tag:"精熟圖表通",
+    fig:"images/geo-quiz/u13_exchange.png",
+    q:"附圖為 16～19 世紀美洲與歐、非兩洲的三角交流示意圖（甲輸出武器・糧食・日用品給丙，丙輸出黑奴給甲與乙，乙輸出玉米・番薯・馬鈴薯・金銀給甲）。甲、乙、丙依序最可能為何者？",
+    opts:["歐洲、非洲、美洲","歐洲、美洲、非洲","美洲、歐洲、非洲","美洲、非洲、歐洲"], ans:1,
+    exp:"歐洲（甲）殖民美洲（乙）開採金銀並引進玉米番薯，同時從非洲（丙）販運黑奴至美洲補充勞力，故依序為歐洲、美洲、非洲。"
+  },
+  {
+    id:"u13_ex5", unit:"u13", src:"基礎題", tag:"精熟圖表通",
+    q:"南美洲某國北臨加勒比海，是石油大國與 OPEC 會員國，近年因經濟政策錯誤與美國制裁深陷通膨危機。該國最可能為下列何者？",
+    opts:["委內瑞拉","智利","巴西","阿根廷"], ans:0,
+    exp:"委內瑞拉位於南美洲北部，濱臨加勒比海與大西洋，是南美洲石油儲量最豐富的 OPEC 國家。"
+  },
+  {
+    id:"u13_group_lapaz", unit:"u13", src:"跨科素養題組", tag:"跨科題組",
+    group:"<b>【閱讀素養】世界海拔最高的首都——拉巴斯</b><br>19 世紀玻利維亞脫離殖民獨立，早期曾以蘇克雷（2,750m）為憲法首都，後以「海拔高度」將實際政府設於海拔 3,640 公尺的拉巴斯，並發展出以纜車為主的大眾交通系統。",
+    q:"(1) 根據上文，拉巴斯的海拔雖高，但卻可以成為人口集中區的主要原因為何？",
+    opts:["農產品出口的港埠型都市","印第安古文明的遺跡所在","氣溫比同緯度的地區涼爽","動植物生態系豐富的雨林"], ans:2,
+    exp:"玻利維亞位於低緯熱帶地區，平地氣候炎熱，因此人口與都市多集中於海拔較高、氣候涼爽的山間盆地（高地氣候）。"
+  },
+  {
+    id:"u13_group_lapaz2", unit:"u13", src:"跨科素養題組", tag:"跨科連結",
+    group:"<b>【閱讀素養】世界海拔最高的首都——拉巴斯</b><br>玻利維亞原稱「上秘魯」，為印加帝國領地；憲法規定首都為蘇克雷，但實際政府設於拉巴斯。",
+    q:"(2) 文中提及殖民上秘魯的「歐洲殖民者」最可能是哪一國？且玻利維亞未選擇憲法規定首都可能違反何種社會規範？",
+    opts:["荷蘭；宗教信仰","葡萄牙；倫理道德","西班牙；法律規範","美國；風俗習慣"], ans:2,
+    exp:"15～16 世紀殖民中南美洲時，只有巴西為葡萄牙殖民地，其餘（含玻利維亞）多為西班牙殖民地；未依憲法規定即違反法律規範。"
+  },
+  {
+    id:"u13_rush_1", unit:"u13", src:"搶先試試看", tag:"達連隘口",
+    fig:"images/geo-quiz/u13_darien.png",
+    q:"泛美公路連結北美洲與中南美洲，由北向南行經整個美洲大陸。該路線「不會」經過下列哪個地形區？",
+    opts:["洛磯山脈","墨西哥高原","安地斯山脈","拉布拉多高原"], ans:3,
+    exp:"泛美公路沿美洲西側縱貫：北美洲洛磯山脈 → 中美洲墨西哥高原 → 南美洲安地斯山脈，不經過東部的拉布拉多高原。"
+  },
+  {
+    id:"u13_rush_2", unit:"u13", src:"搶先試試看", tag:"達連隘口",
+    q:"近來徒步穿越中美洲「達連隘口」的跨國難民大幅增加（半數為逃離經濟政治危機的委內瑞拉人，往北移動）。此人口移動屬於下列哪種方向？",
+    opts:["北美洲（推力）→ 中南美洲（拉力）","中南美洲（推力）→ 北美洲（拉力）","北美洲（拉力）→ 中南美洲（推力）","中南美洲（拉力）→ 北美洲（推力）"], ans:1,
+    exp:"中南美洲治安與經濟問題多且推力大，因此人口多往工作機會多且拉力大的北美洲（美國）移動。"
+  },
+
+  // ===== 單元 14：大洋洲、兩極地區與全球氣候變遷 =====
+  {
+    id:"u14_1", unit:"u14", src:"會考隨堂做", tag:"112 會考",
+    q:"某地區於 2017 年入選世界遺產，涵蓋森林、谷地、潟湖及珊瑚礁等景觀，遺產中心是「玻里尼西亞」普遍可見的毛利集會中心。該遺產最可能位於下列何處？",
+    opts:["(11.88°N, 2.49°E)","(49.93°N, 115.43°E)","(16.84°S, 151.37°W)","(42.85°S, 71.87°W)"], ans:2,
+    exp:"玻里尼西亞位於 180° 國際換日線以東（西經 W）為主，且大洋洲島國多位於南、北回歸線之間，故選(C) 16.84°S, 151.37°W（大溪地一帶）。"
+  },
+  {
+    id:"u14_2", unit:"u14", src:"會考隨堂做", tag:"112 會考",
+    q:"2016 年里約奧運一位來自「全球一天最早開始的熱帶國家」的選手，呼籲大眾關心他的國家面臨「國土消失」問題。下列何者最可能描述該選手的國家？",
+    opts:["為西印度群島的島國","經常發生山坡地崩塌災害","海岸有眾多深入陸地的峽灣","由許多地勢低平的珊瑚礁島組成"], ans:3,
+    exp:"全球一天最早開始（緊鄰國際換日線西側）且面臨國土消失危機的熱帶島國，為大洋洲低平珊瑚礁島國（如吉里巴斯、吐瓦魯），受海平面上升威脅。"
+  },
+  {
+    id:"u14_3", unit:"u14", src:"會考隨堂做", tag:"109 會考",
+    q:"佩芬前往大洋洲的關島度假：「當地午後常突然下大雨，雨來得快去得快，過後一掃悶熱特別舒適。」她描述的降雨類型最可能為何者？",
+    opts:["持續高溫而蒸發旺盛所下的雨","暖空氣和冷空氣相遇造成的雨","溼空氣經過起伏地表而下的雨","強烈熱帶低壓過境帶來的雨"], ans:0,
+    exp:"關島位於熱帶海域，題幹描述午後雷陣雨，即高溫蒸發對流旺盛所造成的「對流雨」。"
+  },
+  {
+    id:"u14_4", unit:"u14", src:"會考隨堂做", tag:"111 會考",
+    fig:"images/geo-quiz/u14_wine.png",
+    q:"澳大利亞為新興葡萄酒生產國，附圖為其葡萄酒主要產區分布（多集中澳洲西南部與東南部）。若臺灣酒商在「1 月分」到甲地（澳洲南部）洽談採購，當地最可能遇到的天氣為何？",
+    opts:["炎熱乾燥","溫暖多雨","寒風細雨","寒冷乾燥"], ans:0,
+    exp:"甲地為溫帶地中海型氣候（夏乾冬雨），南半球 1 月為夏季，故天氣狀況最可能為炎熱乾燥。"
+  },
+  {
+    id:"u14_5", unit:"u14", src:"會考隨堂做", tag:"114 會考",
+    q:"「碳匯」是指能吸收儲存含碳化合物的倉庫（如森林、草原、溼地、土壤、海洋）。為達成 2050 年「碳中和」目標，若要「增加一國的碳匯」，下列何種方法最適切？",
+    opts:["以焚林快速取得經濟作物土地","於屋頂設置太陽能發電板","恢復曾經消失的農地，採友善環境耕作","選用當地食材以減少食物里程"], ans:2,
+    exp:"要增加碳匯必須增強或改善森林、草原、溼地、土壤、海洋等生態，恢復農地採友善耕作可增加土壤與植被碳匯；太陽能板與在地食材雖能減碳但不屬「增加碳匯」。"
+  },
+  {
+    id:"u14_6", unit:"u14", src:"會考隨堂做", tag:"112 會考",
+    q:"格陵蘭島位處北極圈附近，全球暖化正為北極地區居民帶來前所未有的壓力與焦慮。下列何者最可能為當地居民擔憂的事情？",
+    opts:["日益變薄的冰層讓雪橇通行變得危險","冰河侵蝕增強導致耕地面積減少","海中珊瑚大量死亡造成觀光下滑","氣溫逐年變化使冬天變長夏天變短"], ans:0,
+    exp:"格陵蘭島因全球暖化使冰層融化變薄，導致昔日以雪橇在冰層上往來通勤的當地居民增加安全危險。"
+  },
+  {
+    id:"u14_b1", unit:"u14", src:"基礎題", tag:"素養題",
+    q:"大洋洲島國「吐瓦魯」土壤貧瘠、平均只高過海水面 3 公尺，2050 年半數土地可能遭海水淹沒。該國的島嶼成因最可能與臺灣哪一島嶼相似？",
+    opts:["綠島","馬祖列嶼","龜山島","東沙群島"], ans:3,
+    exp:"由地勢極低平、土壤貧瘠可知吐瓦魯為「珊瑚礁島」，與臺灣南海的東沙群島（及小琉球、太平島）成因相同；綠島、龜山島為火山島，馬祖為大陸島。"
+  },
+  {
+    id:"u14_b4", unit:"u14", src:"基礎題", tag:"紐西蘭",
+    q:"某海岸類型是冰川向下滑時磨蝕成 U 型谷，接近海岸的 U 型谷被海水入侵而形成，多分布在高緯度或西風迎風面。下列何處最可能出現此海岸類型？",
+    opts:["澳大利亞東北側","夏威夷群島西南側","紐西蘭北島東北側","紐西蘭南島西南側"], ans:3,
+    exp:"冰河侵蝕形成的「峽灣海岸」在紐西蘭位於南島西南側（南阿爾卑斯山迎西風面）。"
+  },
+  {
+    id:"u14_b6", unit:"u14", src:"基礎題", tag:"紐西蘭",
+    q:"毛利人是紐西蘭原住民，祖先自玻里尼西亞航行發現紐西蘭並陸續遷移至較溫暖的北島。居住在紐西蘭北島的毛利人最可能利用該島何種自然環境？",
+    opts:["以信風帶來的雨水種植作物","利用普遍的溫泉及地熱煮食","在深邃峽灣地區捕撈漁產","在沙漠綠洲區引地下水耕作"], ans:1,
+    exp:"紐西蘭北島位於板塊交界帶，多火山地形，溫泉與地熱資源極為普遍。"
+  },
+  {
+    id:"u14_b8", unit:"u14", src:"基礎題", tag:"澳大利亞",
+    q:"世界最大的「大堡礁」近年面臨嚴重珊瑚白化危機，恐釀成海洋生態浩劫。大堡礁主要位於澳洲哪一側沿海（對應澳洲東北部的昆士蘭省）？",
+    opts:["西部印度洋沿岸","北部阿拉伯海沿岸","南部大澳洲灣","東北部太平洋沿岸"], ans:3,
+    exp:"大堡礁位於澳洲東北部外海（太平洋珊瑚海），是世界最大的珊瑚礁群。"
+  },
+  {
+    id:"u14_b9", unit:"u14", src:"基礎題", tag:"澳大利亞",
+    q:"別稱艾爾斯岩的「烏魯汝巨岩」位於澳洲中部，政府於 2019 年宣布禁止攀登。遊客在該景點附近所見到的地理景觀最符合下列何者？",
+    opts:["乾旱的漠地植物","高低成層的雨林","大堡礁海底生態","高聳筆直針葉林"], ans:0,
+    exp:"烏魯汝（艾爾斯岩）位於澳洲中部乾燥氣候區（熱帶沙漠），周圍以耐旱漠地植物為主。"
+  },
+  {
+    id:"u14_b13", unit:"u14", src:"基礎題", tag:"時事題",
+    q:"2026 年熱帶氣旋「盧阿娜」於某月在澳洲西北部登陸。根據南半球季節特性判斷，該熱帶氣旋災害最可能發生在下列哪一個月分？",
+    opts:["1 月","5 月","8 月","10 月"], ans:0,
+    exp:"澳洲位於南半球，與北半球季節相反，夏季為 12 月至隔年 2 月，故熱帶氣旋（颱風）好發於 1 月。"
+  },
+  {
+    id:"u14_b14", unit:"u14", src:"基礎題", tag:"兩極地區",
+    fig:"images/geo-quiz/u14_arctic.png",
+    q:"全球暖化造成北極融冰並產生西北航道與東北航道。新航道對於下列哪一段的航運距離幫助「最小」？",
+    opts:["英國到日本","印度到紐西蘭","挪威到阿拉斯加","加拿大到俄羅斯"], ans:1,
+    exp:"北極新航道主要縮短北半球歐洲、亞洲與北美洲之間的航運距離；印度到紐西蘭皆位於印度洋／南半球，完全不經北極。"
+  },
+  {
+    id:"u14_b15", unit:"u14", src:"基礎題", tag:"兩極地區",
+    fig:"images/geo-quiz/u14_svalbard.png",
+    q:"2022 年臺灣與波蘭合作在挪威北極圈內的「斯瓦爾巴群島」建立首座極地研究站「TaiArctic」。該群島位於下列哪兩洲之間的海域附近？",
+    opts:["歐洲與美洲","亞洲與非洲","中美洲與亞洲","亞洲與大洋洲"], ans:0,
+    exp:"斯瓦爾巴群島位於北歐斯堪地那維亞半島與北極點之間，接近歐洲與北美洲之間的大西洋／北冰洋交界。"
+  },
+  {
+    id:"u14_b17", unit:"u14", src:"基礎題", tag:"素養題",
+    q:"北極年均溫約 -10°C，南極年均溫卻低至 -25°C～-30°C。除了海拔與海陸比熱外，北極圈較溫暖主要受哪一條洋流流經影響？",
+    opts:["拉布拉多寒流","親潮涼流","加那利涼流","北大西洋暖流"], ans:3,
+    exp:"北極為北冰洋，海洋比熱大且有「北大西洋暖流」向北流入，使其比同緯度的南極圈溫暖。"
+  },
+  {
+    id:"u14_b18", unit:"u14", src:"基礎題", tag:"氣候變遷",
+    q:"COP29 聯合國氣候會議的核心議題之一為加速淘汰化石燃料進程。每年舉辦一次的 COP 會議主要在討論下列哪一項環境問題？",
+    opts:["資源枯竭","地層下陷","減碳問題","生物多樣性"], ans:2,
+    exp:"淘汰化石燃料、控制溫室氣體排放以減緩全球暖化，即 COP 氣候峰會核心的「減碳問題」。"
+  },
+  {
+    id:"u14_ex3", unit:"u14", src:"基礎題", tag:"精熟圖表通",
+    fig:"images/geo-quiz/u14_aus_pie.png",
+    q:"附圖為某國 1960 年（羊毛 34.5%、小麥 10.6%、肉類 7.5%）與 2019 年（鐵礦 20.7%、煤炭 18.7%、天然氣 13.3%、黃金 5.1%）的出口圓餅圖。該國最可能為下列何者？",
+    opts:["帛琉","南非","紐西蘭","澳大利亞"], ans:3,
+    exp:"澳大利亞早期為世界重要羊毛、小麥出口國，1960 年代後利用豐富礦產（鐵礦、煤炭、天然氣）大量出口亞洲工業國。"
+  },
+  {
+    id:"u14_group_austro", unit:"u14", src:"跨科素養題組", tag:"南島語族",
+    fig:"images/geo-quiz/u14_austronesian.png",
+    group:"<b>【跨科連結】南島語族的分布</b><br>語言學家認為臺灣是可以追溯南島語言的最古老地點，幾千年前由臺灣傳至東南亞與太平洋島嶼，西達馬達加斯加、南至紐西蘭、東至復活節島。",
+    q:"根據上文與分布圖判斷，下列哪一族群「不可能」屬於南島語族？",
+    opts:["臺灣的達悟族","紐西蘭的毛利人","印度的阿利安人","印尼爪哇島上的爪哇人"], ans:2,
+    exp:"南島語族主要分布於太平洋與印度洋島嶼；印度的阿利安人屬於「印歐語族」，故不可能屬於南島語族。"
+  },
+  {
+    id:"u14_rush_volcano", unit:"u14", src:"搶先試試看", tag:"南極冰蓋",
+    fig:"images/geo-quiz/u14_volcano.png",
+    q:"全球僅存兩處「冰蓋」（覆蓋超過 5 萬平方公里陸地的連續冰川），一處為南極冰蓋，另一處最可能位於何處？且南極冰蓋面積減少時，冰下火山活動頻率會如何變化？",
+    opts:["格陵蘭島；增加","格陵蘭島；減少","海南島；增加","馬達加斯加島；減少"], ans:0,
+    exp:"地球僅存的兩大冰蓋為「南極冰蓋」與「格陵蘭島冰蓋」；當南極冰蓋融化面積減少，地表負重減輕造成地殼回彈，會改變地下岩漿庫壓力，使火山活動頻率「增加」。"
+  }
+];
+
+(function(){
+  const KEY_ANS = "geo_orange_ans_v1";
+  const KEY_WRONG = "geo_orange_wrong_v1";
+  let ansMap = {};
+  let wrongSet = new Set();
+  try { ansMap = JSON.parse(localStorage.getItem(KEY_ANS) || "{}"); } catch(_){}
+  try { wrongSet = new Set(JSON.parse(localStorage.getItem(KEY_WRONG) || "[]")); } catch(_){}
+
+  function saveState(){
+    try {
+      localStorage.setItem(KEY_ANS, JSON.stringify(ansMap));
+      localStorage.setItem(KEY_WRONG, JSON.stringify([...wrongSet]));
+    } catch(_){}
+  }
+
+  let curUnit = "all";
+  let curTab = "notes";
+  let curSrc = "all";
+  let randomMode = false;
+
+  // Unit & Tab switching
+  const unitBtns = document.querySelectorAll(".unit-btn");
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const panes = document.querySelectorAll(".pane");
+
+  function syncUnitNotes(){
+    document.querySelectorAll(".unit-notes").forEach(el => {
+      el.style.display = (curUnit === "all" || el.dataset.unit === curUnit) ? "block" : "none";
+    });
+  }
+
+  unitBtns.forEach(b => b.addEventListener("click", () => {
+    unitBtns.forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curUnit = b.dataset.unit;
+    syncUnitNotes();
+    renderQuiz();
+    renderWrong();
+    renderProg();
+  }));
+
+  tabBtns.forEach(b => b.addEventListener("click", () => {
+    tabBtns.forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    curTab = b.dataset.tab;
+    panes.forEach(p => p.classList.toggle("show", p.id === "pane-" + curTab));
+    if (curTab === "wrong") renderWrong();
+    if (curTab === "prog") renderProg();
+  }));
+
+  // 3-page Deck logic
+  document.querySelectorAll(".deck").forEach(deck => {
+    const slides = deck.querySelectorAll(".deck-slide");
+    const dTabs = deck.querySelectorAll(".deck-tab");
+    const prev = deck.querySelector(".prev");
+    const next = deck.querySelector(".next");
+    const pageLbl = deck.querySelector(".deck-page");
+    let idx = 0;
+    function go(i){
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, k) => s.classList.toggle("active", k === idx));
+      dTabs.forEach((t, k) => t.classList.toggle("active", k === idx));
+      prev.disabled = idx === 0;
+      next.disabled = idx === slides.length - 1;
+      pageLbl.textContent = `第 ${idx + 1} / ${slides.length} 頁`;
+    }
+    dTabs.forEach((t, k) => t.addEventListener("click", () => go(k)));
+    prev.addEventListener("click", () => go(idx - 1));
+    next.addEventListener("click", () => go(idx + 1));
+    go(0);
+  });
+
+  // Self-test cloze (.mem)
+  let memAllShown = false;
+  document.querySelectorAll(".mem").forEach(m => {
+    m.addEventListener("click", () => m.classList.toggle("show"));
+  });
+  document.getElementById("toggle-mem-all").addEventListener("click", () => {
+    memAllShown = !memAllShown;
+    document.querySelectorAll(".mem").forEach(m => m.classList.toggle("show", memAllShown));
+  });
+
+  // Source chips & Random mode
+  document.querySelectorAll("#src-chips .chip").forEach(c => {
+    c.addEventListener("click", () => {
+      document.querySelectorAll("#src-chips .chip").forEach(x => x.classList.remove("active"));
+      c.classList.add("active");
+      curSrc = c.dataset.src;
+      renderQuiz();
+    });
+  });
+  const btnOrder = document.getElementById("btn-order");
+  const btnSeq = document.getElementById("btn-seq");
+  btnOrder.addEventListener("click", () => {
+    randomMode = true;
+    btnOrder.classList.add("pri"); btnSeq.classList.remove("pri");
+    renderQuiz();
+  });
+  btnSeq.addEventListener("click", () => {
+    randomMode = false;
+    btnSeq.classList.add("pri"); btnOrder.classList.remove("pri");
+    renderQuiz();
+  });
+
+  function filteredQuestions(){
+    let list = QUESTIONS.filter(q => (curUnit === "all" || q.unit === curUnit) && (curSrc === "all" || q.src === curSrc));
+    if (randomMode) {
+      const unseen = list.filter(q => ansMap[q.id] === undefined);
+      const wrong = list.filter(q => wrongSet.has(q.id) && ansMap[q.id] !== undefined);
+      const rest = list.filter(q => !wrongSet.has(q.id) && ansMap[q.id] !== undefined);
+      const shuffle = arr => arr.slice().sort(() => Math.random() - 0.5);
+      list = [...shuffle(unseen), ...shuffle(wrong), ...shuffle(rest)];
+    }
+    return list;
+  }
+
+  function buildQCard(q, idx, allowRemoveWrong){
+    const card = document.createElement("div");
+    card.className = "q-card";
+    const unitName = q.unit === "u13" ? "單元 13 美洲" : "單元 14 大洋洲・兩極・氣候變遷";
+    const prevChoice = ansMap[q.id];
+
+    let html = `<div class="q-meta">
+      <span class="q-tag">${unitName}</span>
+      <span class="q-src">${q.src}・${q.tag}</span>
+      <span style="margin-left:auto;color:var(--muted)">第 ${idx + 1} 題</span>
+    </div>`;
+    if (q.group) html += `<div class="q-group-box">${q.group}</div>`;
+    html += `<div class="q-stem">${q.q}</div>`;
+    if (q.fig) html += `<div class="q-fig"><img src="${q.fig}" alt="題目附圖"></div>`;
+    html += `<div class="opts">` + q.opts.map((o, i) => {
+      const letter = ["A","B","C","D"][i];
+      let cls = "opt-btn";
+      if (prevChoice !== undefined) {
+        if (i === q.ans) cls += " correct";
+        else if (i === prevChoice) cls += " wrong";
+      }
+      return `<button type="button" class="${cls}" data-idx="${i}"><b>(${letter})</b> <span>${o}</span></button>`;
+    }).join("") + `</div>`;
+    html += `<div class="q-exp ${prevChoice !== undefined ? "show" : ""}"><b>解析：</b>${q.exp}</div>`;
+    html += `<div class="q-foot"></div>`;
+    card.innerHTML = html;
+
+    const optBtns = card.querySelectorAll(".opt-btn");
+    const expBox = card.querySelector(".q-exp");
+    const foot = card.querySelector(".q-foot");
+
+    optBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mine = Number(btn.dataset.idx);
+        ansMap[q.id] = mine;
+        if (mine === q.ans) wrongSet.delete(q.id);
+        else wrongSet.add(q.id);
+        saveState();
+        optBtns.forEach((ob, i) => {
+          ob.classList.remove("correct", "wrong");
+          if (i === q.ans) ob.classList.add("correct");
+          else if (i === mine) ob.classList.add("wrong");
+        });
+        expBox.classList.add("show");
+        updateWrongBadge();
+      });
+    });
+
+    if (window.SiteAI) {
+      foot.appendChild(SiteAI.askButton(() => ({
+        q: q.q,
+        opts: q.opts,
+        ans: ["A","B","C","D"][q.ans],
+        mine: ansMap[q.id] !== undefined ? ["A","B","C","D"][ansMap[q.id]] : "",
+        exp: q.exp,
+        imgs: q.fig ? [new URL(q.fig, location.href).href] : []
+      })));
+    }
+
+    if (allowRemoveWrong) {
+      const rmBtn = document.createElement("button");
+      rmBtn.type = "button";
+      rmBtn.className = "btn sm";
+      rmBtn.textContent = "✅ 已學會，移出錯題";
+      rmBtn.addEventListener("click", () => {
+        wrongSet.delete(q.id);
+        saveState();
+        updateWrongBadge();
+        renderWrong();
+      });
+      foot.appendChild(rmBtn);
+    }
+
+    return card;
+  }
+
+  function renderQuiz(){
+    const host = document.getElementById("quiz-list");
+    host.innerHTML = "";
+    const list = filteredQuestions();
+    if (!list.length) {
+      host.innerHTML = `<div class="sec-card" style="text-align:center;color:var(--muted)">此篩選條件下目前沒有題目。</div>`;
+      return;
+    }
+    list.forEach((q, i) => host.appendChild(buildQCard(q, i, false)));
+  }
+
+  function updateWrongBadge(){
+    document.getElementById("wrong-count").textContent = wrongSet.size;
+  }
+
+  function renderWrong(){
+    const host = document.getElementById("wrong-list");
+    const sum = document.getElementById("wrong-summary");
+    host.innerHTML = "";
+    const list = QUESTIONS.filter(q => wrongSet.has(q.id) && (curUnit === "all" || q.unit === curUnit));
+    sum.textContent = list.length ? `目前共有 ${list.length} 題錯題待複習` : "目前沒有錯題，繼續保持！";
+    list.forEach((q, i) => host.appendChild(buildQCard(q, i, true)));
+  }
+
+  document.getElementById("clear-wrong-btn").addEventListener("click", () => {
+    if (!wrongSet.size || !confirm("確定要清空所有錯題嗎？")) return;
+    wrongSet.clear();
+    saveState();
+    updateWrongBadge();
+    renderWrong();
+  });
+
+  function renderProg(){
+    const stats = document.getElementById("prog-stats");
+    const bars = document.getElementById("prog-bars");
+    const total = QUESTIONS.length;
+    const done = Object.keys(ansMap).filter(id => QUESTIONS.some(q => q.id === id)).length;
+    const right = Object.keys(ansMap).filter(id => {
+      const q = QUESTIONS.find(x => x.id === id);
+      return q && ansMap[id] === q.ans;
+    }).length;
+    const acc = done ? Math.round(right / done * 100) : 0;
+    stats.innerHTML = `
+      <div class="stat-box"><b>${done} / ${total}</b><span>已作答題數</span></div>
+      <div class="stat-box"><b>${acc}%</b><span>作答正確率</span></div>
+      <div class="stat-box"><b>${wrongSet.size}</b><span>待複習錯題數</span></div>
+    `;
+    const units = [
+      { id:"u13", name:"單元 13｜美洲" },
+      { id:"u14", name:"單元 14｜大洋洲・兩極地區與全球氣候變遷" }
+    ];
+    bars.innerHTML = units.map(u => {
+      const qs = QUESTIONS.filter(q => q.unit === u.id);
+      const uDone = qs.filter(q => ansMap[q.id] !== undefined).length;
+      const uRight = qs.filter(q => ansMap[q.id] === q.ans).length;
+      const pct = qs.length ? Math.round(uDone / qs.length * 100) : 0;
+      return `<div style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:.9rem">
+          <span>${u.name}</span>
+          <span>已完成 ${uDone}/${qs.length} 題（答對 ${uRight} 題）</span>
+        </div>
+        <div class="pbar"><i style="width:${pct}%"></i></div>
+      </div>`;
+    }).join("");
+  }
+
+  document.getElementById("reset-prog-btn").addEventListener("click", () => {
+    if (!confirm("確定要重置所有作答進度與錯題紀錄嗎？")) return;
+    ansMap = {}; wrongSet.clear(); saveState();
+    updateWrongBadge(); renderQuiz(); renderWrong(); renderProg();
+  });
+
+  // Note-level AI tutor buttons
+  document.querySelectorAll(".ask-note-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!window.SiteAI) return;
+      const card = btn.closest(".sec-card");
+      SiteAI.ask({
+        q: card.querySelector("h2").textContent,
+        note: SiteAI.htmlToText(card.innerHTML),
+        imgs: SiteAI.imgsOf(card.innerHTML)
+      });
+    });
+  });
+
+  if (window.SiteAI) {
+    SiteAI.init({ subject: "國中地理（橘子講義）", mount: "#topbar-ai" });
+  }
+  syncUnitNotes();
+  updateWrongBadge();
+  renderQuiz();
+  renderProg();
+})();
+</script>
+</body>
+</html>

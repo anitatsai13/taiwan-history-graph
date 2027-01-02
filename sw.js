@@ -1,4 +1,4 @@
-const CACHE_NAME = "taiwan-history-graph-v9";
+const CACHE_NAME = "taiwan-history-graph-v10";
 const PRECACHE = [
   "./",
   "./index.html",

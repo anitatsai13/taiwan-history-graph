@@ -202,7 +202,7 @@ body.edit-mode .map-box img{cursor:default}
       <span style="font-size:24px" aria-hidden="true">🗺️</span>
       <div>
         <h1>國中地理全冊筆記（圖文對照版）</h1>
-        <p>29 頁手寫筆記逐頁校對 × 14 張 Gemini 重繪地理圖表 × 地圖重點解說</p>
+        <p>63 頁手寫筆記逐頁校對 × 21 張 Gemini 重繪地理圖表 × 第 1～6 冊全收錄</p>
       </div>
     </div>
     <div id="topbar-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -219,12 +219,13 @@ body.edit-mode .map-box img{cursor:default}
       <input id="note-search" type="search" placeholder="🔍 搜尋關鍵字（例如：黑潮、秦嶺淮河、曾文水庫、人口金字塔、太平洋、食安…）" autocomplete="off">
     </div>
     <div class="tabs" role="tablist" aria-label="冊別篩選">
-      <button class="tab-btn active" data-book="all">全部單元（23）</button>
+      <button class="tab-btn active" data-book="all">全部單元（33）</button>
       <button class="tab-btn" data-book="b1">第一冊 臺灣自然</button>
       <button class="tab-btn" data-book="b2">第二冊 臺灣人文</button>
       <button class="tab-btn" data-book="b3">第三冊 中國與大洋洲</button>
-      <button class="tab-btn" data-book="b4">第四冊 東北亞</button>
-      <button class="tab-btn" data-book="b6">第六冊 農業與食安</button>
+      <button class="tab-btn" data-book="b4">第四冊 亞洲與西亞北非</button>
+      <button class="tab-btn" data-book="b5">第五冊 歐・美・非</button>
+      <button class="tab-btn" data-book="b6">第六冊 地名・農業食安</button>
       <button class="tab-btn" data-book="audit">逐頁校對勘誤</button>
     </div>
   </section>
@@ -826,7 +827,279 @@ body.edit-mode .map-box img{cursor:default}
     </div>
   </article>
 
-  <!-- 20. B6 L3 臺灣的農業與食品生產 -->
+  <!-- 20. B4 L2 東北亞經濟與產業 -->
+  <article class="unit-card" data-book="b4">
+    <div class="unit-head">
+      <h2 class="unit-title">B4 L2 東北亞的經濟與產業特色 <span class="badge">第 30～32 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/15-northeast-asia-industry.jpg" alt="東北亞氣候洋流與日韓工業區圖">
+        <p class="map-cap"><b>圖解說明：</b>上圖呈現親潮（涼流）、黑潮（暖流）與冬夏季風向；下圖標示日本太平洋沿岸四大工業區（京濱、東海/名古屋、阪神、北九州・瀨戶內）與南韓大都會／東南沿海工業區。</p>
+      </div>
+      <div class="notes-box">
+        <h3>一、日韓工商業發展</h3>
+        <ul>
+          <li><b>日本</b>：缺乏天然資源，原料依賴進口、工業產品外銷，<span class="hl">國際貿易</span>為經濟命脈。以汽車工業（Toyota、Honda、Nissan）為骨幹，高科技發展 3C 關鍵零組件（相機鏡頭、夏普面板）與 AI。1980 年代起將製造外移中國與東南亞，面臨「<span class="hl">產業空洞化</span>」危機。四大工業區集中在海運廉價的<b>太平洋北岸</b>（東京橫濱大阪名古屋）。</li>
+          <li><b>南韓</b>：以<span class="hl">大型財團</span>（Samsung、LG）為主（與臺灣中小企業不同），使貧富差距擴大。歷程：1960 年代<b>工業化初期</b>（加工出口輕工業）→ 1970 年代<b>產業轉型期</b>（政府扶植汽車造船鋼鐵重工業）→ 21 世紀<b>產業升級期</b>（資訊科技與半導體）。</li>
+          <li><b>北韓</b>：礦產與水力豐富，但工業技術落後且偏重國防、輕民生，高壓獨裁統治下生活困苦。</li>
+        </ul>
+        <h3>二、日韓農業與全球化關係</h3>
+        <ul>
+          <li><b>農業</b>：山多平原少、地狹人稠，以<span class="hl">集約耕作</span>為主，近年推動<b>智慧型農業</b>因應勞力老化與減少。日本水田占耕地半數以上（本州島北部產量最多），山麓沖積扇種蘋果、柑橘、葡萄，大都市周圍發展園藝農業；南韓稻米集中在西部南部平原，東部太白山脈盛產<b>高麗參</b>。</li>
+          <li><b>全球化</b>：1990 年代起兩國提出「<span class="hl">文化立國</span>」（日本動漫 vs 南韓韓劇觀光）；參與<span class="hl">東協 10+3</span>（東南亞＋中日韓）；2019 年因日本曾侵略朝鮮舊恨引發<b>日韓貿易戰</b>。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 21. B4 L3 東南亞與南亞地理環境與文化 -->
+  <article class="unit-card" data-book="b4">
+    <div class="unit-head">
+      <h2 class="unit-title">B4 L3 東南亞與南亞的地理環境與多元文化 <span class="badge">第 33・35・37～39 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/16-southeast-south-asia.jpg" alt="東南亞與南亞地形氣候分布圖">
+        <p class="map-cap"><b>圖解說明：</b>左側南亞包含喜馬拉雅山、印度大平原、德干高原與世界雨量最多的乞拉朋齊；右側東南亞分為中南半島（熱帶季風）與南洋群島（熱帶雨林）。</p>
+      </div>
+      <div class="notes-box">
+        <h3>一、東南亞：中南半島 vs 南洋群島</h3>
+        <table class="cmp">
+          <thead><tr><th>項目</th><th>中南半島（越・寮・柬・泰・緬）</th><th>南洋群島（菲・星・馬・汶・印・東帝汶）</th></tr></thead>
+          <tbody>
+            <tr><td><b>地形</b></td><td>北高南低、山脈河川南北向（源自橫斷山脈）；下游多沖積平原與三角洲</td><td>環太平洋火山地震帶，多火山地震、山多平原少；居歐亞紐、太平印度洋交衝，島嶼數世界第一</td></tr>
+            <tr><td><b>氣候</b></td><td><b>熱帶季風氣候</b>（10°N～23.5°N），夏雨冬乾、多地形雨</td><td><b>熱帶雨林氣候</b>（10°N～10°S），終年高溫多雨（對流雨），有「地球生物寶庫／地球之肺」之稱</td></tr>
+            <tr><td><b>文化</b></td><td>受中國（越南漢化最深）、印度（吳哥窟）影響，信仰<b>佛教</b></td><td>13 世紀起阿拉伯人傳入<b>伊斯蘭教</b>；菲律賓因西、美殖民信<b>天主教</b></td></tr>
+          </tbody>
+        </table>
+        <ul style="margin-top:8px">
+          <li><b>經濟</b>：東協（ASEAN）十國僅<span class="hl">東帝汶</span>未加入；泰、越為水稻重要出口國；熱帶栽培業（摩鹿加群島盛產香料）；山區丘陵產<b>錫礦</b>、沿海沉積盆地產<b>石油天然氣</b>；觀光如柬埔寨吳哥窟、印尼峇里島、泰國水上市場、馬來西亞雙子星、菲律賓長灘島。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notes-box" style="margin-top:12px">
+      <h3>二、南亞自然環境、古文明與三大宗教・種姓制度</h3>
+      <ul>
+        <li><b>南亞（「次大陸」）</b>：包含印度半島（印度、不丹、尼泊爾、孟加拉、巴基斯坦）、錫蘭島（斯里蘭卡，首都可倫坡，盛產錫蘭紅茶）、馬爾地夫群島（珊瑚礁島，因全球暖化成為<span class="hl">環境難民</span>）。</li>
+        <li><b>印度半島三大地形</b>：① 北部帕米爾高原與<span class="hl">喜馬拉雅山</span>（珠穆朗瑪峰 8848m 全球最高，印澳與歐亞板塊擠壓多地震）；② 中部<span class="hl">印度大平原</span>（西印度河、東恆河，人口都市精華區）；③ 南部<span class="hl">德干高原</span>（地質古老堅硬少地震、煤鐵豐富）。</li>
+        <li><b>南亞氣候與作物</b>：11～2 月涼季、3～5 月熱季、6～10 月雨季。西北部巴基斯坦多旱災、東北部<span class="hl">乞拉朋齊</span>迎風坡世界雨量最多（孟加拉多水災）。作物：<b>黃麻</b>（恆河三角洲／加爾各答麻織）、<b>甘蔗</b>（恆河中上游）、<b>紅茶</b>（大吉嶺、阿薩姆邦、斯里蘭卡）、<b>棉花</b>（印度河中下游、德干高原西北部孟買黑棉土）。</li>
+        <li><b>世界四大古文明</b>：埃及（尼羅河／象形文字）、西亞（兩河／楔形文字）、印度（印度河／未破解文字）、中國（黃河長江／甲骨文）。</li>
+        <li><b>三大宗教與種姓制度</b>：伊斯蘭教（阿拉伯半島／禁豬禁酒、天方夜譚、古蘭經；孟加拉・巴基斯坦・馬爾地夫・印尼）、佛教（印度半島／打破階級人人平等；不丹・斯里蘭卡・中南半島）、印度教（印度・尼泊爾／牛為聖獸不吃，世襲<span class="hl">種姓制度</span>：婆羅門祭司 → 剎帝利貴族武士 → 吠舍平民 → 首陀羅奴隸）。</li>
+      </ul>
+      <table class="cmp">
+        <thead><tr><th>中南半島國家</th><th>緬甸</th><th>泰國</th><th>寮國</th><th>柬埔寨</th><th>越南</th><th>南洋群島國家</th><th>菲律賓</th><th>馬來西亞</th><th>新加坡</th><th>汶萊</th><th>印尼</th><th>東帝汶</th></tr></thead>
+        <tbody>
+          <tr><td><b>首都</b></td><td>內比都</td><td>曼谷</td><td>永珍</td><td>金邊</td><td>河內</td><td><b>首都</b></td><td>馬尼拉</td><td>吉隆坡</td><td>新加坡</td><td>斯里巴加灣市</td><td>雅加達</td><td>帝利</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- 22. B4 L4 東南亞與南亞經濟與區域結盟 -->
+  <article class="unit-card" data-book="b4">
+    <div class="unit-head">
+      <h2 class="unit-title">B4 L4 東南亞與南亞的經濟發展與區域結盟 <span class="badge">第 36 頁</span></h2>
+    </div>
+    <div class="notes-box">
+      <ul>
+        <li><b>殖民時期經濟</b>：東南亞發展熱帶栽培業（印尼摩鹿加香料、橡膠、油棕）與採礦（錫、石油、天然氣）；南亞種植棉花、茶葉並採煤、金、鐵。利潤多被西方跨國企業掌控，國內基礎建設不足阻礙發展。</li>
+        <li><b>東南亞獨立後</b>：初期原物料出口（利潤微薄）→ 1980 年代起承接勞力密集加工出口（因中國工資上漲，成為「<span class="hl">世界新工廠</span>」趨勢）。四大都市：<b>仰光</b>（緬甸最大城，伊洛瓦底江三角洲）、<b>胡志明市</b>（越南最大城，湄公河三角洲北方）、<b>新加坡</b>（控<span class="hl">麻六甲海峽</span>，太平洋與印度洋捷徑，世界轉口貿易港）、<b>雅加達</b>（印尼首都，爪哇島西北海岸）。</li>
+        <li><b>印度獨立後轉型</b>：計畫經濟時期（棉麻紡織、鋼鐵，資金缺乏）→ <b>客服與軟體研發委外產業</b>（低工資、數理強、英語普及、與美國時差 12 小時；「印度矽谷」<span class="hl">邦加羅爾</span>）→ 2014 年「<b>印度製造</b>」政策 → <b>孟買寶萊塢</b>電影工業。印度產業轉型常<span class="hl">跳過第二級，直接由第一級轉向第三級產業</span>。</li>
+        <li><b>區域結盟差異</b>：<b>東南亞</b>團結有共識，先降關稅成立東南亞國家協會（ASEAN，10 國）、東南亞自由貿易區（AFTA），再擴張成區域全面經濟夥伴協定（RCEP ＋ 中日韓紐澳）；<b>印度</b>（邊緣次大陸）1950 年代不結盟運動 → 2014「東進政策」→ 2019 擔心廉價中國商品與紐澳乳製品宣布退出 RCEP → 受美國影響加入<b>印太戰略</b>抗衡「一帶一路」。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 23. B4 L5 西亞與北非自然、農牧與伊斯蘭 -->
+  <article class="unit-card" data-book="b4">
+    <div class="unit-head">
+      <h2 class="unit-title">B4 L5 西亞與北非的自然環境、農牧與伊斯蘭文化 <span class="badge">第 40～42・46 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/17-west-asia-north-africa.jpg" alt="西亞與北非地形、石油與耶路撒冷圖">
+        <p class="map-cap"><b>圖解說明：</b>主圖標註亞特拉斯山、撒哈拉沙漠、尼羅河、蘇伊士運河、安那托力亞／阿拉伯／伊朗高原、兩河流域及 OPEC 產油國；右下角為耶路撒冷舊城四區分布圖。</p>
+      </div>
+      <div class="notes-box">
+        <h3>一、位置、地形與氣候</h3>
+        <ul>
+          <li><b>位置</b>：北非（埃及、利比亞、突尼西亞、阿爾及利亞、摩洛哥、西撒哈拉）＋ 西亞（伊朗、伊拉克、土耳其、沙烏地阿拉伯等）；地處<span class="hl">歐亞非三洲交界帶</span>，資源缺水、森林、穀物，多阿拉伯人與伊斯蘭教。</li>
+          <li><b>地形</b>：西亞以高原為主骨——<b>北區</b>受板塊擠壓成安那托力亞／伊朗／阿富汗高原（新褶曲山脈）；<b>中區</b>幼發拉底河與底格里斯河沖積成<span class="hl">美索不達米亞平原</span>；<b>南區</b>阿拉伯高原地質古老（原與非洲相連，紅海陷落分離，礦產豐富）。北非西北部為<b>亞特拉斯山</b>，東北部尼羅河三角洲，南部<b>撒哈拉沙漠</b>為全球最大沙漠。</li>
+          <li><b>兩大氣候</b>：<span class="hl">熱帶沙漠氣候</span>（10°～30°N，副熱帶高壓＋高山阻擋，年溫差小日溫差大、沙塵暴、死海）vs <span class="hl">溫帶地中海型氣候</span>（30°～40°N 西側、地中海與黑海沿岸，夏乾冬雨，種小麥、橄欖、葡萄）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notes-box" style="margin-top:12px">
+      <h3>二、五大灌溉方式、綠洲、牧業與伊斯蘭教五功</h3>
+      <table class="cmp">
+        <thead><tr><th>灌溉方式</th><th>綠洲類型</th><th>地區</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>坎井灌溉</b></td><td>點狀（山麓）</td><td>亞特拉斯山、伊朗高原山麓</td><td>集約分層耕作：下層穀物蔬菜、中層果樹、上層椰棗（沙漠麵包）</td></tr>
+          <tr><td><b>河水灌溉</b></td><td>帶狀（河岸）</td><td>尼羅河、兩河流域、約旦河</td><td>尼羅河中游建亞斯文高壩（防洪、灌溉、發電）</td></tr>
+          <tr><td><b>井水灌溉</b></td><td>點／圓狀</td><td>阿拉伯高原</td><td>利用鑽深井技術開發深層地下水成人工綠洲</td></tr>
+          <tr><td><b>雨水灌溉</b></td><td>—</td><td>地中海、黑海沿岸</td><td>夏乾冬雨（西風），利用渠道灌溉耐旱作物（小麥、無花果、橄欖）</td></tr>
+          <tr><td><b>滴灌技術</b></td><td>—</td><td>以色列</td><td>回收再生水，將水源直接滴在植物根部節省用水</td></tr>
+        </tbody>
+      </table>
+      <ul style="margin-top:10px">
+        <li><b>牧業與傳統生活</b>：貝都因人水平<b>游牧</b>（飼羊、馬，駱駝為沙漠之舟）；伊朗、阿富汗、土耳其行垂直<b>山牧季移</b>。傳統住小窗厚牆、通風塔、平頂式屋頂，穿頭巾與寬鬆長袍防曬防風沙。</li>
+        <li><b>伊斯蘭文化</b>：穆罕默德創立，信徒為穆斯林。遵守古蘭經「<span class="hl">五功</span>」：<b>念</b>（證信真主阿拉）、<b>禮</b>（每日朝麥加方向祈禱五次）、<b>齋</b>（齋戒月日落前禁食）、<b>課</b>（天課捐獻濟貧）、<b>朝</b>（一生至少到麥加朝聖一次）。習俗禁食腐肉及豬肉、禁酒。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 24. B4 L6 動盪的西亞與北非 -->
+  <article class="unit-card" data-book="b4">
+    <div class="unit-head">
+      <h2 class="unit-title">B4 L6 動盪的西亞與北非（石油經濟與地緣衝突） <span class="badge">第 43～44 頁</span></h2>
+    </div>
+    <div class="notes-box">
+      <ul>
+        <li><b>文化擴張與教派</b>：隨商隊貿易傳播，大馬士革、巴格達為繁華都市；波斯《天方夜譚》（一千零一夜）、阿拉伯數字、中國造紙與指南針西傳。教派分為<span class="hl">遜尼派</span>（占 90%，重視傳統教義）與<span class="hl">什葉派</span>（主張由穆罕默德後人繼承，分布伊朗、伊拉克南部）。<b>耶路撒冷</b>為猶太教、基督教、伊斯蘭教三宗教聖地。</li>
+        <li><b>石油與 OPEC</b>：1960 年產油國成立「石油輸出國家組織（<span class="hl">OPEC</span>）」奪回石油主導權（<span class="hl">沙烏地阿拉伯</span>占量最多）；非產油國（黎巴嫩、以色列、約旦）轉型為工商業。</li>
+      </ul>
+      <table class="cmp">
+        <thead><tr><th>衝突事件</th><th>原因</th><th>結果</th></tr></thead>
+        <tbody>
+          <tr><td><b>波斯灣戰爭</b></td><td>1990 年伊拉克攻占科威特後，美國為首聯軍進攻伊拉克確保油田</td><td>伊拉克經濟蕭條，反西方情緒日益高漲</td></tr>
+          <tr><td><b>阿拉伯之春</b></td><td>2010 年突尼西亞爆發反獨裁政府風潮</td><td>多國獨裁領袖下台或流亡（利比亞、敘利亞陷入內戰）</td></tr>
+          <tr><td><b>恐怖事件攻擊</b></td><td>反西方情緒渲染</td><td>蓋達組織「911 攻擊美國」</td></tr>
+          <tr><td><b>伊斯蘭國（ISIS）</b></td><td>蓋達組織分支趁亂崛起，對西方不滿</td><td>持續在各地發動恐怖攻擊</td></tr>
+          <tr><td><b>以阿戰爭</b></td><td>① 族群（猶太人 vs 阿拉伯人）② 宗教（爭奪耶路撒冷）③ 領土（巴勒斯坦問題）④ 水源（約旦河）</td><td>英國原承諾巴勒斯坦獨立卻又承諾猶太人建國，造成多次戰爭與百萬難民流亡</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- 25. B5 L1~L2 漠南非洲 -->
+  <article class="unit-card" data-book="b5">
+    <div class="unit-head">
+      <h2 class="unit-title">B5 L1～L2 漠南非洲的自然環境、文化與發展挑戰 <span class="badge">第 47～50 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/18-africa-map.jpg" alt="漠南非洲地形、氣候對稱與農礦資源圖">
+        <p class="map-cap"><b>圖解說明：</b>左圖呈現高原為主的三大盆地、東非大裂谷（吉力馬札羅山）與加那利／本吉拉涼流、莫三比克暖流；右圖展示以赤道為中心的南北對稱氣候與可可、咖啡、石油、黃金鑽石產區。</p>
+      </div>
+      <div class="notes-box">
+        <h3>一、地形與南北對稱氣候</h3>
+        <ul>
+          <li><b>三大盆地＋一裂谷</b>：北<span class="hl">撒哈拉盆地</span>（加那利涼流）；中<span class="hl">剛果盆地</span>（赤道＋熱帶雨林，匹美人）；南<span class="hl">喀拉哈里盆地</span>（沿海那米比沙漠受本吉拉涼流影響）；東<span class="hl">東非大裂谷</span>（地球最大傷疤，多火山吉力馬札羅山與斷層湖）。</li>
+          <li><b>氣候南北對稱</b>（由赤道往南北依序）：熱帶雨林（0°～10°，地球之肺）→ 熱帶莽原（10°～20°，夏雨冬乾野生動物多）→ 熱帶乾燥（20°～30°，沙漠與草原）→ 溫帶地中海型（30°～40°，夏乾冬雨）→ 夏雨型暖溫帶（東南沿海，東南信風＋暖流）→ 高地氣候（東非、衣索比亞高原）。</li>
+          <li><b>傳統維生與宗教</b>：採集狩獵（巴美人、布希曼人）、游牧、游耕（不斷更換耕地，粗放）。傳統祖先／圖騰崇拜（萬物有靈）；外來伊斯蘭教（較早，貿易傳入西・東部）與基督教（15 世紀起西方殖民）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notes-box" style="margin-top:12px">
+      <h3>二、殖民式經濟、發展困境與突破對策</h3>
+      <ul>
+        <li><b>殖民與資源</b>：15 世紀奴隸貿易 → 19 世紀末歐洲列強以<span class="hl">經緯線</span>瓜分非洲致內戰頻繁。殖民式經濟以熱帶栽培業與採礦業為主：<b>咖啡</b>（非洲東部：衣索比亞、肯亞、烏干達）、<b>可可</b>（非洲西部：象牙海岸、迦納、奈及利亞）、<b>黃金鑽石</b>（中南部：南非共和國經濟最發達）、<b>石油</b>（幾內亞灣沿岸：<span class="hl">奈及利亞原油產量居非洲第一</span>、安哥拉）。導致經濟落後、生態破壞與糧食飢荒。</li>
+        <li><b>四大困境</b>：人口成長快速（死亡率降、出生率仍高）、糧食短缺（兒童發育遲緩）、公共衛生不足（壽命短傳染快）、環境破壞（土壤侵蝕、礦區汙染）。</li>
+        <li><b>突破對策</b>：政府（肯亞馬賽馬拉／坦尚尼亞賽倫蓋提國家公園生態觀光；衣索比亞申請咖啡豆商標；南非設科技園區）＋ 企業（廉價手機與肯亞 <span class="hl">M-Pesa 手機轉帳</span>）＋ 民間（Worldreader 電子書、無國界醫生、<b>公平貿易標籤</b>減少價格波動傷害）。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 26. B5 L3~L4 歐洲與俄羅斯 -->
+  <article class="unit-card" data-book="b5">
+    <div class="unit-head">
+      <h2 class="unit-title">B5 L3～L4 歐洲（一）（二）與俄羅斯 <span class="badge">第 51～54 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/19-europe-russia-map.jpg" alt="歐洲與俄羅斯地形、氣候與交通圖">
+        <p class="map-cap"><b>圖解說明：</b>上圖呈現北歐（斯堪地那維亞半島、冰島）、西歐／東歐大平原、南歐三大半島與阿爾卑斯山；下圖呈現俄羅斯由西向東三階地形與 9288 km 西伯利亞鐵路。</p>
+      </div>
+      <div class="notes-box">
+        <h3>一、歐洲地形、氣候、產業與觀光</h3>
+        <ul>
+          <li><b>四大分區地形</b>：<b>北歐</b>（斯堪地那維亞半島多<span class="hl">冰蝕地形</span>：挪威峽灣「山峽灣國」、芬蘭冰蝕湖「千湖國」；冰島板塊張裂「冰火王國」）；<b>西／東歐</b>（歐洲大平原北傾，歐洲精華區）；<b>阿爾卑斯山</b>（歐亞與非洲板塊擠壓成歐洲屋脊，萊因河・多瑙河發源地，U 型谷為南北天然通道）；<b>南歐</b>（伊比利、義大利、巴爾幹三大半島，多地震火山，希臘沿海沉水成谷灣利航運）。（口訣：冰河＝U 型谷、河蝕＝V 型谷）</li>
+          <li><b>歐洲氣候</b>：北歐北部寒帶（夏永晝冬永夜）、西歐與西北歐溫帶海洋性（西風＋北大西洋暖流，全年有雨）、東歐溫帶大陸性（雨量向東遞減）、阿爾卑斯山高地氣候、南歐溫帶地中海型（夏乾冬雨）。</li>
+          <li><b>農工與觀光</b>：農業（平原農牧、阿爾卑斯與北海沿岸酪農、荷蘭鬱金香園藝占全球 80%、南歐地中海型農業）。工業：英國（早期煤鐵工業革命，今北海石油、劍橋「歐洲矽谷」）、法國（洛林鐵礦、航空通訊、巴黎時尚）、德國（萊因河魯爾區煤礦、賓士 BMW 汽車）；綠能發達（英法德丹瑞風力／太陽能／水力）。觀光：冰島溫泉、巴黎羅浮宮艾菲爾鐵塔、德國科隆大教堂、義大利羅馬競技場龐貝城、希臘帕德嫩神廟、西班牙聖家堂、波蘭克拉科夫古城。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notes-box" style="margin-top:12px">
+      <h3>二、歐洲聯盟（EU）與俄羅斯</h3>
+      <ul>
+        <li><b>歐盟（EU）</b>：總部比利時<span class="hl">布魯塞爾</span>，盟歌貝多芬《歡樂頌》，使用歐元。1950 年代歐洲煤鋼共同體（法德荷比盧義六國）→ 1985 年申根公約（邊境開放）→ 1993 年歐盟成立 → 2004 年東擴 → 現共 <span class="hl">27 個會員國</span>。三大困境：<b>難民問題</b>、<b>英國脫歐</b>（2016 公投、2020/1/31 正式退出）、<b>新冠疫情</b>關閉邊界。</li>
+        <li><b>俄羅斯</b>：橫跨歐亞兩洲，面積世界最大。地形由西向東：歐俄平原 → 烏拉山 → 西伯利亞平原 → 高原 → 山地。三大氣候：歐俄平原（溫帶大陸性，主要農業區）、西伯利亞（寒帶氣候，<span class="hl">維科揚斯克</span>年溫差世界最大）、東南沿海（溫帶季風）。約 1.4 億人多斯拉夫民族（東正教），集中歐俄平原南部；<span class="hl">西伯利亞鐵路</span>（莫斯科～伏拉迪沃斯托克／海參崴，9288 km 世界最長）。依賴自然資源出口，屬<span class="hl">金磚五國（BRICS）</span>（巴西、俄羅斯、印度、中國、南非）。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 27. B5 L5 北美洲 -->
+  <article class="unit-card" data-book="b5">
+    <div class="unit-head">
+      <h2 class="unit-title">B5 L5 北美洲（美國與加拿大） <span class="badge">第 55～56 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/20-americas-map.jpg" alt="北美洲農業帶與中南美洲地形圖">
+        <p class="map-cap"><b>圖解說明：</b>左圖呈現北美三大地形、美國農業專業帶（酪農、玉米、春麥冬麥、棉花、畜牧、地中海型、蔬菜帶）與五大湖／墨灣／太平洋三大工業帶；右圖對照中南美洲地形與寒暖流。</p>
+      </div>
+      <div class="notes-box">
+        <h3>一、自然環境與天氣災害</h3>
+        <ul>
+          <li><b>三大地形</b>：① <b>西部高山區</b>（<span class="hl">洛磯山脈</span>，太平洋與北美板塊擠壓，班夫冰河、拱門抬升、大峽谷河切、黃石地熱、加州地震多）；② <b>中部平原區</b>（北美大平原：北部冰蝕湖如<span class="hl">五大湖</span>，南部密西西比河沖積為重要農業帶）；③ <b>東部低山高原區</b>（拉布拉多高原、阿帕拉契山脈，地質古老礦產豐富為傳統工業區）。</li>
+          <li><b>氣候與四大災害</b>：受緯度、地形（南北走向利冷暖氣團長驅直入）、洋流影響。七大氣候：東南部夏雨型暖溫帶（墨西哥灣流，夏秋颶風）、40°N 以北東部溫帶大陸性（冬季暴風雪）、40°～60°N 西岸溫帶海洋性（阿拉斯加暖流）、30°～40°N 西岸溫帶地中海型（夏乾多森林火災）、美西南溫帶沙漠、洛磯高地、加北阿拉斯加寒帶。中南平原春夏之交常發生<span class="hl">龍捲風</span>。</li>
+        </ul>
+        <h3>二、多元文化與經濟發展</h3>
+        <ul>
+          <li><b>多元文化與農業</b>：原住民印第安人與因紐特人 ＋ 16 世紀起歐、非、亞裔遷入。農業採<span class="hl">商業化、機械化、科技化、單一作物大規模種植</span>（產量大成本低）。</li>
+          <li><b>三大工業帶與商業都會</b>：<b>五大湖區</b>（底特律汽車重工業，近煤鐵＋水力＋水運）；<b>墨西哥灣</b>（石化＋休士頓航太 <span class="hl">NASA</span> 總部）；<b>太平洋沿岸</b>（西雅圖波音微軟、洛杉磯好萊塢電影、舊金山矽谷 Google/Apple）。<b>紐約</b>全球金融中心、<b>芝加哥</b>中西部農牧交易中心，美式文化影響全球。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 28. B5 L6 中南美洲 -->
+  <article class="unit-card" data-book="b5">
+    <div class="unit-head">
+      <h2 class="unit-title">B5 L6 中南美洲的自然、文化與經濟 <span class="badge">第 57～59 頁</span></h2>
+    </div>
+    <div class="notes-box">
+      <ul>
+        <li><b>地形與巴拿馬運河</b>：中美洲（墨西哥高原、中美地峽、加勒比海／西印度群島），<span class="hl">巴拿馬運河</span>位於中美地峽最狹窄處連接大西洋與太平洋。南美洲西部為<span class="hl">安地斯山脈</span>（南北縱貫），東部由北向南依序為<b>亞馬孫盆地</b>、<b>巴西高原</b>、<b>彭巴草原</b>、<b>巴塔哥尼亞高原</b>。</li>
+        <li><b>八大氣候</b>：熱帶雨林（亞馬孫「地球之肺」）、熱帶莽原（夏雨冬乾）、夏雨型暖溫帶（東南信風＋巴西暖流）、智利中部溫帶地中海（夏乾冬雨）、智利南部溫帶海洋性（全年有雨）、安地斯山高地（羊駝主要分布區）、回歸線附近熱帶沙漠（秘魯涼流）、巴塔哥尼亞溫帶沙漠（西風背風＋福克蘭寒流）。</li>
+        <li><b>文化與殖民式經濟</b>：印第安三大古文明——<span class="hl">阿茲提克</span>（墨西哥高原）、<span class="hl">馬雅</span>（中美洲熱帶雨林，金字塔）、<span class="hl">印加</span>（安地斯山脈，馬丘比丘）。16 世紀起南歐西班牙、葡萄牙人＋非洲黑奴遷入形成大量<b>混血後代</b>。早期為熱帶栽培業與採礦（<b>玻利維亞銀、巴西鐵、智利銅</b>）；近年透過<span class="hl">美墨加協定（USMCA）</span>，美國利用墨西哥低廉工資在美墨邊界設加工出口區。</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 29. B6 L1~L2 臺灣地名與行政區變遷 -->
+  <article class="unit-card" data-book="b6">
+    <div class="unit-head">
+      <h2 class="unit-title">B6 L1～L2 臺灣的地名起源與行政區由來（含平埔族分布） <span class="badge">第 60～61 頁</span></h2>
+    </div>
+    <div class="grid-2">
+      <div class="map-box">
+        <img src="images/geo-notes/21-taiwan-placenames-plains.jpg" alt="臺灣平埔族分布與古地名由來圖">
+        <p class="map-cap"><b>圖解說明：</b>左圖呈現臺灣主要平埔族群分布（凱達格蘭、噶瑪蘭、道卡斯、巴布拉、巴則海、貓霧捒、洪雅、西拉雅）；右圖標示原住民、荷西與歷史演變代表地名。</p>
+      </div>
+      <div class="notes-box">
+        <h3>一、臺灣地名命名由來（L1）</h3>
+        <ul>
+          <li><b>自然環境（11 大地形字）</b>：<b>崎</b>（斜坡：嘉義竹崎）、<b>埔</b>（平坦未開發：三重埔）、<b>壢</b>（客家稱坑谷：中壢）、<b>崙</b>（小山沙丘：雲林崙背）、<b>崁</b>（山崖河階：屏東崁頂）、<b>坑</b>（山谷：古坑深坑）、<b>湖</b>（山間小盆地：內湖大湖）、<b>鯤鯓／汕</b>（沙洲：南鯤鯓）、<b>角</b>（山甲角：富貴角）、<b>澳</b>（海灣：蘇澳）。另有植物（新竹竹林／桃園）與水文（大溪／雙溪）。</li>
+          <li><b>人文環境</b>：原鄉移民（廣東饒平／屏東潮州）、防禦設施（竹圍、木柵、土城）、產業活動（糖廍、左營、鹽埕）、民間信仰（澎湖馬公「媽祖天妃宮」）。</li>
+          <li><b>四大族群語言</b>：
+            ① <b>南島語</b>：新北烏來（泰雅族 Ulay 溫泉）、宜蘭羅東（噶瑪蘭族 Rutung 猴子）、臺南麻豆（西拉雅族 Mata 眼睛）；
+            ② <b>漢語</b>：崖下聚落（閩崁腳／客崁下）、新屋／新厝、鄭氏屯田「營鎮」、戰後「復興／中興新村」；
+            ③ <b>荷蘭／西班牙</b>：新北石門富貴角（荷蘭語 Hoek 山甲角）、新北貢寮三貂角（西班牙語 Santiago）；
+            ④ <b>日語</b>：音譯玉井（Tapani→Tamai）、意譯汐止（水返腳）與水上（水堀頭）、改為日式地名松山（原錫口）。
+          </li>
+        </ul>
+        <h3>二、縣市與鄉鎮市區由來（L2）</h3>
+        <ul>
+          <li><b>環境與歷史改名</b>：宜蘭冬山（冬瓜山）、臺東池上（新開園→大坡池→池上）、苗栗頭屋（崁頭屋）、宜蘭三星（叭哩沙喃）、屏東林邊（林仔邊→蓮霧之鄉）、高雄打狗（Takao→高雄）、基隆雞籠（凱達格蘭族）。</li>
+          <li><b>吉祥話／特定目的／正名</b>：屏東長治（長興＋長治永安）、新北永和（永久和平）；政治目的（桃園復興、花蓮光復、高雄三民）；道德教化（臺中和平、南投信義仁愛、臺東達仁）；紀念人物（嘉義吳鳳鄉）→ <b>地名正名</b>：吳鳳鄉→<span class="hl">阿里山鄉</span>、高雄三民鄉→<span class="hl">那瑪夏區</span>。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- 30. B6 L3 臺灣的農業與食品生產 -->
   <article class="unit-card" data-book="b6">
     <div class="unit-head">
       <h2 class="unit-title">B6 L3 臺灣的農業與食品生產 <span class="badge">第 28 頁</span></h2>
@@ -917,7 +1190,7 @@ body.edit-mode .map-box img{cursor:default}
 
 <script>
 (function(){
-  const STORAGE_KEY = 'geo_notes_custom_v3';
+  const STORAGE_KEY = 'geo_notes_custom_v4';
   const mainWrap = document.querySelector('main.wrap');
   const tabs = document.querySelectorAll('.tab-btn');
   const searchInp = document.getElementById('note-search');
